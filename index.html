@@ -3457,6 +3457,15 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & #view-home > .nb-appnav .nb-link { flex: 1; justify-content: center; height: 44px; }
 
   /* аккаунт: кружок с первой буквой имени и имя; без имени — силуэт и «Мой кабинет». Под курсором черная пилюля, как пункты шапки */
+  /* «+ Урок»: та же плашка шапки, что у аккаунта; на вкладке уроков и в уроке на телефоне (там шапка — строка урока) не показываем */
+  & .nb-plus { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: var(--nb-pill);
+    background: var(--hd-plate); font: 400 16px/1 var(--nb-ui); color: var(--hd-fg); cursor: pointer; transition: background-color .22s var(--nb-ease), color .22s var(--nb-ease); }
+  & .nb-plus svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  @media (hover: hover) { & .nb-plus:hover { background: var(--hd-hover-bg); color: var(--hd-hover-fg); } }
+  & .nb-plus:focus-visible { outline: 2px solid var(--hd-fg); outline-offset: 2px; }
+  & body.home[data-cab-tab="lessons"] .nb-plus, & body.home:not([data-calm-page="cabinet"]) .nb-plus { display: none; }
+  @media (max-width: 800px) { & body.learny-lesson-mode .nb-plus { display: none; } }
+  @media (max-width: 600px) { & .nb-plus { width: 40px; padding: 0; justify-content: center; } & .nb-plus span { display: none; } }
   & .nb-acct { position: relative; }
   & .nb-acct-b {
     display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 4px; border: 0; border-radius: var(--nb-pill);
@@ -3860,6 +3869,21 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
    Вернуть вход — удалить этот блок вместе с выкладкой сервера */
 :root:is(#_#_#_#_#_#_#_#_,[data-nb]) {
   & :is(.nb-acct-sync, #sync-btn, .desk-sync, .nb-ready-local) { display: none !important; }
+}
+
+/* поиск в словаре: поле как свой ответ в тренажере — белое, тонкая обводка, лупа слева */
+:root:is(#_#_#_#_#_#_#_#_,[data-nb]) {
+  & .vb-search { position: relative; display: block; margin: var(--sp-pair) 0 var(--sp-pair); }
+  & .vb-search svg { position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; translate: 0 -50%; fill: none; stroke: var(--nb-ink-3); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+  & .vb-search input { width: 100%; height: 52px; padding: 0 20px 0 48px; border: 1px solid color-mix(in srgb, var(--nb-ink) 14%, transparent); border-radius: var(--nb-pill);
+    background: var(--nb-sheet, #fff); font: 400 18px/1 var(--nb-ui); color: var(--nb-ink); outline: 0; -webkit-appearance: none; appearance: none; }
+  & .vb-search input::placeholder { color: var(--nb-ink-3); }
+  & .vb-search input:focus { border-color: var(--nb-ink); }
+  & .vb-nothing { margin: 0 0 var(--sp-pair); font: var(--t-lesson-2, 400 16px/1.5 var(--nb-ui)); color: var(--nb-ink-2); }
+  & .vb-row[hidden] { display: none !important; }
+  /* длинное слово в карточке не рвется посреди («accountabili / ty»): слово от 12 букв — на ступень мельче, а если и так не влезло — перенос по слогам с дефисом */
+  & .vb-row b { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: normal; word-break: normal; }
+  & .vb-row b.vb-long { font-size: 16px; }
 }
 
 </style>
@@ -4300,6 +4324,8 @@ const UI = {
   czCheck:      { ru: "Проверить", en: "Check" },
   czYouPicked:  { ru: w => `Вы\u00a0выбрали: ${w}`, en: w => `You picked: ${w}` },
   vbTitle:      { ru: "Словарь", en: "Vocabulary" },
+  vbSearch:     { ru: "Найти слово или\u00a0перевод", en: "Find a word or translation" },
+  vbNothing:    { ru: q => `Ничего не\u00a0нашлось по\u00a0«${q}»`, en: q => `Nothing found for “${q}”` },
   vbCount:      { ru: n => `${n} ${plural(n, "карточка", "карточки", "карточек")}`, en: n => `${n} ${n === 1 ? "card" : "cards"}` },
   vbEmpty:      { ru: "Нажмите на\u00a0фразу в\u00a0уроке, чтобы сохранить ее\u00a0целиком или\u00a0разобрать отдельное слово", en: "Tap a phrase in a lesson to save it or look up a word" },
   vbReview:     { ru: n => n ? `Повторить · ${n}` : "Все повторено", en: n => n ? `Review · ${n}` : "All reviewed" },
@@ -7807,15 +7833,30 @@ function removeWord(id) {
   setVocab(getVocab().filter(v => v.id !== id));
   const del = readJSON(VOCAB_DEL_KEY, {}); del[id] = Date.now(); lsSet(VOCAB_DEL_KEY, JSON.stringify(del));
 }
+/* Поиск в словаре (29 ноября 2026, Виктория: «и поиск добавить»): слов быстро становятся сотни, листать тяжело.
+   Поле над списком фильтрует сразу при наборе по слову и переводу; появляется, когда слов больше восьми.
+   Поиск по урокам пока не нужен: их у ученика 15–30, они видны сеткой и фильтрами */
+let vbQuery = "";
+const vbMatch = (v, q) => !q || [v.word, v.translation_ru, v.meaning_en].some(x => String(x || "").toLowerCase().includes(q));
+function vbFilter() {
+  const q = vbQuery.trim().toLowerCase(), list = getVocab();
+  let shown = 0;
+  $$("#vocab-box .vb-row").forEach((row, i) => { const ok = vbMatch(list[i] || {}, q); row.hidden = !ok; if (ok) shown++; });
+  const none = $("#vb-nothing");
+  if (none) { none.hidden = !!shown || !q; none.textContent = q ? t("vbNothing", vbQuery.trim()) : ""; }
+}
 function renderVocabBox() {
   const box = $("#vocab-box");
   if (!box) return;
   const list = getVocab(), due = dueWords().length;
   box.innerHTML = `<div class="vb-head"><h2>${t("vbTitle")}${list.length ? `<small>${t("vbCount", list.length)}</small>` : ""}</h2>
       ${list.length ? `<button class="primary-btn" id="vb-review" ${due ? "" : "disabled"}>${t("vbReview", due)}</button>` : ""}</div>` +
-    (list.length ? `<div class="vb-list">${list.map(v => `<div class="vb-row"><b${v.kind === "phrase" ? ' class="vb-phrase" lang="en"' : ""}>${escH(v.word)}</b><span class="vb-tr">${escH(v.translation_ru || v.meaning_en || "")}</span><button data-del="${v.id}" aria-label="${t("vbRemove")}">×</button></div>`).join("")}</div>`
+    (list.length > 8 ? `<label class="vb-search"><span class="nb-sr">${t("vbSearch")}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="vb-search" placeholder="${t("vbSearch")}" autocomplete="off" spellcheck="false" value="${escH(vbQuery)}"></label><p class="vb-nothing" id="vb-nothing" hidden></p>` : "") +
+    (list.length ? `<div class="vb-list">${list.map(v => `<div class="vb-row"><b lang="en"${v.kind === "phrase" ? ' class="vb-phrase"' : /^\S{12,}$/.test(v.word) ? ' class="vb-long"' : ""}>${escH(v.word)}</b><span class="vb-tr">${escH(v.translation_ru || v.meaning_en || "")}</span><button data-del="${v.id}" aria-label="${t("vbRemove")}">×</button></div>`).join("")}</div>`
       : `<p class="vb-empty">${t("vbEmpty")}</p>`);
   $$("#vocab-box [data-del]").forEach(b => b.onclick = () => { removeWord(b.dataset.del); renderVocabBox(); });
+  $("#vb-search")?.addEventListener("input", e => { vbQuery = e.target.value; vbFilter(); });
+  vbFilter();
   const r = $("#vb-review");
   if (r) r.onclick = () => startReview();
 }
@@ -11301,7 +11342,9 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
     nbAcctNamePh: { ru: "Как вас зовут?", en: "What's your name?" },
     nbAcctNameNote: { ru: "Имя увидит учитель в\u00a0отчете", en: "Your teacher sees it in reports" },
     nbAcctSettings: { ru: "Настройки", en: "Settings" },
-    nbAcctSite: { ru: "Сайт Homewords", en: "Homewords website" }
+    nbAcctSite: { ru: "Сайт Homewords", en: "Homewords website" },
+    nbPlus: { ru: "Урок", en: "Lesson" },
+    nbPlusLabel: { ru: "Создать урок", en: "Create a lesson" }
   });
   const PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c1.3-3.5 4-5.4 7.2-5.4s5.9 1.9 7.2 5.4"/></svg>';
   const appNav = document.createElement("nav");
@@ -11323,7 +11366,19 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
     </div>`;
   const acctB = acct.querySelector(".nb-acct-b"), acctM = acct.querySelector(".nb-acct-m"), acctIn = acct.querySelector(".nb-acct-in");
   one("header.top .bar").insertBefore(appNav, actions);
-  actions.append(acct);
+  /* «+ Урок» в шапке (29 ноября 2026, Виктория по референсу платформы: «новый урок — кнопкой плюса в шапке»). Главным остается
+     поле в кабинете: оно само объясняет, что вставлять, а голый «+» — нет. Кнопка — короткий путь из урока, словаря и настроек
+     в то же окно создания; на вкладке уроков ее нет, там поле на виду. С подписью, а не одной иконкой, чтобы не гадать */
+  const plus = document.createElement("button");
+  plus.type = "button";
+  plus.className = "nb-plus";
+  plus.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-ui="nbPlus"></span>`;
+  // как родные кнопки окна: адрес с отметкой, откуда пришли, — закрытие возвращает на тот же адрес (словарь остается словарем)
+  plus.addEventListener("click", () => {
+    history.pushState({ composerBase: "cabinet", composerScroll: scrollY }, "", "#new-lesson");
+    dispatchEvent(new HashChangeEvent("hashchange"));
+  });
+  actions.append(plus, acct);
   // на узком экране разделы — строкой-плашкой над страницей кабинета и каталога
   const placeAppNav = () => {
     const wide = matchMedia("(min-width: 1001px)").matches;
@@ -11346,7 +11401,8 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
     const signedEmail = syncCfg().code ? lsGet("hw-account-email") : "";
     acct.querySelector(".nb-acct-sync").innerHTML = signedEmail ? `<span>${t("acctSigned")}<small>${escH(signedEmail)}</small></span><span aria-hidden="true">›</span>`
       : `<span>${t("acctSignIn")}<small>${t("acctSignInNote")}</small></span><span aria-hidden="true">›</span>`;
-    [...appNav.querySelectorAll("[data-ui]"), ...acct.querySelectorAll("[data-ui]")].forEach(el => { el.textContent = t(el.dataset.ui); });
+    [...appNav.querySelectorAll("[data-ui]"), ...acct.querySelectorAll("[data-ui]"), ...plus.querySelectorAll("[data-ui]")].forEach(el => { el.textContent = t(el.dataset.ui); });
+    plus.setAttribute("aria-label", t("nbPlusLabel"));
     appNav.setAttribute("aria-label", t("nbAppNav"));
     // где вы: в кабинете — выбранный раздел, в уроке и каталоге — «Уроки»; настройки открываются из аккаунта, в плашке их нет
     const home = document.body.classList.contains("home"), cab = document.body.dataset.cabTab;
