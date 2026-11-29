@@ -148,7 +148,7 @@ body.home header.top .top-nav button:hover{background:var(--fromt-controls)}
 #drill-card .answer-row + #drill-feedback:not(:empty){margin-block-start:var(--space-2);color:var(--practice-error)}
 #drill-card .answer-row .primary-btn{width:auto;height:52px;flex:none;padding:0 24px}
 #drill-card .primary-btn{transition:background .15s,transform .15s}
-#drill-card .primary-btn:active{transform:scale(.96)}
+#drill-card .primary-btn:active:not(:disabled){transform:scale(.96)}
 #drill-card .nav-row{margin-top:22px;justify-content:space-between}
 #drill-card #skip-btn,#drill-card #next-btn{margin-left:auto}
 #drill-card .link-btn{font-weight:500}

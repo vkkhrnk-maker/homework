@@ -122,16 +122,22 @@
     const personal = document.body.dataset.calmPage === "cabinet";
     const catalog = ["welcome", "catalog"].includes(document.body.dataset.calmPage);
     let visible = 0;
+    // в кабинете — свои и начатые уроки; пока их нет, вместо пустоты — готовые тетради, чтобы было с чего начать (28 ноября 2026)
+    const mine = data => !!data && (data.own || startedLesson(data));
+    const firstRun = personal && ![...lessons.children].some(card => mine(LESSONS.find(item => item.id === card.dataset.lesson)));
     for (const card of lessons.children) {
       const data = LESSONS.find(item => item.id === card.dataset.lesson);
       const category = data?.speak && !data.drill ? "speaking" : "grammar";
-      card.hidden = personal ? !data || !(data.own || startedLesson(data))
+      card.hidden = personal ? (firstRun ? !data || !!data.own : !mine(data))
         : (catalog && data?.own) || (filter !== "all" && filter !== category);
       if (!card.hidden) visible++;
     }
     for (const button of filters.children) button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
-    empty.hidden = visible > 0;
-    empty.textContent = t(personal ? "cabinetEmpty" : "learnyNoLessons");
+    document.body.toggleAttribute("data-cab-first", firstRun);
+    // подпись к образцам стоит над ними, обычная строка «пусто» — на своем месте под сеткой
+    if (firstRun ? empty.nextElementSibling !== lessons : empty.previousElementSibling !== lessons) (firstRun ? lessons.before(empty) : lessons.after(empty));
+    empty.hidden = !firstRun && visible > 0;
+    empty.textContent = t(firstRun ? "cabinetStart" : personal ? "cabinetEmpty" : "learnyNoLessons");
   }
   document.addEventListener("learnylibrarychange", filterLessons);
   const lessonArt = {

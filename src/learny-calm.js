@@ -50,6 +50,7 @@
     cabinetContinue: { ru: "Продолжить урок", en: "Continue lesson" },
     // ссылка называется так же, как страница, на которую ведет («Sample lessons»)
     cabinetCatalog: { ru: "Готовые уроки", en: "Sample lessons" },
+    cabinetStart: { ru: "Начните с\u00a0готового урока или\u00a0вставьте свою домашку в\u00a0поле выше", en: "Start with a sample lesson or paste your homework into the box above" },
     cabinetEmpty: { ru: "Здесь появятся уроки, которые вы\u00a0открыли или\u00a0создали.", en: "Lessons you open or create will appear here." },
     cabinetLocal: { ru: "Уроки и\u00a0прогресс сохраняются в\u00a0этом браузере.", en: "Your lessons and progress are saved in this browser." },
     cabinetStageEnd: { ru: "Итоги этапа", en: "Stage results" },
@@ -57,10 +58,34 @@
     syncBtn: { ru: "Сохранить кабинет", en: "Save my space" },
     syncOn: { ru: "по\u00a0личному коду", en: "under your code" },
     syncOff: { ru: "только в\u00a0этом браузере", en: "this browser only" },
-    spaceSave: { ru: "Сохранить кабинет", en: "Save my space" },
+    spaceSave: { ru: "Войти", en: "Sign in" },
+    authTitle: { ru: "Войти в\u00a0кабинет", en: "Sign in to your space" },
+    authLead: { ru: "Уроки, словарь и\u00a0прогресс будут на\u00a0любом устройстве. Пароль не\u00a0нужен: пришлем код на\u00a0почту", en: "Your lessons, words and progress on any device. No password: we'll email you a code" },
+    authEmail: { ru: "Почта", en: "Email" },
+    authSend: { ru: "Получить код", en: "Get a code" },
+    authSent: { ru: email => `Код отправлен на\u00a0${email}`, en: email => `We sent a code to ${email}` },
+    authCode: { ru: "Код из\u00a0письма", en: "Code from the email" },
+    authResendIn: { ru: n => `Отправить еще раз через ${n}\u00a0с`, en: n => `Resend in ${n}s` },
+    authResend: { ru: "Отправить код еще раз", en: "Resend the code" },
+    authOther: { ru: "Другая почта", en: "Use another email" },
+    authBadEmail: { ru: "Проверьте почту: нужны @ и\u00a0домен, например anna@mail.ru", en: "Check the email: it needs an @ and a domain, like anna@gmail.com" },
+    authBadCode: { ru: n => `Код не\u00a0подходит. Осталось попыток: ${n}`, en: n => `That code doesn't match. Tries left: ${n}` },
+    authExpired: { ru: "Код устарел. Отправьте новый", en: "The code has expired. Send a new one" },
+    authMailFail: { ru: "Письмо не\u00a0ушло. Попробуйте через минуту", en: "The email didn't go out. Try again in a minute" },
+    authOffline: { ru: "Нет связи с\u00a0сервером. Проверьте интернет", en: "Can't reach the server. Check your connection" },
+    authChecking: { ru: "Проверяем…", en: "Checking…" },
+    authSending: { ru: "Отправляем…", en: "Sending…" },
+    authDone: { ru: "Вы\u00a0вошли. Уроки сохраняются в\u00a0кабинете", en: "You're signed in. Your lessons are saved to your space" },
+    authSignedTitle: { ru: "Вы\u00a0в\u00a0кабинете", en: "You're signed in" },
+    authSignedNote: { ru: "Уроки, словарь и\u00a0прогресс сохраняются в\u00a0кабинете. На\u00a0другом устройстве войдите по\u00a0этой\u00a0же почте", en: "Your lessons, words and progress are saved to your space. On another device, sign in with the same email" },
+    authOut: { ru: "Выйти на\u00a0этом устройстве", en: "Sign out on this device" },
+    authOutShort: { ru: "Выйти", en: "Sign out" },
+    authOutDone: { ru: "Вы\u00a0вышли. Уроки остались в\u00a0этом браузере", en: "Signed out. Your lessons stay in this browser" },
+    authSignedLine: { ru: email => `Кабинет: ${email}`, en: email => `Signed in as ${email}` },
     spaceShow: { ru: "Показать код", en: "Show my code" },
     spaceLocal: { ru: "Кабинет сохранен только в\u00a0этом браузере", en: "Your space is saved in this browser only" },
     spaceSavedLine: { ru: "Кабинет сохранен по\u00a0личному коду", en: "Your space is saved under your personal code" },
+    spaceLocalSign: { ru: "Уроки хранятся только в\u00a0этом браузере", en: "Your lessons are kept in this browser only" },
     spaceLead: {
       ru: "Уроки, прогресс и\u00a0словарь сохранятся по\u00a0личному коду. Почта и\u00a0пароль не\u00a0нужны.",
       en: "Your lessons, progress and vocabulary are kept under a personal code. No email, no password."
@@ -347,10 +372,10 @@
   function syncSpaceLine() {
     const note = $one(".desk-storage-note"), button = $one(".desk-sync");
     if (!note || !button) return;
-    const saved = !!spaceCode();
-    note.dataset.ui = saved ? "spaceSavedLine" : "spaceLocal";
-    button.dataset.ui = saved ? "spaceShow" : "spaceSave";
-    note.textContent = t(note.dataset.ui);
+    const saved = !!spaceCode(), email = accountEmail();
+    note.dataset.ui = email ? "authSignedLine" : saved ? "spaceSavedLine" : "spaceLocalSign";
+    button.dataset.ui = email ? "authOutShort" : "spaceSave";
+    note.textContent = email ? t("authSignedLine", email) : t(note.dataset.ui);
     button.textContent = t(button.dataset.ui);
   }
   async function copyText(text) {
@@ -397,64 +422,140 @@
       button.disabled = false;
     }
   }
+  /* Вход по почте (28 ноября 2026, вместо личного кода): почта → код из 6 цифр в письме → кабинет.
+     Сервер отдает ключ кабинета, синхронизация идет по нему, как раньше по личному коду; все, что было в браузере,
+     при первом входе сливается в кабинет. Поле кода — как InputOTP в shadcn: шесть клеток двумя группами,
+     под ними одно настоящее поле (вставка целиком, подстановка кода из уведомления на iPhone) */
+  const ACCOUNT_KEY = "hw-account-email";
+  function accountEmail() { return lsGet(ACCOUNT_KEY) || ""; }
+  const authBase = () => (syncCfg().url || SYNC_DEFAULT_URL).replace(/\/+$/, "");
+  async function authCall(path, body) {
+    try {
+      const res = await fetch(authBase() + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      let out = {};
+      try { out = await res.json(); } catch {}
+      return { ok: res.ok, status: res.status, ...out };
+    } catch { return { ok: false, error: "offline" }; }
+  }
+  function otpHTML() {
+    const slot = '<span class="otp-slot"><span class="otp-char"></span></span>';
+    return `<div class="otp">
+      <input class="otp-input" id="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="${escH(t("authCode"))}">
+      <div class="otp-slots" aria-hidden="true"><div class="otp-group">${slot.repeat(3)}</div><span class="otp-sep"></span><div class="otp-group">${slot.repeat(3)}</div></div>
+    </div>`;
+  }
+  function bindOtp(root, onFull) {
+    const input = root.querySelector(".otp-input"), slots = [...root.querySelectorAll(".otp-slot")], box = root.querySelector(".otp");
+    const paint = () => {
+      const v = input.value, focused = document.activeElement === input, at = Math.min(v.length, 5);
+      slots.forEach((slot, i) => {
+        slot.querySelector(".otp-char").textContent = v[i] || "";
+        slot.classList.toggle("is-active", focused && i === at);
+        slot.classList.toggle("has-caret", focused && i === v.length && v.length < 6);
+      });
+    };
+    input.addEventListener("input", () => {
+      input.value = input.value.replace(/\D/g, "").slice(0, 6);
+      box.classList.remove("is-error");
+      paint();
+      if (input.value.length === 6) onFull(input.value);
+    });
+    ["focus", "blur", "keyup", "click", "select"].forEach(type => input.addEventListener(type, () => requestAnimationFrame(paint)));
+    paint();
+    return {
+      input,
+      error() { box.classList.add("is-error"); input.value = ""; paint(); input.focus(); },
+      lock(on) { input.disabled = on; box.classList.toggle("is-busy", on); }
+    };
+  }
   function spaceSheet(prefill) {
-    const code = spaceCode();
-    if (code && !prefill) {
-      openSheet(`<h3>${t("spaceSavedTitle")}</h3>
-        <p class="space-label">${t("spaceCodeLabel")}</p>
-        <p class="space-code" id="space-code">${escH(code)}</p>
-        <p class="space-note">${t("spaceKeep")}</p>
-        <div class="space-actions">
-          <button class="primary-btn" data-a="code">${t("spaceCopyCode")}</button>
-          <button class="ghost-btn" data-a="link">${t("spaceCopyLink")}</button>
-        </div>
-        <button class="link-btn space-off" data-a="off">${t("spaceOff")}</button>`, el => {
-        el.querySelector("[data-a=code]").onclick = () => copyText(code);
-        el.querySelector("[data-a=link]").onclick = () => copyText(spaceLink());
-        el.querySelector("[data-a=off]").onclick = () => {
+    const email = accountEmail();
+    if (email && spaceCode()) {
+      openSheet(`<h3>${t("authSignedTitle")}</h3>
+        <p class="auth-email">${escH(email)}</p>
+        <p class="auth-note">${t("authSignedNote")}</p>
+        <button class="ghost-btn auth-out" data-a="out">${t("authOut")}</button>`, el => {
+        el.querySelector("[data-a=out]").onclick = () => {
           localStorage.removeItem(SYNC_KEY);
+          localStorage.removeItem(ACCOUNT_KEY);
           syncSpaceLine();
           closeSheet();
-          toast(t("spaceOffDone"));
+          toast(t("authOutDone"));
+          document.dispatchEvent(new CustomEvent("accountchange"));
         };
-        el.querySelector("[data-a=code]").focus({ preventScroll: true });
       });
       return;
     }
-    openSheet(`<h3>${t("spaceSave")}</h3>
-      <p>${t("spaceLead")}</p>
-      <button class="primary-btn space-create" data-a="create">${t("spaceCreate")}</button>
-      <button class="link-btn space-have" data-a="have" aria-expanded="${prefill ? "true" : "false"}" aria-controls="space-enter">${t("spaceHave")}</button>
-      <div class="space-enter" id="space-enter" ${prefill ? "" : "hidden"}>
+    // шаг 1: почта
+    openSheet(`<h3>${t("authTitle")}</h3>
+      <p class="auth-lead">${t("authLead")}</p>
+      <form class="auth-form" novalidate>
         <div class="field">
-          <label for="space-input">${t("spaceCodeLabel")}</label>
-          <input id="space-input" value="${escH(prefill || "")}" placeholder="abcde-fghjk-mnpqr" autocapitalize="off" autocomplete="off" spellcheck="false">
+          <label for="auth-email">${t("authEmail")}</label>
+          <input id="auth-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${escH(prefill || "")}" placeholder="anna@mail.ru">
         </div>
-        <button class="ghost-btn" data-a="open">${t("spaceOpen")}</button>
-      </div>
-      <p class="space-status" id="space-status" aria-live="polite"></p>`, el => {
-      const status = message => { el.querySelector("#space-status").textContent = message; };
-      const create = el.querySelector("[data-a=create]"), have = el.querySelector("[data-a=have]");
-      const enter = el.querySelector("#space-enter"), input = el.querySelector("#space-input"), open = el.querySelector("[data-a=open]");
-      create.onclick = () => connectSpace(newSpaceCode(), status, create);
-      have.onclick = () => {
-        enter.hidden = false;
-        have.setAttribute("aria-expanded", "true");
-        input.focus({ preventScroll: true });
+        <p class="auth-status" id="auth-status" aria-live="polite"></p>
+        <button class="primary-btn auth-go" type="submit">${t("authSend")}</button>
+      </form>`, el => {
+      const form = el.querySelector(".auth-form"), input = el.querySelector("#auth-email"), go = el.querySelector(".auth-go");
+      const status = (key, ...args) => { const p = el.querySelector("#auth-status"); p.textContent = key ? t(key, ...args) : ""; p.classList.toggle("err", !!key && key !== "authSending"); };
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const value = input.value.trim().toLowerCase();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(value)) { status("authBadEmail"); input.focus(); return; }
+        go.disabled = true; status("authSending");
+        const r = await authCall("/api/auth/start", { email: value, lang: S.lang });
+        go.disabled = false;
+        if (r.ok || r.error === "wait") return codeStep(value, r.error === "wait" ? r.seconds : 60);
+        status(r.error === "bad_email" ? "authBadEmail" : r.error === "offline" ? "authOffline" : "authMailFail");
+      });
+      input.focus({ preventScroll: true });
+    });
+  }
+  // шаг 2: код из письма
+  function codeStep(email, wait) {
+    openSheet(`<h3>${t("authTitle")}</h3>
+      <p class="auth-lead">${t("authSent", escH(email))}</p>
+      <div class="field auth-code"><label for="otp-input">${t("authCode")}</label>${otpHTML()}</div>
+      <p class="auth-status" id="auth-status" aria-live="polite"></p>
+      <div class="auth-row"><button class="link-btn" data-a="resend" disabled></button><button class="link-btn" data-a="other">${t("authOther")}</button></div>`, el => {
+      const status = (text, err) => { const p = el.querySelector("#auth-status"); p.textContent = text; p.classList.toggle("err", !!err); };
+      const resend = el.querySelector("[data-a=resend]");
+      let left = wait, timer = 0;
+      const tick = () => {
+        resend.disabled = left > 0;
+        resend.textContent = left > 0 ? t("authResendIn", left) : t("authResend");
+        if (left-- > 0) timer = setTimeout(tick, 1000);
       };
-      const submit = async () => {
-        const typed = cleanCode(input.value);
-        if (typed.length !== 15) { status(t("spaceShort")); return; }
-        status(t("spaceBusy"));
-        open.disabled = true;
-        const found = await spaceExists(prettyCode(typed));
-        open.disabled = false;
-        if (found === false) { status(t("spaceEmpty")); return; }
-        connectSpace(prettyCode(typed), status, open);
+      tick();
+      const otp = bindOtp(el, async code => {
+        otp.lock(true); status(t("authChecking"));
+        const r = await authCall("/api/auth/verify", { email, code });
+        otp.lock(false);
+        if (r.ok && r.code) {
+          clearTimeout(timer);
+          lsSet(ACCOUNT_KEY, email);
+          lsSet(SYNC_KEY, JSON.stringify({ url: syncCfg().url || SYNC_DEFAULT_URL, code: r.code }));
+          try { await runSync(); } catch {}
+          syncSpaceLine();
+          closeSheet();
+          toast(t("authDone"));
+          document.dispatchEvent(new CustomEvent("accountchange"));
+          return;
+        }
+        if (r.error === "bad_code") { status(t("authBadCode", r.left ?? ""), true); otp.error(); return; }
+        if (r.error === "expired") { status(t("authExpired"), true); otp.error(); left = 0; tick(); return; }
+        status(t("authOffline"), true); otp.error();
+      });
+      resend.onclick = async () => {
+        status(t("authSending"));
+        const r = await authCall("/api/auth/start", { email, lang: S.lang });
+        if (r.ok) { status(""); left = 60; tick(); otp.input.focus(); }
+        else if (r.error === "wait") { status(""); left = r.seconds; tick(); }
+        else status(t(r.error === "offline" ? "authOffline" : "authMailFail"), true);
       };
-      open.onclick = submit;
-      input.addEventListener("keydown", event => { if (event.key === "Enter") submit(); });
-      (prefill ? open : create).focus({ preventScroll: true });
+      el.querySelector("[data-a=other]").onclick = () => { clearTimeout(timer); spaceSheet(email); };
+      otp.input.focus({ preventScroll: true });
     });
   }
   // Пункт меню «···» открывает то же окно, а не прежнее с адресом сервера.
@@ -637,6 +738,7 @@
     function homePage() {
       const explicit = location.hash.slice(1);
       if (homePages.includes(explicit)) return explicit;
+      if (explicit === "vocabulary" || explicit === "settings") return "cabinet";   // вкладки кабинета со своим адресом
       if (explicit === "new-lesson" && homePages.includes(history.state?.composerBase)) return history.state.composerBase;
       return LESSONS.some(l => l.own || startedLesson(l)) || getVocab().length ? "cabinet" : "welcome";
     }
@@ -729,7 +831,7 @@
             return;
           }
         }
-        if (hash && hash !== "new-lesson" && !homePages.includes(hash)) history.replaceState(null, "", "#cabinet");
+        if (hash && hash !== "new-lesson" && !homePages.includes(hash) && hash !== "vocabulary" && hash !== "settings") history.replaceState(null, "", "#cabinet");
         if (S.view !== "home") show("home");
         else refresh();
         if (hash === "new-lesson") { openComposer(); takeDraft(); return; }

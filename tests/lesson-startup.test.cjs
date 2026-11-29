@@ -22,3 +22,17 @@ test('helpers used by buildLesson exist before the startup rebuild', () => {
   }
   assert.deepEqual(late, [], 'declared with const/let after rebuildLessons(): ' + late.join(', '));
 });
+
+// Слово-подсказка у пропуска — только начальная форма самого ответа. Синоним (disagreement при ответе conflict)
+// подсказкой не считается: его убирают из-под пропуска и засчитывают как «тоже подходит».
+test('a gap cue counts only when it is a form of the answer', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../src/homework.html'), 'utf8');
+  const from = src.indexOf('const CUE_ODD'), to = src.indexOf('function gapSpaces(');
+  assert.ok(from > 0 && to > from);
+  const cueFits = new Function('stripTags', src.slice(from, to) + '; return cueFits;')(v => String(v).replace(/<[^>]+>/g, ''));
+  const fits = [['drive', 'was driving'], ['not answer', "hadn't answered"], ['go', 'went'], ['be', 'were'], ['agree', 'disagreement'],
+                ['teach', 'taught'], ['announce · formal', 'is to announce'], ['happy', 'unhappiness'], ['eat', 'ate']];
+  for (const [cue, answer] of fits) assert.equal(cueFits(cue, [answer]), true, `${cue} → ${answer}`);
+  const odd = [['disagreement', 'conflict'], ['goal', 'objective'], ['meeting', 'stand-up'], ['fix', 'resolve']];
+  for (const [cue, answer] of odd) assert.equal(cueFits(cue, [answer]), false, `${cue} ≠ ${answer}`);
+});
