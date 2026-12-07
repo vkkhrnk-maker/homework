@@ -2288,6 +2288,8 @@ const UI = {
   navDrill:     { ru: "Тренажер", en: "Practice" },
   navMatch:     { ru: "Значения", en: "Meanings" },
   navSpeak:     { ru: "Говорение", en: "Speaking" },
+  navSpeakW:    { ru: "Письмо", en: "Writing" },
+  navSpeakM:    { ru: "Говорение и\u00a0письмо", en: "Speaking & writing" },
   navReading:   { ru: "Текст", en: "Text" },
   toReading:    { ru: "Перейти к\u00a0тексту →", en: "Go to the text →" },
   readingToQuestions: { ru: "Ответить на\u00a0вопросы к\u00a0тексту →", en: "Answer the questions →" },
@@ -2488,6 +2490,8 @@ const UI = {
   extendTheory: { ru: "Теория", en: "Theory" },
   extendDrill:  { ru: "Тренажер", en: "Practice" },
   extendSpeak:  { ru: "Говорение", en: "Speaking" },
+  extendSpeakW: { ru: "Письмо", en: "Writing" },
+  extendSpeakM: { ru: "Говорение и\u00a0письмо", en: "Speaking & writing" },
   parseBad:     { ru: "ИИ вернул урок в\u00a0неподходящем формате. Попробуйте еще раз.",
                   en: "The AI returned the lesson in an unusable format. Try again." },
   parseRefused: { ru: "ИИ не\u00a0стал разбирать этот текст. Проверьте, что вставлен именно урок.",
@@ -2572,6 +2576,8 @@ const UI = {
   speakNeedGemini:{ ru: "Claude не\u00a0умеет слушать аудио, поэтому голос проверяет бесплатный Gemini. Подключите его в\u00a0меню\u00a0— или\u00a0напишите ответ, его проверит и\u00a0Claude.", en: "Claude can't listen to audio, so voice answers are checked by free Gemini. Connect it in the menu, or type the answer and Claude will check it." },
   micDenied:    { ru: "Нет доступа к\u00a0микрофону. Разрешите его в\u00a0настройках телефона и\u00a0попробуйте снова.", en: "No microphone access. Allow it in your phone settings and try again." },
   reportSpeak:  { ru: "Говорение", en: "Speaking" },
+  reportSpeakW: { ru: "Письмо", en: "Writing" },
+  reportSpeakM: { ru: "Говорение и\u00a0письмо", en: "Speaking & writing" },
   reportAnswer: { ru: "Ответ", en: "Answer" },
   reportFixes:  { ru: "Исправления", en: "Corrections" },
   reportBetter: { ru: "Лучше", en: "Better" },
@@ -2707,10 +2713,14 @@ const UI = {
   matchDoneH:   { ru: "Готово", en: "Done" },
   matchDoneP:   { ru: "Осталось самое полезное\u00a0— проговорить вслух.", en: "The most useful part is left — saying it out loud." },
   toSpeak:      { ru: "К\u00a0говорению →", en: "To speaking →" },
+  toSpeakW:     { ru: "К\u00a0письму →", en: "To writing →" },
+  toSpeakM:     { ru: "К\u00a0говорению и\u00a0письму →", en: "To speaking & writing →" },
   rightAnswer:  { ru: k => `Правильный ответ: ${k}`, en: k => `Correct answer: ${k}` },
 
   speakEyebrow: { ru: "45–90\u00a0секунд на\u00a0ответ", en: "45–90 seconds per answer" },
   speakTitle:   { ru: "Говорение", en: "Speaking" },
+  speakTitleW:  { ru: "Письмо", en: "Writing" },
+  speakTitleM:  { ru: "Говорение и\u00a0письмо", en: "Speaking & writing" },
   howToAnswer:  { ru: "Как отвечать", en: "How to answer" },
   howToAnswerText: { ru: "Вслух, полным предложением, обязательно с\u00a0модальным глаголом. Не\u00a0«Spain»\u00a0— а\u00a0«I might go to Spain next summer».",
                      en: "Out loud, in a full sentence, always with a modal verb. Not \"Spain\" — but \"I might go to Spain next summer\"." },
@@ -2735,6 +2745,8 @@ const UI = {
   wordsDone:    { ru: "Слова пройдены", en: "Words complete" },
   countWords:   { ru: n => `${n} ${plural(n, "слово", "слова", "слов")}`, en: n => `${n} ${n === 1 ? "word" : "words"}` },
   tileSpeak:    { ru: "Говорение", en: "Speaking" },
+  tileSpeakW:   { ru: "Письмо", en: "Writing" },
+  tileSpeakM:   { ru: "Говорение и\u00a0письмо", en: "Speaking & writing" },
   tileOf:       { ru: n => `из\u00a0${n}`, en: n => `of ${n}` },
   tileCorrect:  { ru: n => `верно: ${n}`, en: n => `${n} correct` },
   tileSpoken:   { ru: n => `${n} пройдено`, en: n => `${n} covered` },
@@ -5044,7 +5056,7 @@ function buildExtension(l, raw) {
   return { next, changes, summary: raw.summary ? bi(raw.summary) : "" };
 }
 function extendPreviewHTML(l, ex) {
-  const name = b => b === "match" ? L((ex.next.match || l.match).navLabel || (ex.next.match || l.match).title) : t(b === "theory" ? "navTheory" : b === "drill" ? "extendDrill" : "extendSpeak");
+  const name = b => b === "match" ? L((ex.next.match || l.match).navLabel || (ex.next.match || l.match).title) : (b === "speak" ? ts("extendSpeak", l) : t(b === "theory" ? "navTheory" : "extendDrill"));
   return (ex.summary ? `<p>${L(ex.summary)}</p>` : "") + ex.changes.map(c => {
     const vocab = (ex.next.match || l.match)?.kind === "vocab";
     const head = c.mode === "add" ? t("extendAdd", name(c.block), c.n) : t("extendReplace", name(c.block), c.was, c.n);
@@ -5330,7 +5342,7 @@ const LESSON_ILLUSTRATIONS = {
 function stepProgress(l) {
   const p = S.progress[l.id] || {}, names = { theory: "navTheory", reading: "navReading", drill: "navDrill", match: "navMatch", speak: "navSpeak" };
   return lessonSteps(l).map(key => {
-    const label = key === "match" && l.match?.navLabel ? L(l.match.navLabel) : t(names[key]);
+    const label = key === "match" && l.match?.navLabel ? L(l.match.navLabel) : key === "speak" ? ts("navSpeak", l) : t(names[key]);
     if (key === "theory") return { key, label, total: 0, n: p.theorySeen ? 1 : 0, done: !!p.theorySeen };
     if (key === "reading") return { key, label, total: 0, n: p.readingSeen ? 1 : 0, done: !!p.readingSeen };
     const total = key === "drill" ? l.drill.items.length : key === "match" ? matchItems(l).length : speakItems(l).length;
@@ -5431,7 +5443,7 @@ function renderTabs() {
   if (!S.lessonId) { $("#tabs").innerHTML = ""; return; }
   const l = lesson(), steps = lessonSteps(l);
   const names = { theory: "navTheory", reading: "navReading", drill: "navDrill", match: "navMatch", speak: "navSpeak" };
-  const label = v => (v === "match" && l.match?.navLabel) ? L(l.match.navLabel) : t(names[v]);
+  const label = v => (v === "match" && l.match?.navLabel) ? L(l.match.navLabel) : v === "speak" ? ts("navSpeak", l) : t(names[v]);
   $("#tabs").innerHTML =
     `<button class="tab" data-view="home"><span aria-hidden="true">←</span> ${t("navHome")}</button>
      <span class="tab-divider"></span>` +
@@ -6071,7 +6083,7 @@ function localOutcome(l, d) {
   const parts = [];
   if (d.st.drill) parts.push(`${t("tileDrill")} ${d.st.drill.ok}/${d.st.drill.total}`);
   if (d.st.match) parts.push(`${matchLabels(l).tile} ${d.st.match.ok}/${d.st.match.total}`);
-  if (d.st.speak) parts.push(`${t("tileSpeak")} ${d.st.speak.done}/${d.st.speak.total}`);
+  if (d.st.speak) parts.push(`${ts("tileSpeak", l)} ${d.st.speak.done}/${d.st.speak.total}`);
   const weak = d.fixes.slice(0, 3).map(f => ({ topic: `${f.said} → ${f.better}`, example: f.why }));
   return { summary: parts.join(" · "), strengths: [], weak, next: weak.length ? [t("outLocalNext")] : [] };
 }
@@ -6648,7 +6660,7 @@ function renderDrillDone() {
   const st = drillStats();
   const steps = lessonSteps(l), next = steps[steps.indexOf("drill") + 1];
   const hasNext = !!next;
-  const nextLabel = next === "match" ? (l.match.navLabel ? `${L(l.match.navLabel)} →` : t("toMatch")) : next === "speak" ? t("toSpeak") : t("toLessons");
+  const nextLabel = next === "match" ? (l.match.navLabel ? `${L(l.match.navLabel)} →` : t("toMatch")) : next === "speak" ? ts("toSpeak", l) : t("toLessons");
 
   const headline = open.length === 0 ? t("perfect") : t("reviewTitle");
   let sub;
@@ -6789,7 +6801,7 @@ function renderMatch() {
       <h2>${t("matchDoneH")}</h2><p>${next === "speak" ? t("matchDoneP") : next ? t("perfectSubMore") : t("perfectSubEnd")}</p>
       ${hasSpeak ? "" : `<div id="out-slot"></div><div id="sug-slot"></div>`}
       <div class="nav-row" style="justify-content:center">
-        <button class="primary-btn" data-goto="${next || "home"}">${next === "drill" ? t("toDrill") : next === "speak" ? t("toSpeak") : t("toLessons")}</button>
+        <button class="primary-btn" data-goto="${next || "home"}">${next === "drill" ? t("toDrill") : next === "speak" ? ts("toSpeak", l) : t("toLessons")}</button>
         <button class="ghost-btn" id="restart-match">${t("restartMatch")}</button>
       </div></div>`;
     $$("#match-card [data-goto]").forEach(b => b.addEventListener("click", () => show(b.dataset.goto)));
@@ -6923,7 +6935,8 @@ function renderSpeak() {
   $("[data-ui=speakEyebrow]").textContent = document.documentElement.dataset.style === "learny" ? l.title : cfg.eyebrow
     ? `${t("stepN", lessonSteps(l).indexOf("speak") + 1)} · ${L(cfg.eyebrow)}`
     : t("speakEyebrow");
-  $("[data-ui=howToAnswerText]").textContent = cfg.howTo ? uiText(L(cfg.howTo)) : t("howToAnswerText");
+  $("[data-ui=speakTitle]").textContent = ts("speakTitle", l);
+  $("[data-ui=howToAnswerText]").textContent = speakKind(l) === "write" ? t("howToWrite") : cfg.howTo ? uiText(L(cfg.howTo)) : t("howToAnswerText");
   /* 29 ноября 2026, Виктория: «зачем тут такие фразы, они же вообще не помогают». ИИ клал общие разговорные фразы,
      не связанные ни с вопросом, ни с уроком. В своем уроке на слова под вопросом теперь слова урока: их и надо применить в ответе */
   const lessonWords = l.own && l.match?.kind === "vocab" ? [...new Set(l.match.pool || [])] : [];
@@ -6941,7 +6954,7 @@ function renderSpeak() {
   const i = p.i, q = SP[i], ans = p.answers[i];
   /* письменное задание открывается сразу полем (29 ноября 2026, Виктория: «тут скорее нужен сразу инпут»): записать голосом
      такое задание нельзя, и кнопка «Написать ответ» была лишним шагом перед единственным действием */
-  if (speakUI.i !== i) { speakUI.i = i; speakUI.mode = isWriteTask(q) && !ans ? "typing" : "idle"; speakUI.err = ""; }
+  if (speakUI.i !== i || speakUI.l !== l.id) { speakUI.i = i; speakUI.l = l.id; speakUI.mode = isWriteTask(q) && !ans ? "typing" : "idle"; speakUI.err = ""; }
   const last = i === SP.length - 1;
   const writing = isWriteTask(q), range = writing ? wordRange(q) : null;
   $("#timer").style.display = writing ? "none" : "";
@@ -7157,7 +7170,17 @@ const withTimeout = (promise, ms) => new Promise((res, rej) => {
 });
 
 /* задание на письмо («Write 200–250 words…») — не говорение: ему нужен текст, а не запись и таймер */
-const isWriteTask = q => q && (q.mode === "write" || /^\s*write\b/i.test(plain(q.q)) || /written|writing|письм/i.test(plain(L(q.group) || "")));
+/* 7 декабря 2026, Виктория: «загрузила задание на письмо, а он предлагает делать его в спикинге». ИИ не всегда ставит
+   mode: "write", поэтому письмо узнаем и по формулировке: compose, draft, essay, email, «N words», make up sentences, «напишите» */
+const WRITE_TASK_RE = /^\s*(write|compose|draft|rewrite|make up)\b|^\s*(напиши|написать|составь|сочини|перепиши)|\b(essay|e-?mail|letter|paragraph|review|report|article|composition|blog post)\b.{0,40}\b(write|words)\b|\b(write|compose|draft)\s+(a|an|your|the|\d+|some|a few|several)\b|\b\d{2,4}\s*(?:[–-]\s*\d{2,4}\s*)?words\b|\bin writing\b|сочинени|эссе|напишите|письм[оа](?![а-яё])|\d{2,4}\s*(?:[–-]\s*\d{2,4}\s*)?слов/i;
+const isWriteTask = q => q && q.ref !== "reading" && (q.mode === "write" || WRITE_TASK_RE.test(plain(q.q)) || /written|writing|письм/i.test(plain(L(q.group) || "")));
+/* шаг «свой ответ» называем по тому, что в нем лежит: одно письмо — «Письмо», вперемешку — «Говорение и письмо» */
+function speakKind(l) {
+  const items = l && speakItems(l) || [];
+  const w = items.filter(isWriteTask).length;
+  return !w ? "speak" : w === items.length ? "write" : "mixed";
+}
+const ts = (key, l = lesson()) => { const k = speakKind(l); return t(k !== "speak" && UI[key + (k === "write" ? "W" : "M")] ? key + (k === "write" ? "W" : "M") : key); };
 const wordRange = q => { const m = plain(q.q).match(/(\d{2,4})\s*[–-]\s*(\d{2,4})\s*words/i); return m ? [+m[1], +m[2]] : null; };
 function speakPrompt(q, how) {
   const l = lesson(), W = isWriteTask(q), voice = /audio/i.test(how);
@@ -7250,7 +7273,7 @@ function renderLessonDone() {
   const tiles = [];
   if (st.drill) tiles.push(`${t("tileDrill")} ${st.drill.ok}/${st.drill.total}`);
   if (st.match) tiles.push(`${matchLabels(l).tile} ${st.match.ok}/${st.match.total}`);
-  if (st.speak) tiles.push(`${t("tileSpeak")} ${st.speak.done}/${st.speak.total}`);
+  if (st.speak) tiles.push(`${ts("tileSpeak", l)} ${st.speak.done}/${st.speak.total}`);
   const allDone = lessonCompletion(stepProgress(l)).complete;
   $("#speak-card").innerHTML = `
     <div class="done-card">
@@ -7298,7 +7321,7 @@ function reportGaps() {
   const add = (key, label, done, total) => { if (total && done < total) out.push({ key, label, done, total }); };
   if (l.drill) add("drill", t("tileDrill"), Object.keys(p.drill.answered).length, l.drill.items.length);
   if (l.match) add("match", matchLabels(l).tile, Object.keys(p.match.answered).length, matchItems(l).length);
-  if (l.speak) add("speak", t("tileSpeak"), Object.keys(p.speak.answers || {}).filter(k => p.speak.answers[k]?.check).length, speakItems(l).length);
+  if (l.speak) add("speak", ts("tileSpeak", l), Object.keys(p.speak.answers || {}).filter(k => p.speak.answers[k]?.check).length, speakItems(l).length);
   return out;
 }
 async function openReport(from) {
@@ -7418,11 +7441,11 @@ function renderReport() {
     <div class="report-summary" style="margin-top:14px">
       ${st.drill ? tile(t("tileDrill"), `${st.drill.done}/${st.drill.total}`, t("tileCorrect", st.drill.ok)) : ""}
       ${st.match ? tile(matchLabels(l).tile, `${st.match.done}/${st.match.total}`, t("tileCorrect", st.match.ok)) : ""}
-      ${st.speak ? tile(t("tileSpeak"), `${st.speak.done}/${st.speak.total}`, t("tileSpoken", st.speak.done)) : ""}
+      ${st.speak ? tile(ts("tileSpeak", l), `${st.speak.done}/${st.speak.total}`, t("tileSpoken", st.speak.done)) : ""}
     </div>
     ${rows.drill.length ? table(t("groupDrill"), rows.drill) : ""}
     ${rows.match.length ? table(matchLabels(l).group, rows.match) : ""}
-    ${rows.speak.length ? `<div class="report-group">${t("reportSpeak")}</div>` + rows.speak.map(r => `<div class="sp-rep">
+    ${rows.speak.length ? `<div class="report-group">${ts("reportSpeak", l)}</div>` + rows.speak.map(r => `<div class="sp-rep">
       <b>${r.n}. ${escT(r.q)}</b><p>${escT(r.answer)}</p>
       ${r.fixes.length ? `<small>${t("reportFixes")}: ${r.fixes.map(escT).join("; ")}</small>` : ""}
       ${r.better ? `<small>${t("reportBetter")}: ${escT(r.better)}</small>` : ""}</div>`).join("") : ""}
@@ -7440,7 +7463,7 @@ function buildReportText() {
   lines.push("");
   if (st.drill) lines.push(`${t("tileDrill")}: ${st.drill.ok}/${st.drill.total}`);
   if (st.match) lines.push(`${matchLabels(l).tile}: ${st.match.ok}/${st.match.total}`);
-  if (st.speak) lines.push(`${t("tileSpeak")}: ${st.speak.done}/${st.speak.total}`);
+  if (st.speak) lines.push(`${ts("tileSpeak", l)}: ${st.speak.done}/${st.speak.total}`);
   const block = (title, all) => {
     if (!all.length) return;
     const { answered: list, skipped } = splitSkipped(all);
@@ -7456,7 +7479,7 @@ function buildReportText() {
   if (rows.drill.length) block(t("groupDrill"), rows.drill);
   if (rows.match.length) block(matchLabels(l).group, rows.match);
   if (rows.speak.length) {
-    lines.push("", t("reportSpeak"));
+    lines.push("", ts("reportSpeak", l));
     rows.speak.forEach(r => {
       lines.push(`${r.n}. ${r.q}`, `   ${t("reportAnswer")}: ${r.answer}`);
       if (r.fixes.length) lines.push(`   ${t("reportFixes")}: ${r.fixes.join("; ")}`);
@@ -7505,11 +7528,11 @@ tr.bad{background:rgba(180,68,47,.05)}
 <div class="tiles">
   ${st.drill ? `<div class="tile"><div class="l">${esc(t("tileDrill"))}</div><div class="v">${st.drill.ok}/${st.drill.total}</div></div>` : ""}
   ${st.match ? `<div class="tile"><div class="l">${esc(matchLabels(l).tile)}</div><div class="v">${st.match.ok}/${st.match.total}</div></div>` : ""}
-  ${st.speak ? `<div class="tile"><div class="l">${esc(t("tileSpeak"))}</div><div class="v">${st.speak.done}/${st.speak.total}</div></div>` : ""}
+  ${st.speak ? `<div class="tile"><div class="l">${esc(ts("tileSpeak", l))}</div><div class="v">${st.speak.done}/${st.speak.total}</div></div>` : ""}
 </div>
 ${rows.drill.length ? tbl(t("groupDrill"), rows.drill) : ""}
 ${rows.match.length ? tbl(matchLabels(l).group, rows.match) : ""}
-${rows.speak.length ? `<h2>${esc(t("reportSpeak"))}</h2>` + rows.speak.map(r => `<div class="sp"><b>${r.n}. ${esc(r.q)}</b><p>${esc(r.answer)}</p>${r.fixes.length ? `<p class="m">${esc(t("reportFixes"))}: ${esc(r.fixes.join("; "))}</p>` : ""}${r.better ? `<p class="m">${esc(t("reportBetter"))}: ${esc(r.better)}</p>` : ""}</div>`).join("") : ""}
+${rows.speak.length ? `<h2>${esc(ts("reportSpeak", l))}</h2>` + rows.speak.map(r => `<div class="sp"><b>${r.n}. ${esc(r.q)}</b><p>${esc(r.answer)}</p>${r.fixes.length ? `<p class="m">${esc(t("reportFixes"))}: ${esc(r.fixes.join("; "))}</p>` : ""}${r.better ? `<p class="m">${esc(t("reportBetter"))}: ${esc(r.better)}</p>` : ""}</div>`).join("") : ""}
 </div></body></html>`;
 }
 $("#report-btn").addEventListener("click", () => openReport());
