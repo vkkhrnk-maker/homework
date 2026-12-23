@@ -188,10 +188,10 @@ notebook_html = notebook_html.replace('<meta charset="utf-8">', '<meta charset="
 DARK_READY = False
 if not DARK_READY:
     notebook_html = notebook_html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>if (!/[?&]dark=1(&|$)/.test(location.search)) { document.documentElement.dataset.theme = "light"; document.documentElement.dataset.themeMode = "light"; }</script>', 1)
-# Стилистика лендинга G (23 ноября 2026): Geist 400 — интерфейс и английский текст, Sofia Sans Extra Condensed 900 — крупные заголовки,
+# Стилистика лендинга G (23 ноября 2026): Geist 500 — интерфейс и английский текст, Sofia Sans Extra Condensed 900 — крупные заголовки,
 # Caveat 600 — пометки от руки. Других начертаний приложение не грузит: Golos Text и Literata нижних слоев убраны.
 notebook_html = re.sub(r'<link rel="stylesheet" crossorigin="anonymous" href="https://fonts\.googleapis\.com/css2\?family=Golos\+Text[^"]*">\n?', "", notebook_html)
-notebook_html = notebook_html.replace("</head>", '<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@400&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">\n<style id="learny-notebook-app">\n' + paper_css + notebook_css + "\n</style>\n</head>", 1)
+notebook_html = notebook_html.replace("</head>", '<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">\n<style id="learny-notebook-app">\n' + paper_css + notebook_css + "\n</style>\n</head>", 1)
 notebook_body, notebook_end = notebook_html.rsplit("</body>", 1)
 notebook_html = notebook_body + '<script id="learny-notebook-app-script">\n' + notebook_js + "\n</script>\n</body>" + notebook_end
 pages["index.html"] = pages["learny.html"] = notebook_html
@@ -205,7 +205,7 @@ if grey_css.exists():
 type_css = ROOT / "src" / "learny-type-probe.css"
 if type_css.exists():
     type_html = notebook_html.replace("if ('serviceWorker' in navigator) addEventListener('load'", "if (false) addEventListener('load'", 1)
-    type_html = type_html.replace("family=Caveat:wght@600&family=Geist:wght@400&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap", "family=Bricolage+Grotesque:opsz,wdth,wght@12..96,85,800;12..96,100,400;12..96,100,500&family=Caveat:wght@600&family=TikTok+Sans:opsz,wdth,wght@12..36,85,800;12..36,100,400;12..36,100,500&display=swap")
+    type_html = type_html.replace("family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap", "family=Bricolage+Grotesque:opsz,wdth,wght@12..96,85,800;12..96,100,400;12..96,100,500&family=Caveat:wght@600&family=TikTok+Sans:opsz,wdth,wght@12..36,85,800;12..36,100,400;12..36,100,500&display=swap")
     (ROOT / "learny-type-probe.html").write_text(type_html.replace("</head>", '<style id="learny-type-probe">\n' + type_css.read_text(encoding="utf-8") + "\n</style>\n</head>", 1), encoding="utf-8")
 if "--previews-only" in sys.argv:
     print("Собраны три варианта Calm для сравнения")

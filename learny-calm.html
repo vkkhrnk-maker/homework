@@ -8885,9 +8885,9 @@ function buildReportHTML() {
 <tbody>${list.map(row).join("\n")}${skipped.length ? `<tr><td class="m" colspan="4">${t("skippedRows", skipped.length, rangesOf(skipped))}</td></tr>` : ""}</tbody></table>`; };
   return `<!DOCTYPE html><html lang="${S.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escH(t("reportFor"))} — ${escH(l.title)}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@400&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap"><style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap"><style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#1a171c;font:400 16px/1.5 Geist,system-ui,-apple-system,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:#1a171c;font:500 16px/1.5 Geist,system-ui,-apple-system,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
 .wrap{max-width:808px;margin:0 auto;padding:48px 24px 96px}
 h1,h2,.v{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;color:#000;text-box:trim-both cap alphabetic}
 h1{margin:0;font-size:72px;line-height:.85;letter-spacing:-.01em;text-wrap:balance}
@@ -8899,7 +8899,7 @@ h2{margin:48px 0 16px;font-size:40px;line-height:.9}
 .m{color:#5b5660}
 table{width:100%;border-collapse:collapse}
 tr{border-bottom:1px solid rgba(60,45,30,.15)}
-th{padding:0 16px 8px 0;text-align:left;font-weight:400;font-size:14px;color:#77717c}
+th{padding:0 16px 8px 0;text-align:left;font-weight:500;font-size:14px;color:#77717c}
 td{padding:12px 16px 12px 0;vertical-align:baseline}
 .num{width:1%;font-size:14px;color:#77717c;white-space:nowrap}
 .hand{font:600 22px/1 Caveat,"Bradley Hand",cursive;color:#4a1fbe;white-space:nowrap}

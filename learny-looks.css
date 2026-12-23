@@ -1,17 +1,17 @@
 /* Стилистика лендинга Learny — вид G, утвержден 23 ноября 2026. Правила и причины — DESIGN.md (шрифты, цвет, компоненты).
    Файл подключен к лендингу всегда (атрибут data-look="g" на <html>); остальные атрибуты состояния ставит learny-looks.js.
-   Шрифты: Geist 400 — интерфейс и английский текст; Sofia Sans Extra Condensed 900 — все крупное, чистым черным или белым;
+   Шрифты: Geist 500 (Medium, с 23 декабря 2026; до этого 400) — интерфейс и английский текст; Sofia Sans Extra Condensed 900 — все крупное, чистым черным или белым;
    Caveat 600 — только пометки от руки. Литерата на лендинге больше не используется.
    Цвет: глубокий зеленый #0e6b44, лайм #c8f26a с текстом #0b3a24, тетрадь розовая #f2619c, столы — цвета шагов.
    Все нажимаемое — пилюли; размеры текста 12, 14, 16, 20, главные кнопки 24 (на телефоне 18). */
 
 html[data-look]{--ui:"Geist",system-ui,-apple-system,sans-serif;--disp:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
-html[data-look] body.ld{letter-spacing:-.01em}
+html[data-look] body.ld{font-weight:500;letter-spacing:-.01em}   /* базовое начертание Geist 500 задано явно, чтобы вычисленный вес совпадал с отрисованным */
 
 /* ---------- интерфейсные строки, раньше набранные Литератой, — гротеском ---------- */
 html[data-look] .ld-nbtab{font:500 16px/1 var(--ui);letter-spacing:-.01em}
 html[data-look] .ld-nbmeta{font-weight:500;letter-spacing:.06em}
-html[data-look] .ld-foot ul{font:400 19px/1.2 var(--ui);letter-spacing:-.02em}
+html[data-look] .ld-foot ul{font:500 19px/1.2 var(--ui);letter-spacing:-.02em}
 html[data-look] :is(.ld-shelf-h p,.ld-nbbody small,.ld-back p,.ld-caps p){letter-spacing:-.015em}
 html[data-look] .lede{text-wrap:pretty}
 
@@ -20,11 +20,11 @@ html[data-look] .lede{text-wrap:pretty}
 html[data-look="g"] :is(.ld-copy h1,.ld-own h2,.ld-foot-say),
 html[data-look="g"][lang="ru"] :is(.ld-copy h1,.ld-own h2,.ld-foot-say){font-family:var(--disp);font-weight:900;letter-spacing:-.006em;line-height:.84}
 /* заголовки разделов и карточек — светлый гротеск крупно, как «Featured Projects» и названия проектов */
-html[data-look="g"] .ld-shelf h2{font:300 clamp(44px,5vw,76px)/1 var(--ui);letter-spacing:-.04em}
+html[data-look="g"] .ld-shelf h2{font:500 clamp(44px,5vw,76px)/1 var(--ui);letter-spacing:-.04em}
 html[data-look="g"] :is(.ld-nbbody b,.ld-back h3,.ld-caps h3),
-html[data-look="g"][lang="ru"] :is(.ld-shelf h2,.ld-nbbody b,.ld-back h3,.ld-caps h3){font-family:var(--ui);font-weight:300;letter-spacing:-.035em}
+html[data-look="g"][lang="ru"] :is(.ld-shelf h2,.ld-nbbody b,.ld-back h3,.ld-caps h3){font-family:var(--ui);font-weight:500;letter-spacing:-.035em}
 /* описание под заголовком — светлый крупный текст основного цвета, с явным воздухом сверху и снизу */
-html[data-look="g"] .ld-copy .lede{margin-top:clamp(44px,5.2vw,76px);max-width:22.5em;font:300 clamp(19px,1.75vw,25px)/1.38 var(--ui);letter-spacing:-.022em;color:var(--ink)}
+html[data-look="g"] .ld-copy .lede{margin-top:clamp(44px,5.2vw,76px);max-width:22.5em;font:500 clamp(19px,1.75vw,25px)/1.38 var(--ui);letter-spacing:-.022em;color:var(--ink)}
 html[data-look="g"] .ld-copy .split{margin-top:clamp(28px,2.8vw,40px)}
 
 /* слово на обложке — плакатом, узким жирным */
@@ -42,7 +42,7 @@ html[data-look="g"] .ld-nb .nb-word{font-size:41cqw}
   html[data-look="g"] .lk-notch::before{right:100%;background:radial-gradient(circle at 0 100%,transparent 19.5px,var(--lk-plate,#efedf1) 20px)}
   html[data-look="g"] .lk-notch::after{left:100%;background:radial-gradient(circle at 100% 100%,transparent 19.5px,var(--lk-plate,#efedf1) 20px)}
   html[data-look="g"] .lk-notch :is(a,.ld-lang-b){position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 9px;border-radius:10px;
-    font:400 15px/1 var(--ui);letter-spacing:.005em;color:var(--ink);
+    font:500 15px/1 var(--ui);letter-spacing:.005em;color:var(--ink);
     transition:background-color .22s var(--ease),color .22s var(--ease),padding .32s var(--ease)}
   html[data-look="g"] .lk-notch .ld-loop{display:none}
   html[data-look="g"] .lk-notch :is(a,.ld-lang-b):focus-visible,
@@ -90,7 +90,7 @@ html[data-look][lang][data-look="g"] .ld-nb .nb-word{font-size:29cqw}
 /* крупные слова на карточках картотеки (must, roots…) — тем же округлым, что и названия уроков */
 html[data-look][lang][data-look="g"] .ld-nbclip .nb-word{font-family:var(--round);font-weight:800;letter-spacing:-.04em;line-height:.86}
 /* текст упражнений: Geist обычным начертанием, плотнее */
-html[data-look][lang][data-look="g"] :is(.sentence,.ld-demo .ex,.ld-demo .rep,.ld-answers,.ld-voice .ask,.wcard b){font-weight:400;letter-spacing:-.02em}
+html[data-look][lang][data-look="g"] :is(.sentence,.ld-demo .ex,.ld-demo .rep,.ld-answers,.ld-voice .ask,.wcard b){font-weight:500;letter-spacing:-.02em}
 
    
 
@@ -109,11 +109,11 @@ html[data-look][lang][data-look="g"] .ld-nb .nb-word{font-family:var(--disp);fon
    правило «must» на странице теории — узким, как все крупные слова */
 html[data-look][lang][data-look="g"] :is(.ld-back h3,.ld-caps h3){font-family:var(--round);font-weight:700;letter-spacing:.005em;line-height:1;text-transform:uppercase;text-wrap:balance}
 html[data-look][lang][data-look="g"] .ld-demo .rule-h{font-family:var(--disp);font-weight:900;letter-spacing:-.006em}
-/* меньше начертаний. Четыре на всю страницу: Geist 400, узкий 900, округлый 700, Caveat 600.
+/* меньше начертаний. Четыре на всю страницу: Geist 500 (Medium, с 23 декабря 2026), узкий 900, округлый 700, Caveat 600.
    Кнопки тоже Regular: их и так выделяют форма, заливка и стрелка; мелкие подписи держат размер, цвет и заглавные.
-   Других весов страница не загружает, поэтому 500–700 в общих стилях рисуются как 400; ложный жирный выключен */
+   Других весов Geist страница не загружает, поэтому 300–700 в общих стилях рисуются как 500; ложный жирный выключен */
 html[data-look="g"] body{font-synthesis:none}
-html[data-look][lang][data-look="g"] .ld-copy .lede{font-weight:400}
+html[data-look][lang][data-look="g"] .ld-copy .lede{font-weight:500}
 html[data-look][lang][data-look="g"] .ld-nbclip .nb-word{font-weight:700}
 html[data-look="g"] :is(.gap .fixword,.fx-in ins,.ld-answers ins){font-weight:600}
 
@@ -151,7 +151,7 @@ html[data-look][lang][data-look="g"] .ld-copy .lede{max-width:26em;font-size:16p
 .ld-demo .lk-ring-card{position:relative;display:flex;flex-direction:column;justify-content:center;gap:.3em;width:6.4em;height:3.7em;padding:0 .7em 0 1.35em;border-radius:.28em;
   background:#fff;box-shadow:0 0 0 1px rgba(26,23,28,.14),.14em .14em 0 0 #fbe8a6,.14em .14em 0 1px rgba(26,23,28,.12),.28em .28em 0 0 #d0e1fb,.28em .28em 0 1px rgba(26,23,28,.1)}
 .ld-demo .lk-ring-card::before{content:"";position:absolute;left:.42em;top:.42em;width:.36em;height:.36em;border-radius:50%;background:var(--paper-surface,#fff);box-shadow:inset 0 0 0 1px rgba(26,23,28,.25)}
-.ld-demo .lk-ring-card b{font:400 .8em/1 var(--ui);color:var(--ink)}
+.ld-demo .lk-ring-card b{font:500 .8em/1 var(--ui);color:var(--ink)}
 .ld-demo .lk-ring-card i{font:600 .62em/1 var(--hand);font-style:normal;color:var(--ball)}
 .ld-demo .lk-ring-loop{position:absolute;left:.18em;top:-.42em;width:.85em;height:1.15em;border:.12em solid #a9a5ae;border-radius:50%;clip-path:inset(0 0 46% 0)}
 
@@ -266,7 +266,7 @@ html[data-look][lang][data-look="g"][data-cover="green"] .ld-fill{height:52px;pa
 html[data-cover="green"] .ld-starts{gap:10px}
 /* главное действие — та же лаймовая кнопка, что на первом экране, только крупнее; желтая печать отклонена: «слишком простая» */
 html[data-look][lang][data-cover="green"] .ld-round{display:inline-flex;align-items:center;gap:14px;width:auto;aspect-ratio:auto;height:64px;padding:0 26px 0 30px;
-  border-radius:14px;background:var(--acc);color:var(--on-acc);font:400 20px/1 var(--ui);letter-spacing:-.01em;rotate:0deg;
+  border-radius:14px;background:var(--acc);color:var(--on-acc);font:500 20px/1 var(--ui);letter-spacing:-.01em;rotate:0deg;
   outline:1px solid color-mix(in srgb,var(--on-acc) 30%,transparent);outline-offset:-5px}
 html[data-cover="green"] .ld-round::before,html[data-cover="green"] .ld-round::after{content:none}
 html[data-cover="green"] .ld-round br{display:none}
@@ -318,8 +318,8 @@ html[data-look][lang][data-look="g"] :is(.ld-copy .lede,.ld-shelf-h p,.ld-nbbody
 html[data-look][lang][data-look="g"][data-shelf="b"] .ld-stack li:not(.open) .ld-nbmeta{opacity:0}
 html[data-look][lang][data-look="g"][data-shelf="b"] .ld-nbmeta{transition:opacity .2s var(--ease)}
 html[data-look][lang][data-look="g"][data-shelf="b"] .ld-nbbody small{display:none}
-html[data-look][lang][data-look="g"][data-shelf="b"] .ld-nbbody b{font:400 clamp(32px,3.4vw,52px)/1 var(--ui);letter-spacing:-.03em;text-transform:none;max-width:13em}
-html[data-look][lang][data-look="g"][data-shelf="b"] .ld-nbgo{margin-top:14px;font-weight:400}
+html[data-look][lang][data-look="g"][data-shelf="b"] .ld-nbbody b{font:500 clamp(32px,3.4vw,52px)/1 var(--ui);letter-spacing:-.03em;text-transform:none;max-width:13em}
+html[data-look][lang][data-look="g"][data-shelf="b"] .ld-nbgo{margin-top:14px;font-weight:500}
 html[data-look][lang][data-look="g"][data-shelf="b"] .ld-shelf-h p{max-width:34em;text-wrap:balance}
 
 /* все нажимаемое — пилюли (кнопки, чипы, «Вставить», наведение в шапке); прямоугольники остаются у поверхностей:
@@ -471,7 +471,7 @@ html[data-look="g"] .lk-burst :is(.lk-f,.lk-b){width:6.4em;aspect-ratio:1;paddin
 html[data-look="g"] .lk-burst .lk-f{font-size:2em;width:3.2em}
 html[data-look="g"] .lk-burst .lk-b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 108 108'%3E%3Cpolygon points='50,0 61,13 77,6 79,23 96,25 89,40 100,52 87,63 93,79 76,80 71,96 57,88 44,100 36,86 20,92 19,75 3,70 11,55 0,42 13,33 8,17 25,17 30,2 43,12' fill='%23fff' stroke='%23fff' stroke-width='4' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;font-size:1.3em;line-height:1.05;width:4.9em}
 html[data-look="g"] .lk-label .lk-f{grid-template-columns:auto auto;gap:.6em;align-items:baseline;padding:.6em .9em .65em;border-radius:.3em;background:#fff;color:#2b4ad8;font:600 1.55em/1 var(--hand)}
-html[data-look="g"] .lk-label .lk-f i{font:400 .42em/1 var(--ui);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+html[data-look="g"] .lk-label .lk-f i{font:500 .42em/1 var(--ui);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 html[data-look="g"] .lk-label .lk-b{border-radius:.3em}
 html[data-look="g"] .lk-blot .lk-f{padding:0;background:none;outline:0}
 html[data-look="g"] .lk-blot img{display:block;width:4.6em;height:auto;filter:drop-shadow(.16em 0 0 #fff) drop-shadow(-.16em 0 0 #fff) drop-shadow(0 .16em 0 #fff) drop-shadow(0 -.16em 0 #fff)}
@@ -600,7 +600,7 @@ html[data-look][lang][data-look="g"] .ld-words-head{text-align:center}
 html[data-look][lang][data-look="g"] .ld-words-head h2{margin:0;font:900 clamp(64px,9.6vw,150px)/.86 var(--disp);letter-spacing:-.006em}
 /* в одну строку, как «Готовые уроки»; на телефоне — в две */
 @media (min-width:601px){html[data-look][lang][data-look="g"] .ld-words-head h2 br{display:none}html[data-look][lang][data-look="g"] .ld-words-head h2 > span:first-child::after{content:" "}}
-html[data-look][lang][data-look="g"] .ld-words-head p{margin:var(--sp-pair) auto 0;max-width:40em;font:400 16px/1.35 var(--ui);text-wrap:pretty}
+html[data-look][lang][data-look="g"] .ld-words-head p{margin:var(--sp-pair) auto 0;max-width:40em;font:500 16px/1.35 var(--ui);text-wrap:pretty}
 /* колода и подсказка под ней — пара, кнопки — отдельное действие на расстоянии блока; подсказка считается от букв */
 html[data-look][lang][data-look="g"] .ld-deck{position:relative;display:grid;justify-items:center;width:min(100%,720px);min-width:0}
 /* числа без единиц читает скрипт: шаг между карточками, наклон, подъем верхней карточки, ее приближение, ширина «щели».
@@ -616,8 +616,8 @@ html[data-look][lang][data-look="g"] .ld-dc-f{align-content:end;background:var(-
 html[data-look][lang][data-look="g"] .ld-dc-f b{font:900 calc(var(--h) * .3 * min(1, 9 / var(--len)))/.86 var(--disp);letter-spacing:-.006em;text-wrap:balance}
 html[data-look][lang][data-look="g"] .ld-dc-b{align-content:space-between;background:#fff;color:#1a171c;transform:rotateY(180deg);box-shadow:0 3px 0 #d9d4c8;
   -webkit-mask:radial-gradient(circle at calc(100% - 24px) 24px,#0000 7px,#000 7.5px);mask:radial-gradient(circle at calc(100% - 24px) 24px,#0000 7px,#000 7.5px)}
-html[data-look][lang][data-look="g"] .ld-dc-b b{padding-top:22px;font:400 clamp(22px,2vw,26px)/1.2 var(--ui);text-wrap:balance}
-html[data-look][lang][data-look="g"] .ld-dc-b small{font:400 16px/1.35 var(--ui);color:#5b5660}
+html[data-look][lang][data-look="g"] .ld-dc-b b{padding-top:22px;font:500 clamp(22px,2vw,26px)/1.2 var(--ui);text-wrap:balance}
+html[data-look][lang][data-look="g"] .ld-dc-b small{font:500 16px/1.35 var(--ui);color:#5b5660}
 html[data-look][lang][data-look="g"] .ld-dc-b mark{padding:0 .1em;margin:0 -.1em;border-radius:.3em .15em;color:#1a171c;
   background:linear-gradient(100deg,rgba(255,228,106,0) 1%,#ffe46a 4%,rgba(255,228,106,.88) 95%,rgba(255,228,106,0) 99%) no-repeat 0 .2em/100% 1.05em}
 html[data-look][lang][data-look="g"] .ld-dc.is-cur{cursor:grab;outline:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -633,7 +633,7 @@ html[data-look][lang][data-look="g"] .ld-deck-acts{display:flex;justify-content:
    поэтому ряд «← Не помню · Помню →» стоит все время и не перескакивает (Виктория, 24 ноября 2026) */
 html[data-look][lang][data-look="g"] .ld-deck-tip{margin:var(--sp-pair) 0 0;text-box:trim-both cap alphabetic;text-align:center;font:600 24px/1 var(--hand,"Caveat",cursive);color:var(--pencil,#e0442e);rotate:-1.5deg}
 html[data-look][lang][data-look="g"] .ld-deck-btn{display:inline-flex;align-items:center;gap:var(--sp-group);height:52px;padding:0 24px;white-space:nowrap;border:0;border-radius:999px;background:#fff;color:#1a171c;
-  font:400 18px/1 var(--ui);cursor:pointer;transition:background-color .15s cubic-bezier(.25,.1,.25,1),color .15s cubic-bezier(.25,.1,.25,1)}
+  font:500 18px/1 var(--ui);cursor:pointer;transition:background-color .15s cubic-bezier(.25,.1,.25,1),color .15s cubic-bezier(.25,.1,.25,1)}
 /* белая пилюля без обводки: на желтом она грязнила (Виктория, 24 ноября 2026) */
 html[data-look][lang][data-look="g"] .ld-deck-btn.is-ink{background:#1a171c;color:#fff}
 html[data-look][lang][data-look="g"] .ld-deck-btn:focus-visible{outline:2px solid #1a171c;outline-offset:3px}
@@ -776,7 +776,7 @@ html[data-look][lang][data-look="g"] .ld-report .ld-answers li::before{content:n
    пилюлю без кружка пробовали — «а чего стрелки убрали?»). Первый экран и форма — одни размеры:
    72 и текст 24 на компьютере, 58 и текст 18 на телефоне. При наведении стрелка перескакивает за подпись
    ===================================================================== */
-html[data-look][lang][data-look="g"] .split.ld-main{height:72px;margin:0;padding:0;border:0;background:none;font:400 24px/1 var(--ui);color:var(--on-acc,#0b3a24);text-decoration:none}
+html[data-look][lang][data-look="g"] .split.ld-main{height:72px;margin:0;padding:0;border:0;background:none;font:500 24px/1 var(--ui);color:var(--on-acc,#0b3a24);text-decoration:none}
 html[data-look][lang][data-look="g"] .split.ld-main span{border-radius:999px;background:var(--acc,#c8f26a);outline-color:color-mix(in srgb,var(--on-acc,#0b3a24) 30%,transparent)}
 html[data-look][lang][data-look="g"] .split.ld-main .s-ic{flex:none;width:72px;font-size:26px}
 html[data-look][lang][data-look="g"] .split.ld-main .s-tx{flex:none;padding:0 30px;font-size:24px}
@@ -881,11 +881,11 @@ html[data-look][lang][data-look="g"] .ld-plan{box-sizing:border-box;width:min(10
   border-radius:6px 20px 20px 6px;background:#fffdf6 linear-gradient(90deg,#d9d2c4 14px,transparent 0);color:#1a171c;text-align:left}
 html[data-look][lang][data-look="g"] .ld-plan-plus{background:var(--cover) linear-gradient(90deg,#0a5233 14px,transparent 0);color:#fff}
 html[data-look][lang][data-look="g"] .ld-plan p{margin:0}
-html[data-look][lang][data-look="g"] .ld-plan-k{font:400 12px/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+html[data-look][lang][data-look="g"] .ld-plan-k{font:500 12px/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 html[data-look][lang][data-look="g"] .ld-plan-p{margin-top:var(--sp-pair) !important;font:900 96px/.8 var(--disp);letter-spacing:-.006em;text-box:trim-both cap alphabetic}
-html[data-look][lang][data-look="g"] .ld-plan-s{margin-top:var(--sp-pair) !important;font:400 14px/1.3 var(--ui);opacity:.7}
+html[data-look][lang][data-look="g"] .ld-plan-s{margin-top:var(--sp-pair) !important;font:500 14px/1.3 var(--ui);opacity:.7}
 html[data-look][lang][data-look="g"] .ld-plan ul{display:grid;gap:var(--sp-group);margin:var(--sp-block) 0 0;padding:var(--sp-block) 0 0;border-top:1px solid currentColor;
-  border-top-color:color-mix(in srgb,currentColor 20%,transparent);list-style:none;font:400 16px/1.3 var(--ui)}
+  border-top-color:color-mix(in srgb,currentColor 20%,transparent);list-style:none;font:500 16px/1.3 var(--ui)}
 /* пункты — рукописной галочкой «верно», как пройденный шаг в уроке (та же линия); в «Плюсе» лаймом: зеленая на зеленом пропадает.
    Галочка → текст — группа; галочка стоит на первой строке пункта */
 html[data-look][lang][data-look="g"] .ld-plan li{display:grid;grid-template-columns:20px 1fr;gap:var(--sp-group);align-items:start}
@@ -893,7 +893,7 @@ html[data-look][lang][data-look="g"] .ld-plan li::before{content:"";width:20px;h
   -webkit-mask:var(--lk-tick) center/contain no-repeat;mask:var(--lk-tick) center/contain no-repeat}
 html[data-look][lang][data-look="g"] .ld-plan-plus li::before{background:var(--acc)}
 html[data-look][lang][data-look="g"] .ld-price{--lk-tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 15c4 3 7 7 9 11C18 15 26 7 37 3' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-html[data-look][lang][data-look="g"] .ld-price-note{margin:var(--sp-block) 0 0;font:400 16px/1.3 var(--ui)}
+html[data-look][lang][data-look="g"] .ld-price-note{margin:var(--sp-block) 0 0;font:500 16px/1.3 var(--ui)}
 html[data-drawn][data-grain][data-look][lang][data-look="g"][data-cover="green"] .ld-price{background-image:var(--lk-mesh);background-size:18px 18px}
 @media (max-width:800px){
   html[data-look][lang][data-look="g"] .ld-plans{flex-direction:column;align-items:center}

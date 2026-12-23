@@ -2066,7 +2066,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
 :root:is(#_#_,[data-calm]) body[data-calm-page="welcome"] :is(#view-home > *, .app-footer) { display: none; }
 
 </style>
-<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@400&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
 <style id="learny-notebook-app">
 /* Материалы лендинга и рабочей тетради. Цветные обложки, закладки и чернила
    одинаковы в обоих вариантах бумаги. */
@@ -2108,7 +2108,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
    Материалы листа и обложек общие с лендингом.
    Источник общего вида — лендинг (learny-notebook-landing.css и стилистика G из learny-looks.css), языка упражнения — проба (learny-notebook.css); значения скопированы сюда.
    Стилистика с 23 ноября 2026 — та же, что у лендинга G:
-   Шрифты: Geist одним начертанием 400 — интерфейс и английский текст; Sofia Sans Extra Condensed 900 — крупные заголовки, чистым черным;
+   Шрифты: Geist одним начертанием 500 (Medium; до 23 декабря 2026 — 400) — интерфейс и английский текст; Sofia Sans Extra Condensed 900 — крупные заголовки, чистым черным;
    Caveat 600 — только написанное рукой. Других начертаний страница не грузит, ложный жирный выключен.
    Шкала одна на все экраны (22 декабря 2026, Виктория: «все разрозненно, много каких-то стилей»; было 76 стилей текста и 8 высот кнопок).
    Текст: 14 подписи, 16 обычный, 18 ответы, поля и текст урока, 28/22 диалог, 36/28 вопрос (компьютер/телефон); у каждого размера своя одна высота строки.
@@ -2177,17 +2177,17 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   --scrim: rgba(26,23,28,.46); --shadow: none;
   --font: var(--nb-ui); --read-font: var(--nb-read); --display-font: var(--nb-disp); --display-weight: 900; --mono: var(--nb-ui);
   /* ----- шкала текста: пишем стиль целиком, а не размер. Нового размера не вводим, выбираем из этих ----- */
-  --t-s: 400 14px/1.4 var(--nb-ui);        /* подпись, счетчик */
-  --t-m: 400 16px/1.375 var(--nb-ui);       /* обычный текст, указание к заданию, подпись раздела */
-  --t-l: 400 18px/1.45 var(--nb-ui);       /* ответы, поля, текст урока и разбора, перевод слова */
-  --t-btn: 400 16px/1 var(--nb-ui); --t-btn-l: 400 18px/1 var(--nb-ui);   /* те же 16 и 18 в кнопках высотой 40 и 56 */
-  --t-talk: 400 28px/1.35 var(--nb-ui);    /* диалог */
-  --t-ask: 400 36px/1.2 var(--nb-ui);      /* вопрос */
+  --t-s: 500 14px/1.4 var(--nb-ui);        /* подпись, счетчик */
+  --t-m: 500 16px/1.375 var(--nb-ui);       /* обычный текст, указание к заданию, подпись раздела */
+  --t-l: 500 18px/1.45 var(--nb-ui);       /* ответы, поля, текст урока и разбора, перевод слова */
+  --t-btn: 500 16px/1 var(--nb-ui); --t-btn-l: 500 18px/1 var(--nb-ui);   /* те же 16 и 18 в кнопках высотой 40 и 56 */
+  --t-talk: 500 28px/1.35 var(--nb-ui);    /* диалог */
+  --t-ask: 500 36px/1.2 var(--nb-ui);      /* вопрос */
   --t-h1: 900 72px/.85 var(--nb-disp);     /* заголовок экрана, слово на повторении */
   --t-h2: 900 48px/.9 var(--nb-disp);      /* заголовок окна, раздела, обложки, слово в списке */
   --t-pen: 600 28px/1.1 var(--nb-hand); --t-pen-s: 600 22px/1.1 var(--nb-hand);
   @media (max-width: 800px) {
-    --t-talk: 400 22px/1.35 var(--nb-ui); --t-ask: 400 28px/1.2 var(--nb-ui);
+    --t-talk: 500 22px/1.35 var(--nb-ui); --t-ask: 500 28px/1.2 var(--nb-ui);
     --t-h1: 900 48px/.9 var(--nb-disp); --t-h2: 900 36px/.95 var(--nb-disp);
   }
   /* прежние имена, на них стоят нижние слои */
@@ -2602,11 +2602,11 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .rule .examples li::before, & .rule .examples li:not(.wrong)::before { left: 0; top: calc(.355em - 2.5px); width: 5px; height: 5px; background: var(--nb-ink-3); }
   /* изучаемое слово в примере — маркером, как слово во фразе в словаре. Раньше его держал жирный, а с 23 ноября у Geist одно
      начертание и ложный жирный выключен: выделения в уроках есть, а на странице их не было видно (22 декабря 2026) */
-  & :is(.rule .examples li:not(.wrong), .rule td, .rule .callout, .aq-ans) b { margin: 0 -.12em; padding: 0 .12em; border-radius: .3em .15em; background: var(--nb-mark) no-repeat 0 .1em / 100% 1.14em; font-weight: 400; color: var(--nb-ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  & :is(.rule .examples li:not(.wrong), .rule td, .rule .callout, .aq-ans) b { margin: 0 -.12em; padding: 0 .12em; border-radius: .3em .15em; background: var(--nb-mark) no-repeat 0 .1em / 100% 1.14em; font-weight: 500; color: var(--nb-ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   & .rule .examples li i { font: var(--t-m); color: var(--nb-ink-2); }
   & .rule .examples li.wrong { color: var(--nb-ink-3); text-decoration: line-through; text-decoration-color: var(--nb-pencil); text-decoration-thickness: 2px; }
   & .rule .examples li.wrong::before { background: var(--nb-pencil); }
-  & .rule .examples li.wrong b { color: inherit; font-weight: 400; }
+  & .rule .examples li.wrong b { color: inherit; font-weight: 500; }
   /* вывод — замечание преподавателя: пометка «NB» карандашом на полях */
   & .rule .callout { position: relative; margin: var(--sp-block) 0 0; padding: 0 0 0 48px; border: 0; border-radius: 0; background: none; font: var(--t-l); color: var(--nb-ink); }
   & .rule .callout::before { content: "NB"; position: absolute; left: 0; top: -.32em; font: var(--t-pen); color: var(--nb-pencil); rotate: -6deg; }
@@ -2624,7 +2624,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   /* пометка карандашом над теорией, пока перевод ни разу не открывали */
   & .nb-tr-hint { margin: 0 0 var(--sp-block); font: var(--t-pen-s); color: var(--nb-pencil-ink); rotate: -1deg; transform-origin: left center; }
   & .tr.tr-on { text-decoration-color: transparent; background: rgba(255,228,106,.62); border-radius: .3em .15em; }
-  & .tr-alt { font: italic 400 .88em/1.4 var(--nb-ui); color: var(--nb-ink-2); }
+  & .tr-alt { font: italic 500 .88em/1.4 var(--nb-ui); color: var(--nb-ink-2); }
   & .wd:hover { background: rgba(255,228,106,.62); color: var(--nb-ink); }
 
   /* =====================================================================
@@ -2653,7 +2653,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   @media (max-width: 800px) { & .cz-why { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-pair); } }
   & .match-btn { justify-content: center; }
   & .match-btn .letter { border-radius: 8px; background: var(--nb-plate); font: var(--t-s); color: var(--nb-ink-2); }
-  & .match-btn.right { background: var(--nb-mint); box-shadow: 0 0 0 1.5px var(--nb-tick); color: var(--nb-green); font-weight: 400; }
+  & .match-btn.right { background: var(--nb-mint); box-shadow: 0 0 0 1.5px var(--nb-tick); color: var(--nb-green); font-weight: 500; }
   & .match-btn.right .letter { background: var(--nb-tick); color: #fff; }
   & .match-btn.wrong { background: var(--nb-plate); box-shadow: none; color: var(--nb-ink-3); text-decoration: line-through; text-decoration-color: var(--nb-pencil); text-decoration-thickness: 2px; }
 
@@ -2773,7 +2773,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .out-cols { gap: var(--sp-block); }
   & .out-col ul { gap: var(--sp-text); }
   & .out-col h4 { margin: 0 0 var(--sp-text); font: var(--t-m); letter-spacing: 0; text-transform: none; color: var(--nb-ink-2); }
-  & .out-col li b { font-weight: 400; }
+  & .out-col li b { font-weight: 500; }
   & .out-col li small { margin-top: var(--sp-group); color: var(--nb-ink-2); }
   & .out-next { padding: 0; border: 0; }
   & .out-next:not(:first-child) { margin-top: var(--sp-section); }
@@ -2795,7 +2795,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .sug-row button:hover { color: var(--nb-pencil-ink); }
   /* отметка, как слово прошло в уроке (21 декабря 2026, Vocabulary «Your results»): лайм — верно, карандаш — ошибка */
   & .sug-row > div { flex: 1; min-width: 0; }
-  & .sug-mark { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 400 14px/1 var(--nb-ui); font-style: normal; }
+  & .sug-mark { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 500 14px/1 var(--nb-ui); font-style: normal; }
   & .sug-mark.ok { background: var(--nb-lime); color: var(--nb-on-lime); }
   & .sug-mark.bad { background: var(--nb-pencil-ink); color: #fff; }
   & .sug-box .acts { justify-content: flex-start !important; margin-top: var(--sp-block); }
@@ -3083,7 +3083,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & #lesson-list .learny-lesson-name { max-width: 12em; font: var(--t-h1); letter-spacing: -.006em; text-wrap: balance; }
   /* у «Своего урока» заголовок — из чего урок делается (не повтор ярлычка), вместо крупного слова — стрелка */
   & #lesson-list .nb-own-row .learny-lesson-sub { display: none; }
-  & .nb-row-word.nb-own-arrow { bottom: -.02em; font: 400 clamp(150px, 16vw, 240px)/.8 var(--nb-ui); letter-spacing: 0; color: color-mix(in srgb, var(--c) 62%, #fff); }
+  & .nb-row-word.nb-own-arrow { bottom: -.02em; font: 500 clamp(150px, 16vw, 240px)/.8 var(--nb-ui); letter-spacing: 0; color: color-mix(in srgb, var(--c) 62%, #fff); }
   & #lesson-list .learny-lesson-sub { font: var(--t-m); color: inherit; opacity: .86; }
   & #lesson-list .learny-lesson-progress { font: inherit; color: inherit; }
   & #lesson-list .learny-lesson-meta-inline { display: none; }
@@ -3236,7 +3236,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     & body:is([data-calm-page="catalog"], [data-calm-page="welcome"]) #learny-library-title { font-size: clamp(56px, 17vw, 96px); }
     & #lesson-list { padding-top: 34px; }
     & #lesson-list .lesson-card, & body[data-calm-page="cabinet"] #lesson-list .lesson-card.is-resumed { --h: 76px; border-radius: 13px 13px 0 0; }
-    & .nb-row-tab { left: calc(18px + var(--tm, 0) * 40%); min-width: 0; max-width: 54%; height: 34px; padding: 2px 16px 0; font: 400 14px/34px var(--nb-ui); overflow: hidden; text-overflow: ellipsis; display: block; }
+    & .nb-row-tab { left: calc(18px + var(--tm, 0) * 40%); min-width: 0; max-width: 54%; height: 34px; padding: 2px 16px 0; font: 500 14px/34px var(--nb-ui); overflow: hidden; text-overflow: ellipsis; display: block; }
     & #lesson-list .learny-lesson-meta, & .nb-row-word { display: none; }
     & #lesson-list .learny-lesson-copy { left: 20px; right: 20px; top: 28px; gap: 8px; }
     & #lesson-list .learny-lesson-name { font: var(--t-h2); }
@@ -3423,7 +3423,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     & .aq-pair, & .aq-ans:is([data-state="done"], [data-state="offer"]), & .aq-log .ex-chips:not([hidden]) { animation: aq-in .24s var(--nb-ease); }
     & .aq-ans[data-state="wait"] { animation: aq-think 1.6s ease-in-out infinite; }
   }
-  & .sheet .space-code { border-radius: var(--r-l); background: var(--nb-sheet); font: 400 22px/1.3 var(--nb-ui); }
+  & .sheet .space-code { border-radius: var(--r-l); background: var(--nb-sheet); font: 500 22px/1.3 var(--nb-ui); }
   /* ---------- окно «Свой урок» — «открытка» из пробы A (learny-composer-probe.html?v=a, выбрана 23 ноября 2026) ----------
      Светлая карточка в лаймовой рамке поверх затемненной главной. Окно вырастает из кнопки, которая его открыла,
      и при закрытии уходит обратно в нее (это скрипт). Тексты: заголовок, одна строка-подсказка, поле с примером,
@@ -3446,9 +3446,9 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & #lesson-composer .nb-card > :nth-child(4) { transition-delay: .15s; }
   & #lesson-composer .nb-card > :nth-child(5) { transition-delay: .2s; }
   & .learny-own-title { margin: 0; font: 900 clamp(48px, 5.6vw, 72px)/.84 var(--nb-disp); letter-spacing: -.004em; color: #000; text-wrap: balance; }
-  & .learny-own-lede { max-width: 26em; margin: 12px auto 0; font: 400 20px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
+  & .learny-own-lede { max-width: 26em; margin: 12px auto 0; font: 500 20px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
   & .composer-close { position: absolute; right: 12px; top: 12px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--nb-pill); background: none;
-    font: 400 26px/1 var(--nb-ui); color: var(--nb-ink); transition: background-color .15s var(--nb-ease); }
+    font: 500 26px/1 var(--nb-ui); color: var(--nb-ink); transition: background-color .15s var(--nb-ease); }
   & .composer-close:hover { background: rgba(26,23,28,.07); color: var(--nb-ink); }
   & .composer-close:focus-visible { outline: 2px solid var(--nb-ink); outline-offset: 2px; }
   & .learny-own .drop-card { margin: 28px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
@@ -3469,7 +3469,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .learny-own .learny-material-label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   & .intake .drop-card #paste-area, &[data-hero="b"] .learny-own #paste-area {
     display: block; width: 100%; min-height: calc(2.6em + 32px); max-height: 40vh; margin: 0; padding: 16px 20px; border: 0; outline: 0; border-radius: 8px; resize: none; background: none; box-shadow: none;
-    font: 400 20px/1.3 var(--nb-ui); letter-spacing: -.01em; color: var(--nb-ink); overflow: auto;
+    font: 500 20px/1.3 var(--nb-ui); letter-spacing: -.01em; color: var(--nb-ink); overflow: auto;
   }
   & .learny-own #paste-area::placeholder { color: #a19ca6; opacity: 1; }
   /* длинный текст: край поля, за которым есть еще строки, растворяется на 32px — строка не обрезается на середине букв */
@@ -3483,28 +3483,28 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .learny-own .material-files { display: grid; gap: 6px; margin: 0; padding: 0 10px 10px; list-style: none; }
   & .learny-own .material-file { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 6px 6px 6px 8px; border-radius: 8px; background: #f6f4ec; color: var(--nb-ink); text-align: left; }
   & .learny-own .material-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; flex: none; background: #fff; box-shadow: inset 0 0 0 1px rgba(26,23,28,.12); }
-  & .learny-own .material-pdf { display: grid; place-items: center; font: 400 12px/1 var(--nb-ui); letter-spacing: .06em; color: var(--nb-ink-2); }
+  & .learny-own .material-pdf { display: grid; place-items: center; font: 500 12px/1 var(--nb-ui); letter-spacing: .06em; color: var(--nb-ink-2); }
   & .learny-own .material-file-copy { min-width: 0; flex: 1; }
-  & .learny-own .material-file-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 14px/1.3 var(--nb-ui); color: var(--nb-ink); }
-  & .learny-own .material-file-meta { display: block; margin-top: 2px; font: 400 12px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
-  & .learny-own .material-remove { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--nb-pill); background: none; font: 400 22px/1 var(--nb-ui); color: var(--nb-ink-2);
+  & .learny-own .material-file-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink); }
+  & .learny-own .material-file-meta { display: block; margin-top: 2px; font: 500 12px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
+  & .learny-own .material-remove { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--nb-pill); background: none; font: 500 22px/1 var(--nb-ui); color: var(--nb-ink-2);
     transition: background-color .15s var(--nb-ease), color .15s var(--nb-ease); }
   & .learny-own .material-remove:hover:not(:disabled) { background: var(--nb-ink); color: #fff; }
   /* после распознавания: под текстом в поле одна строка — проверить и поправить; ниже кнопки она не повторяется.
      Пока файлы не распознаны, строки о том, куда они уйдут, нет: это уже сказано последней строкой окна */
-  & .learny-own .material-review { margin: 0; padding: 0 20px 14px; font: 400 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
+  & .learny-own .material-review { margin: 0; padding: 0 20px 14px; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
   & .learny-own .material-composer[data-pending] .material-review { display: none; }
   /* под полем: файл и ограничение одной строкой */
   & .learny-own .nb-attach-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-top: 12px; }
   & .learny-own #material-attach { display: inline-flex; align-items: center; gap: 10px; min-height: 0; height: 48px; margin-left: -12px; padding: 0 12px; border-radius: var(--nb-pill);
-    background: none; font: 400 16px/1 var(--nb-ui); color: var(--nb-ink); transition: background-color .15s var(--nb-ease); }
+    background: none; font: 500 16px/1 var(--nb-ui); color: var(--nb-ink); transition: background-color .15s var(--nb-ease); }
   & .learny-own #material-attach:hover:not(:disabled) { background: rgba(14,107,68,.1); }
   & .learny-own #material-attach svg { width: 20px; height: 20px; }
-  & .learny-own #material-help { flex: none; padding: 0; font: 400 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
+  & .learny-own #material-help { flex: none; padding: 0; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
   /* главная кнопка окна — во всю ширину, глубоким зеленым: на лаймовой рамке лаймовая кнопка бы потерялась */
   & .learny-own .drop-actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 24px; text-align: center; }
   & .learny-own #parse-btn { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; height: 72px; min-height: 72px; margin: 0; padding: 0 24px;
-    border-radius: var(--nb-pill); background: var(--nb-deep); color: #fff; box-shadow: none; font: 400 24px/1 var(--nb-ui); letter-spacing: -.01em;
+    border-radius: var(--nb-pill); background: var(--nb-deep); color: #fff; box-shadow: none; font: 500 24px/1 var(--nb-ui); letter-spacing: -.01em;
     transition: background-color .2s var(--nb-ease), color .2s var(--nb-ease), scale .15s var(--nb-ease), opacity .2s var(--nb-ease); }
   & .learny-own #parse-btn::after { content: "→"; transition: translate .3s cubic-bezier(.2,1.25,.35,1); }
   & .learny-own #parse-btn:hover:not(:disabled, .nb-empty) { background: var(--nb-deep); box-shadow: none; }
@@ -3516,34 +3516,34 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
      что сейчас происходит («Читаю материал…», «Собираю урок… 12 КБ»); под ней «Остановить» тихой пилюлей */
   & .learny-own .drop-actions:has(#parse-status:not([hidden])) #parse-btn { display: none; }
   & .learny-own .parse-status:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 14px; height: 72px; padding: 0 24px; border-radius: var(--nb-pill);
-    background: var(--nb-deep); font: 400 20px/1.2 var(--nb-ui); letter-spacing: -.01em; color: #fff; }
+    background: var(--nb-deep); font: 500 20px/1.2 var(--nb-ui); letter-spacing: -.01em; color: #fff; }
   & .learny-own .parse-status .spinner { width: 22px; height: 22px; flex: none; border: 2.5px solid var(--nb-lime); border-top-color: transparent; border-radius: 50%; }
   & .learny-own #parse-progress { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   & .learny-own #parse-stop { align-self: center; height: 40px; min-height: 40px; padding: 0 16px; border-radius: var(--nb-pill); background: none;
-    font: 400 16px/1 var(--nb-ui); color: var(--nb-ink); text-decoration: none; transition: background-color .15s var(--nb-ease), color .15s var(--nb-ease); }
+    font: 500 16px/1 var(--nb-ui); color: var(--nb-ink); text-decoration: none; transition: background-color .15s var(--nb-ease), color .15s var(--nb-ease); }
   & .learny-own #parse-stop:hover { background: var(--nb-ink); color: #fff; }
   /* подсказки и ошибки — строкой текста под кнопкой, без цветной плашки: ошибка написана красным карандашом учителя */
-  & .learny-own #parse-hint, & .learny-own #parse-hint.err { max-width: 34em; margin: 0 auto; padding: 0; border-radius: 0; background: none; font: 400 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); text-wrap: pretty; }
+  & .learny-own #parse-hint, & .learny-own #parse-hint.err { max-width: 34em; margin: 0 auto; padding: 0; border-radius: 0; background: none; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); text-wrap: pretty; }
   & .learny-own #parse-hint.err { color: var(--nb-pencil-ink); }
   /* «ИИ подготовит объяснения…» до нажатия — лишняя строка: сколько ждать, видно по ходу разбора.
      «Проверьте текст…» уже стоит в поле под распознанным текстом */
   & .learny-own #parse-hint:is([data-message="parseHint"], [data-message="topicHint"], [data-message="fileReview"]):not(.err) { display: none; }
   /* урок сейчас не создать: рядом с ошибкой два выхода — готовый урок пилюлей с обводкой, свой ключ тихой пилюлей */
   & .learny-own .parse-fallback:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 2px; }
-  & .learny-own .parse-fallback :is(#fallback-demo, #fallback-key) { height: 44px; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--nb-pill); font: 400 16px/1 var(--nb-ui); color: var(--nb-ink);
+  & .learny-own .parse-fallback :is(#fallback-demo, #fallback-key) { height: 44px; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--nb-pill); font: 500 16px/1 var(--nb-ui); color: var(--nb-ink);
     transition: background-color .15s var(--nb-ease), color .15s var(--nb-ease), box-shadow .15s var(--nb-ease); }
   & .learny-own .parse-fallback #fallback-demo { background: #fff; box-shadow: inset 0 0 0 1.5px var(--nb-ink); }
   & .learny-own .parse-fallback #fallback-key { background: none; box-shadow: none; }
   & .learny-own .parse-fallback :is(#fallback-demo, #fallback-key):hover { background: var(--nb-ink); color: #fff; box-shadow: inset 0 0 0 1.5px var(--nb-ink); }
   /* уровень английского: вопрос встает на место кнопки, ответы — пилюли с обводкой; нажатие сразу запускает разбор */
   & .learny-own .intake-level:not([hidden]) { display: block; margin: 0; padding: 0; border: 0; }
-  & .learny-own .intake-level legend { display: block; width: 100%; margin: 0 0 14px; padding: 0; font: 400 20px/1.3 var(--nb-ui); letter-spacing: -.01em; color: var(--nb-ink); text-align: center; }
+  & .learny-own .intake-level legend { display: block; width: 100%; margin: 0 0 14px; padding: 0; font: 500 20px/1.3 var(--nb-ui); letter-spacing: -.01em; color: var(--nb-ink); text-align: center; }
   & .learny-own .intake-level-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   & .intake-level-options button, & .learny-own .intake-level-options button { height: 56px; min-width: 72px; padding: 0 22px; border: 0; border-radius: var(--nb-pill); background: #fff; box-shadow: inset 0 0 0 1.5px var(--nb-ink);
-    font: 400 20px/1 var(--nb-ui); color: var(--nb-ink); transition: background-color .15s var(--nb-ease), color .15s var(--nb-ease); }
+    font: 500 20px/1 var(--nb-ui); color: var(--nb-ink); transition: background-color .15s var(--nb-ease), color .15s var(--nb-ease); }
   & .learny-own .intake-level-options button:hover:not(:disabled) { background: var(--nb-ink); color: #fff; }
   & .learny-own .intake-level-options button:disabled { opacity: .4; }
-  & .learny-own-note { max-width: none; margin: 16px 0 0; font: 400 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); text-align: center; }
+  & .learny-own-note { max-width: none; margin: 16px 0 0; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); text-align: center; }
   @media (max-width: 640px) {
     & #lesson-composer, & #lesson-composer[open] { padding: max(16px, env(safe-area-inset-top)) 16px 16px; place-items: center; }
     & #lesson-composer .learny-own, & body.home #lesson-composer .learny-own { padding: 8px; border-radius: 20px; }
@@ -3597,7 +3597,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .reading-p { margin: 0 0 var(--sp-block); font: var(--t-l); color: var(--nb-ink); }
   & .reading-line { margin-bottom: var(--sp-text); }
   & .reading-body > .reading-p:last-child { margin-bottom: 0; }
-  & .reading-speaker { font-weight: 400; color: var(--nb-ink-2); }
+  & .reading-speaker { font-weight: 500; color: var(--nb-ink-2); }
   & .reading-next { margin-top: var(--sp-block); }
   & .reading-sheet-title { margin: 0 0 var(--sp-block); }
   & #speak-card .sp-reread { flex: none; margin: calc(-1 * var(--hit)) 0 calc(-1 * var(--hit)) auto; }
@@ -3925,7 +3925,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .progress-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke-width: 2.5; }
   & .progress-ring-track { stroke: currentColor; opacity: .28; }
   & .progress-ring-bar { stroke: currentColor; stroke-linecap: round; }
-  & .progress-ring-num { font: 400 12px/1 var(--nb-ui); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  & .progress-ring-num { font: 500 12px/1 var(--nb-ui); letter-spacing: 0; font-variant-numeric: tabular-nums; }
   & #lesson-list .learny-lesson-sub:has(.progress-ring) { display: flex; align-items: center; gap: var(--sp-group, 8px); }
   & body:not([data-calm-page="cabinet"]) #lesson-list .progress-ring { display: none; }
   /* карточка — блок: нажимается растянутая кнопка «открыть» поверх всего, «⋯» лежит над ней.
@@ -11246,9 +11246,9 @@ function buildReportHTML() {
 <tbody>${list.map(row).join("\n")}${skipped.length ? `<tr><td class="m" colspan="4">${t("skippedRows", skipped.length, rangesOf(skipped))}</td></tr>` : ""}</tbody></table>`; };
   return `<!DOCTYPE html><html lang="${S.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escH(t("reportFor"))} — ${escH(l.title)}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@400&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap"><style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap"><style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#1a171c;font:400 16px/1.5 Geist,system-ui,-apple-system,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:#1a171c;font:500 16px/1.5 Geist,system-ui,-apple-system,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
 .wrap{max-width:808px;margin:0 auto;padding:48px 24px 96px}
 h1,h2,.v{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;color:#000;text-box:trim-both cap alphabetic}
 h1{margin:0;font-size:72px;line-height:.85;letter-spacing:-.01em;text-wrap:balance}
@@ -11260,7 +11260,7 @@ h2{margin:48px 0 16px;font-size:40px;line-height:.9}
 .m{color:#5b5660}
 table{width:100%;border-collapse:collapse}
 tr{border-bottom:1px solid rgba(60,45,30,.15)}
-th{padding:0 16px 8px 0;text-align:left;font-weight:400;font-size:14px;color:#77717c}
+th{padding:0 16px 8px 0;text-align:left;font-weight:500;font-size:14px;color:#77717c}
 td{padding:12px 16px 12px 0;vertical-align:baseline}
 .num{width:1%;font-size:14px;color:#77717c;white-space:nowrap}
 .hand{font:600 22px/1 Caveat,"Bradley Hand",cursive;color:#4a1fbe;white-space:nowrap}
