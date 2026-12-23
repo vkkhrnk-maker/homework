@@ -15,6 +15,14 @@ test('helpers used by buildLesson exist before the startup rebuild', () => {
   assert.ok(start > 0 && end > start && boot > end, 'buildLesson and the startup rebuild are found');
   const body = lines.slice(start + 1, end).join('\n');
   const called = new Set([...body.matchAll(/\b([A-Za-z_$][\w$]*)\(/g)].map(m => m[1]));
+  // функции, которые buildLesson зовет, тоже не должны трогать const, объявленные ниже (seriesCoverWord, 19 декабря 2026)
+  for (const name of [...called]) {
+    const at = lines.findIndex(l => l.startsWith(`function ${name}(`));
+    if (at < 0) continue;
+    const to = lines.findIndex((l, i) => i > at && l === '}');
+    const inner = lines.slice(at + 1, to).join('\n');
+    for (const m of inner.matchAll(/\b([A-Z_][A-Z0-9_]{2,})\b/g)) called.add(m[1]);
+  }
   const late = [];
   for (const name of called) {
     const decl = lines.findIndex(l => new RegExp(`^(const|let)\\s+${name.replace('$', '\\$')}\\s*=`).test(l));

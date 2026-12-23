@@ -782,6 +782,14 @@ html[data-look][lang][data-look="g"] .split.ld-main .s-ic{flex:none;width:72px;f
 html[data-look][lang][data-look="g"] .split.ld-main .s-tx{flex:none;padding:0 30px;font-size:24px}
 @media (hover:hover){html[data-look][lang][data-look="g"] .split.ld-main:hover .s-tx{translate:-76px 0}}
 html[data-look][lang][data-look="g"] .ld-own-foot .split.ld-main{align-self:flex-end}
+/* начала фраз — одной строкой во всю ширину поля, кнопка под ними у правого нижнего края (22 декабря 2026): в одном ряду
+   с кнопкой четвертому варианту не хватало 75 px, и он один падал на вторую строку. До 1200 px варианты мельче, чтобы строка оставалась одной */
+@media (min-width:901px){
+  html[data-look][lang][data-look="g"] .ld-own-foot{flex-direction:column}
+  html[data-look][lang][data-look="g"] .ld-own-foot .ld-starts{align-self:stretch;gap:var(--sp-group)}
+  html[data-look][lang][data-look="g"] .ld-own-foot .split.ld-main{margin-top:auto}
+}
+@media (min-width:901px) and (max-width:1200px){html[data-look][lang][data-look="g"][data-cover] .ld-starts .ld-fill{height:48px;padding:0 18px;font-size:16px}}
 @media (max-width:900px){
   html[data-look][lang][data-look="g"] .split.ld-main{height:58px;font-size:18px}
   html[data-look][lang][data-look="g"] .split.ld-main .s-ic{width:58px;font-size:20px}

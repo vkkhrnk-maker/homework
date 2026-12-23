@@ -196,6 +196,17 @@ notebook_body, notebook_end = notebook_html.rsplit("</body>", 1)
 notebook_html = notebook_body + '<script id="learny-notebook-app-script">\n' + notebook_js + "\n</script>\n</body>" + notebook_end
 pages["index.html"] = pages["learny.html"] = notebook_html
 (ROOT / "learny-notebook-app.html").write_text(notebook_html.replace("if ('serviceWorker' in navigator) addEventListener('load'", "if (false) addEventListener('load'", 1), encoding="utf-8")
+# Проба 21 декабря 2026: урок на сером фоне без тетрадного листа. То же приложение и те же данные, поверх — один файл стилей.
+grey_css = ROOT / "src" / "learny-grey-probe.css"
+if grey_css.exists():
+    grey_html = notebook_html.replace("if ('serviceWorker' in navigator) addEventListener('load'", "if (false) addEventListener('load'", 1)
+    (ROOT / "learny-grey-probe.html").write_text(grey_html.replace("</head>", '<style id="learny-grey-probe">\n' + grey_css.read_text(encoding="utf-8") + "\n</style>\n</head>", 1), encoding="utf-8")
+# Проба 22 декабря 2026: схема шрифтов как в BitePal — Bricolage Grotesque для латиницы и цифр, TikTok Sans для русских букв.
+type_css = ROOT / "src" / "learny-type-probe.css"
+if type_css.exists():
+    type_html = notebook_html.replace("if ('serviceWorker' in navigator) addEventListener('load'", "if (false) addEventListener('load'", 1)
+    type_html = type_html.replace("family=Caveat:wght@600&family=Geist:wght@400&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap", "family=Bricolage+Grotesque:opsz,wdth,wght@12..96,85,800;12..96,100,400;12..96,100,500&family=Caveat:wght@600&family=TikTok+Sans:opsz,wdth,wght@12..36,85,800;12..36,100,400;12..36,100,500&display=swap")
+    (ROOT / "learny-type-probe.html").write_text(type_html.replace("</head>", '<style id="learny-type-probe">\n' + type_css.read_text(encoding="utf-8") + "\n</style>\n</head>", 1), encoding="utf-8")
 if "--previews-only" in sys.argv:
     print("Собраны три варианта Calm для сравнения")
     sys.exit(0)

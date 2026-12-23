@@ -78,7 +78,7 @@
 }
 :root:is(#_#_,[data-calm]) :is(.rule .examples li b, .feedback .full b, .rule .callout b) { font-weight: 600; }
 /* caption */
-:root:is(#_#_,[data-calm]) :is(#material-help, #parse-hint, .material-review, .material-file-meta, .learny-lesson-meta, .learny-lesson-progress, .app-footer, .app-footer span, #progress-label, .learny-progress-caption, .score-pill, .timer, .q-counter, .q-counter > span, .step-number, .dot-q, .opt small, .sheet .tr-hint, .rule .examples li i, .rule .formula-label, #theory-body td div, .cz-why span, .cz-text .gap-n, .drill-cue, .report-note, .vb-head h2 small, .learny-sample-note, .part-badge, .verb-cue) {
+:root:is(#_#_,[data-calm]) :is(#material-help, #parse-hint, .material-review, .material-file-meta, .learny-lesson-meta, .learny-lesson-progress, .app-footer, .app-footer span, #progress-label, .learny-progress-caption, .score-pill, .timer, .q-counter, .q-counter > span, .step-number, .dot-q, .opt small, .sheet .tr-hint, .rule .examples li i, .rule .formula-label, #theory-body td div, .cz-why > span, .cz-text .gap-n, .drill-cue, .report-note, .vb-head h2 small, .learny-sample-note, .part-badge, .verb-cue) {
   font: var(--t-caption); letter-spacing: 0; text-transform: none;
 }
 /* caption-strong: подписи и служебные действия, без капса */
@@ -598,7 +598,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
    номера вопросов — сегменты полосы прогресса сразу под ней, как у Brilliant и Speak ---------- */
 .learny-step-switch { display: none; }
 @media (max-width: 800px) {
-  :root:is(#_#_,[data-calm]) body.learny-lesson-mode header.top { position: sticky; top: 0; z-index: 18; background: var(--bg); box-shadow: none; border: 0; }
+  :root:is(#_#_,[data-calm]) body.learny-lesson-mode header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 18; background: var(--bg); box-shadow: none; border: 0; }
   :root:is(#_#_,[data-calm]) body.learny-lesson-mode header.top .bar,
   :root:is(#_#_,[data-calm]) body.learny-lesson-mode #tabs,
   :root:is(#_#_,[data-calm]) body.learny-lesson-mode #progress-wrap { display: none; }
@@ -640,22 +640,6 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
 :root:is(#_#_,[data-calm]) .learny-steps .opt[aria-current="step"] { background: var(--surface); font-weight: 600; }
 :root:is(#_#_,[data-calm]) .learny-step-done { color: var(--practice-ok); }
 
-/* ---------- итог ответа в «Практике»: на телефоне — в нижней полосе у кнопки, в карточке — разбор на нейтральной подложке ---------- */
-.learny-actionbar-verdict { display: none; }
-@media (max-width: 800px) {
-  body.has-result .learny-actionbar { height: calc(116px + env(safe-area-inset-bottom, 0px)); box-shadow: none; }
-  body.has-result .learny-actionbar[data-result="good"] { background: var(--practice-ok-soft); }
-  body.has-result .learny-actionbar[data-result="bad"] { background: var(--practice-error-soft); }
-  body.has-result .learny-actionbar-verdict {
-    display: block; position: absolute; top: 16px; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
-    font: var(--t-body-strong);
-  }
-  body.has-result .learny-actionbar[data-result="good"] .learny-actionbar-verdict { color: var(--practice-ok); }
-  body.has-result .learny-actionbar[data-result="bad"] .learny-actionbar-verdict { color: var(--practice-error); }
-  :root:is(#_#_,[data-calm]) body.has-result .app-footer { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
-  :root:is(#_#_,[data-calm]) body.has-result.learny-lesson-mode #drill-feedback .feedback .verdict { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  :root:is(#_#_,[data-calm]) body.has-result.learny-lesson-mode #drill-feedback .feedback { background: var(--calm-chip-bg, var(--bg)); }
-}
 /* после ответа подсказка уже не нужна: остается только кнопка «Rule» */
 :root:is(#_#_,[data-calm]) #view-drill:has(#drill-feedback .feedback) .aside-card:not(#forms-card) :is(h4, #hint-text) { display: none; }
 :root:is(#_#_,[data-calm]) #view-drill:has(#drill-feedback .feedback) .aside-card:not(#forms-card) { background: transparent; padding: 0; }
@@ -696,7 +680,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
 :root:is(#_#_,[data-calm]) #speak-card .q-counter .fix-btn { flex: none; margin-left: auto; }
 @media (max-width: 800px) {
   /* запись — главное действие внизу, как «Check»; «Type the answer» остается в карточке во всю ширину */
-  :root:is(#_#_,[data-calm]) body.has-action :is(#speak-card .nav-row .primary-btn, #speak-card #s-stop, #speak-card:not(:has(.nav-row .primary-btn)) #s-rec) {
+  :root:is(#_#_,[data-calm]) body.has-action :is(#speak-card > :is(.sp-actions, .nav-row) > .primary-btn, #_#_#_) {
     position: fixed; z-index: 20; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
     bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: auto; height: var(--calm-control); margin: 0;
   }

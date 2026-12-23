@@ -104,7 +104,7 @@
   filters.className = "learny-filters";
   const empty = translated("p", "learnyNoLessons", "learny-empty");
   lessons.before(library);
-  library.append(title, filters, lessons, empty);
+  library.append(title, filters, $("#today"), lessons, empty);
   library.after(guide);
   $('[data-nav="lesson-list"]').dataset.nav = library.id;
   let filter = "all";
@@ -186,7 +186,7 @@
     if (stage === "theory") {
       $("#view-theory .learny-companion").replaceChildren(mascot(lessonArt[l.id] || "brand-book", "learny-stage-mascot"));
     }
-    $("#view-" + stage + " .section-heading .eyebrow").textContent = l.title;
+    $("#view-" + stage + " .section-heading .eyebrow").textContent = titleLines(l.title);
     const current = $('#tabs [aria-selected="true"]');
     if (current && $("#tabs").scrollWidth > $("#tabs").clientWidth)
       $("#tabs").scrollLeft = current.offsetLeft - $("#tabs").offsetLeft;

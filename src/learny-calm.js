@@ -42,7 +42,7 @@
         : "Your text is sent to the Homewords server and Google Gemini to build the lesson."
     },
     calmTrLabel: { ru: "Перевод теории", en: "Theory translation" },
-    calmTrTap: { ru: "По\u00a0тапу", en: "On tap" },
+    calmTrTap: { ru: "По\u00a0нажатию", en: "On tap" },
     calmTrShow: { ru: "Сразу", en: "Always" },
     calmSampleLabel: { ru: "Вопрос из\u00a0готового урока", en: "A question from a sample lesson" },
     cabinet: { ru: "Кабинет", en: "My space" },
@@ -50,7 +50,8 @@
     cabinetContinue: { ru: "Продолжить урок", en: "Continue lesson" },
     // ссылка называется так же, как страница, на которую ведет («Sample lessons»)
     cabinetCatalog: { ru: "Готовые уроки", en: "Sample lessons" },
-    cabinetStart: { ru: "Начните с\u00a0готового урока или\u00a0вставьте свою домашку в\u00a0поле выше", en: "Start with a sample lesson or paste your homework into the box above" },
+    cabinetSamples: { ru: "Или\u00a0выберите готовый урок", en: "Or pick a sample lesson" },
+    cabinetStart: { ru: "Или\u00a0начните с\u00a0готового урока", en: "Or start with a sample lesson" },
     cabinetEmpty: { ru: "Здесь появятся уроки, которые вы\u00a0открыли или\u00a0создали.", en: "Lessons you open or create will appear here." },
     cabinetLocal: { ru: "Уроки и\u00a0прогресс сохраняются в\u00a0этом браузере.", en: "Your lessons and progress are saved in this browser." },
     cabinetStageEnd: { ru: "Итоги этапа", en: "Stage results" },
@@ -242,9 +243,9 @@
   actionBar.className = "learny-actionbar";
   actionBar.setAttribute("aria-hidden", "true");
   document.body.append(actionBar);
-  const pinned = ":is(#view-drill, #view-match):not([hidden]) :is(#drill-card .answer-row .primary-btn, #drill-card .nav-row .primary-btn, #match-card .nav-row .primary-btn), "
-    // в «Говорении» внизу — запись (или «Next», когда ответ уже есть), во время записи — «Stop»
-    + "#view-speak:not([hidden]) :is(#speak-card .nav-row .primary-btn, #speak-card #s-rec, #speak-card #s-stop)";
+  const pinned = ":is(#view-drill, #view-match):not([hidden]) :is(#drill-card .answer-row .primary-btn, #drill-card .nav-row .primary-btn, #match-card .nav-row .primary-btn, .nav-row > .ghost-btn), "
+    // в «Говорении» внизу главная кнопка любого состояния: запись, «Проверить» или «Next», когда ответ уже есть
+    + "#view-speak:not([hidden]) :is(#speak-card > :is(.sp-actions, .nav-row) > .primary-btn, .nav-row > .ghost-btn)";
   // Линия над панелью — только когда под нее уходит содержимое шага; на коротком экране панель сливается с фоном.
   const syncCover = () => {
     const stage = $one(".learny-stage:not([hidden])");
@@ -254,19 +255,7 @@
   };
   let coverFrame = 0;
   const queueCover = () => { if (!coverFrame) coverFrame = requestAnimationFrame(() => { coverFrame = 0; syncCover(); }); };
-  // Итог ответа — внизу, у кнопки «Next», как у Speak и Duolingo: полоса в цвете результата и вердикт; в карточке остается разбор.
-  // Полоса декоративная (aria-hidden): для скринридера вердикт по-прежнему объявляет карточка.
-  const barVerdict = document.createElement("span");
-  barVerdict.className = "learny-actionbar-verdict";
-  actionBar.append(barVerdict);
-  const syncVerdict = () => {
-    const feedback = $one("#view-drill:not([hidden]) #drill-feedback .feedback");
-    const result = feedback ? (feedback.classList.contains("bad") ? "bad" : "good") : "";
-    actionBar.dataset.result = result;
-    document.body.classList.toggle("has-result", !!result && document.body.classList.contains("has-action"));
-    barVerdict.textContent = feedback?.querySelector(".verdict")?.textContent.trim() || "";
-  };
-  const syncAction = () => { document.body.classList.toggle("has-action", !!$one(pinned)); syncVerdict(); queueCover(); };
+  const syncAction = () => { document.body.classList.toggle("has-action", !!$one(pinned)); queueCover(); };
   for (const id of ["#drill-card", "#match-card", "#speak-card"]) new MutationObserver(syncAction).observe($one(id), { childList: true, subtree: true });
   // Теория на телефоне: «Fix» виден у того блока, по которому нажали, а не у всех семнадцати сразу
   document.addEventListener("pointerdown", event => {
@@ -279,12 +268,11 @@
   window.addEventListener("scroll", queueCover, { passive: true });
   window.addEventListener("resize", queueCover);
 
-  /* ---------- меню: заголовок «Homewords» только для скринридера, «Reset lesson» в самом низу и красным,
-     перевод теории — сегментом, как язык подсказок и тема, а не строкой, которая меняет надпись по нажатию ---------- */
+  /* ---------- меню: заголовок «Homewords» только для скринридера; сверху действия с уроком, на шаге теории под ними
+     перевод теории сегментом (не строкой, которая меняет надпись по нажатию), в самом низу красным сброс и удаление ---------- */
   $one("#menu-title").classList.add("learny-visually-hidden");
   const resetButton = $one("#reset-btn");
   resetButton.classList.add("dz", "learny-menu-last");
-  $one("#menu .opts").append(resetButton);
   const trButton = $one("#tr-btn");
   trButton.classList.add("learny-replaced");
   const trLabel = translated("div", "calmTrLabel", "sh-sub");
@@ -293,6 +281,7 @@
   trSegment.setAttribute("role", "group");
   trSegment.setAttribute("aria-labelledby", "learny-tr-label");
   trLabel.id = "learny-tr-label";
+  trLabel.classList.add("learny-menu-label");
   const trOptions = [["click", "calmTrTap"], ["show", "calmTrShow"]].map(([mode, key]) => {
     const option = translated("button", key, "");
     option.type = "button";
@@ -301,7 +290,7 @@
     return option;
   });
   trSegment.append(...trOptions);
-  $one('#menu .sh-sub[data-ui="langLabel"]').before(trLabel, trSegment);
+  $one("#menu .opts").append(trLabel, trSegment, resetButton, $one("#delete-btn"));
   function syncTranslation() {
     trLabel.hidden = trSegment.hidden = trButton.hidden;
     trOptions.forEach(option => option.setAttribute("aria-pressed", String(option.dataset.trMode === trMode())));
@@ -607,7 +596,7 @@
     const nav = $one(".header-actions");
     const cabinetLink = link("cabinet", "cabinet", "desk-nav");
     nav.prepend(cabinetLink);
-    const catalogLink = link("catalog", "cabinetCatalog", "desk-catalog");
+    const catalogLink = link("catalog", "cabinetSamples", "desk-catalog");
     $one("#learny-library-title").after(catalogLink);
     $one(".learny-back-label").dataset.ui = "cabinet";
     $one(".learny-back-label").textContent = t("cabinet");
@@ -708,7 +697,7 @@
         else location.replace(window.learnyPaperURL?.("landing.html#own") || "landing.html#own");
       } else {
         history.replaceState(null, "", "#" + page);
-        route();
+        dispatchEvent(new HashChangeEvent("hashchange"));   // вместе с адресом меняется и вкладка: #cabinet — это «Уроки»
       }
     }
     close.addEventListener("click", dismissComposer);
@@ -831,6 +820,8 @@
             return;
           }
         }
+        // «+ Урок» из урока: окно встает поверх него, а не поверх кабинета, — закрыли и остались на том же вопросе
+        if (hash === "new-lesson" && history.state?.composerBase === "lesson" && S.view !== "home") { openComposer(); takeDraft(); return; }
         if (hash && hash !== "new-lesson" && !homePages.includes(hash) && hash !== "vocabulary" && hash !== "settings") history.replaceState(null, "", "#cabinet");
         if (S.view !== "home") show("home");
         else refresh();
