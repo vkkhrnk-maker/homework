@@ -918,7 +918,8 @@
     goCabinet(link.dataset.go);
   });
   acctB.addEventListener("click", () => toggleAcct(acctM.hidden));
-  document.addEventListener("click", event => { if (!event.target.closest?.(".nb-acct")) toggleAcct(false); });
+  // путь, а не closest: при открытии значок человека рисуется заново, нажатый исчезает со страницы, и меню тут же закрывалось
+  document.addEventListener("click", event => { if (!event.composedPath().includes(acct)) toggleAcct(false); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !acctM.hidden) { toggleAcct(false); acctB.focus(); } });
   acctIn.addEventListener("input", () => { S.studentName = acctIn.value; save(); syncAcct(); });
   acctIn.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); toggleAcct(false); acctB.focus(); } });

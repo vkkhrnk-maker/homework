@@ -1,5 +1,5 @@
 // Офлайн-кэш оболочки приложения. Уроки и прогресс лежат в браузере и через этот файл не проходят.
-const VERSION = '45fa00f988';
+const VERSION = '2b1bb4b969';
 const CACHE = `homework-${VERSION}`;
 const LANDING_ASSETS = ["learny-paper.css?v=d529a043ce", "learny-paper.js?v=d529a043ce", "learny-notebook.css?v=d529a043ce", "learny-notebook-landing.css?v=d529a043ce", "learny-notebook-open.js?v=d529a043ce", "learny-looks.css?v=d529a043ce", "learny-looks.js?v=d529a043ce"];
 const SHELL = [...LANDING_ASSETS, './', 'index.html', 'landing.html', 'soft.html', 'blue.html', 'fromt.html', 'playful.html', 'playful-green.html', 'playful-bright.html', 'playful-yellow.html', 'learny.html', 'manifest.webmanifest', 'vendor/ts-fsrs.mjs', 'vendor/words.mjs', 'vendor/cards.mjs', 'icons/homework-mark-v1.png', 'icons/klyaksa-16.svg', 'icons/klyaksa-192.png', 'icons/klyaksa-512.png', 'icons/klyaksa-maskable-512.png', 'icons/klyaksa-touch.png',

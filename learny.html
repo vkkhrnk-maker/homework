@@ -4212,13 +4212,6 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   }
 }
 
-/* ВРЕМЕННО (29 ноября 2026): вход по почте спрятан, пока не подключены письма (Brevo) и не выложен сервер со входом.
-   Без них кнопка «Войти» заканчивалась бы ошибкой «письмо не ушло». Уроки хранятся в браузере, как раньше.
-   Вернуть вход — удалить этот блок вместе с выкладкой сервера */
-:root:is(#_#_#_#_#_#_#_#_,[data-nb]) {
-  & :is(.nb-acct-sync, #sync-btn, .desk-sync, .nb-ready-local) { display: none !important; }
-}
-
 /* поиск в словаре: такое же поле, как свой ответ в тренажере, — белое, без контура, рамка только в фокусе; лупа слева */
 :root:is(#_#_#_#_#_#_#_#_,[data-nb]) {
   & .vb-search { position: relative; display: block; margin: var(--sp-pair) 0 var(--sp-pair); }
@@ -13609,7 +13602,8 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
     goCabinet(link.dataset.go);
   });
   acctB.addEventListener("click", () => toggleAcct(acctM.hidden));
-  document.addEventListener("click", event => { if (!event.target.closest?.(".nb-acct")) toggleAcct(false); });
+  // путь, а не closest: при открытии значок человека рисуется заново, нажатый исчезает со страницы, и меню тут же закрывалось
+  document.addEventListener("click", event => { if (!event.composedPath().includes(acct)) toggleAcct(false); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !acctM.hidden) { toggleAcct(false); acctB.focus(); } });
   acctIn.addEventListener("input", () => { S.studentName = acctIn.value; save(); syncAcct(); });
   acctIn.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); toggleAcct(false); acctB.focus(); } });
