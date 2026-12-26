@@ -1833,6 +1833,9 @@ const UI = {
                   en: "The lesson is saved in this browser only: the page's storage is unavailable right now." },
   deleteBtn:    { ru: "Удалить урок", en: "Delete lesson" },
   cardMore:     { ru: "Действия с\u00a0уроком", en: "Lesson actions" },
+  lessonComing: { ru: "Загружаю урок", en: "Loading the lesson" },
+  lessonAbsent: { ru: "Этого урока здесь нет. Откройте Homewords там, где вы\u00a0его собрали: он\u00a0сохранится и\u00a0появится на\u00a0всех устройствах", en: "This lesson isn't here yet. Open Homewords on the device where you made it, and it will appear on all of them" },
+  lessonSignIn: { ru: "Этого урока здесь нет. Войдите по\u00a0почте, и\u00a0уроки с\u00a0других устройств появятся", en: "This lesson isn't here. Sign in with your email to get your lessons from other devices" },
   lessonRemoved:{ ru: "Урок удален", en: "Lesson deleted" },
   askYes:       { ru: "Да", en: "Yes" },
   askNo:        { ru: "Отмена", en: "Cancel" },
@@ -5958,6 +5961,28 @@ function takeChapterLink() {
   history.replaceState(null, "", "#cabinet");
 }
 takeChapterLink();
+/* готовый урок из читалки: #open=<id>. Открываем там, где остановились; если урок собран на другом устройстве, сначала синхронизация */
+let openLink = "";
+function takeOpenLink() {
+  if (!location.hash.startsWith("#open=")) return;
+  try { openLink = decodeURIComponent(location.hash.slice(6)); } catch(e) {}
+  history.replaceState(null, "", "#cabinet");
+}
+takeOpenLink();
+async function openFromReader() {
+  const id = openLink, find = () => LESSONS.find(l => l.id === id); openLink = "";
+  if (!id) return;
+  if (!find() && syncCfg().code) {
+    toast(t("lessonComing"), 8000);
+    for (let i = 0; i < 40 && syncBusy; i++) await new Promise(ok => setTimeout(ok, 250));
+    if (!find()) await runSync().catch(() => {});
+  }
+  const l = find();
+  if (!l) return toast(t(syncCfg().code ? "lessonAbsent" : "lessonSignIn"), 8000);
+  $("#toast").classList.remove("show");
+  openLesson(l.id, savedStage(l));
+}
+addEventListener("hashchange", () => { takeOpenLink(); openFromReader(); });
 addEventListener("hashchange", () => { takeChapterLink(); if (chapterLink) document.dispatchEvent(new Event("chapterlink")); });
 async function openChapterLink() {
   const link = chapterLink; chapterLink = "";
@@ -6807,6 +6832,15 @@ function syncSheet() {
 }
 $("#sync-btn").addEventListener("click", syncSheet);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && syncCfg().code && Date.now() - lastSyncAt > 30000) runSync().catch(() => {}); });
+/* вход общий с читалкой: она лежит на том же сайте и хранит вход в et-words, а наш берет так же. Свой вход или личный код не трогаем */
+const READER_LOGIN = "et-words";
+function takeReaderLogin() {
+  const own = syncCfg(), reader = readJSON(READER_LOGIN, {});
+  if (own.code || !reader?.code || !reader.email) return;
+  lsSet(SYNC_KEY, JSON.stringify({ url: SYNC_DEFAULT_URL, code: reader.code }));
+  lsSet("hw-account-email", reader.email);
+}
+takeReaderLogin();
 setTimeout(() => { if (syncCfg().code) runSync().catch(() => {}); }, 1500);
 
 function renderTheory() {

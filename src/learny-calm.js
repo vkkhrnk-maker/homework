@@ -465,6 +465,7 @@
         <p class="auth-note">${t("authSignedNote")}</p>
         <button class="ghost-btn auth-out" data-a="out">${t("authOut")}</button>`, el => {
         el.querySelector("[data-a=out]").onclick = () => {
+          if (readJSON(READER_LOGIN, {})?.code === spaceCode()) localStorage.removeItem(READER_LOGIN);   // вход общий с читалкой: выходим и там
           localStorage.removeItem(SYNC_KEY);
           localStorage.removeItem(ACCOUNT_KEY);
           syncSpaceLine();

@@ -1294,6 +1294,7 @@
   const takeChapter = () => openChapterLink().then(ch => ch ? startChapter(ch) : showNewErr("nbChapterBad"));
   document.addEventListener("chapterlink", takeChapter);
   if (chapterLink) takeChapter(); else showChapter(chapterDraft());
+  setTimeout(openFromReader);   // после всего файла: открытый урок трогает то, что объявлено ниже
   newBox.addEventListener("submit", event => { event.preventDefault(); startNew(); });
   newText.addEventListener("keydown", event => { if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) { event.preventDefault(); startNew(); } });
   newBox.querySelector(".nb-new-attach").addEventListener("click", () => newFile.click());
