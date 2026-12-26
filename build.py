@@ -188,10 +188,10 @@ notebook_html = notebook_html.replace('<meta charset="utf-8">', '<meta charset="
 DARK_READY = False
 if not DARK_READY:
     notebook_html = notebook_html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script>if (!/[?&]dark=1(&|$)/.test(location.search)) { document.documentElement.dataset.theme = "light"; document.documentElement.dataset.themeMode = "light"; }</script>', 1)
-# Стилистика лендинга G (23 ноября 2026): Geist 500 — интерфейс и английский текст, Sofia Sans Extra Condensed 900 — крупные заголовки,
-# Caveat 600 — пометки от руки. Других начертаний приложение не грузит: Golos Text и Literata нижних слоев убраны.
+# Шрифты приложения с 24 декабря 2026: Bricolage Grotesque — латиница и цифры, TikTok Sans — русские буквы (500 и 800 шириной 85 %),
+# Caveat 600 — пометки от руки. Других начертаний приложение не грузит: Golos Text и Literata нижних слоев убраны. Лендинг — на своих, Geist и Sofia.
 notebook_html = re.sub(r'<link rel="stylesheet" crossorigin="anonymous" href="https://fonts\.googleapis\.com/css2\?family=Golos\+Text[^"]*">\n?', "", notebook_html)
-notebook_html = notebook_html.replace("</head>", '<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">\n<style id="learny-notebook-app">\n' + paper_css + notebook_css + "\n</style>\n</head>", 1)
+notebook_html = notebook_html.replace("</head>", '<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,85,800;12..96,100,500&family=Caveat:wght@600&family=TikTok+Sans:opsz,wdth,wght@12..36,85,800;12..36,100,500&display=swap">\n<style id="learny-notebook-app">\n' + paper_css + notebook_css + "\n</style>\n</head>", 1)
 notebook_body, notebook_end = notebook_html.rsplit("</body>", 1)
 notebook_html = notebook_body + '<script id="learny-notebook-app-script">\n' + notebook_js + "\n</script>\n</body>" + notebook_end
 pages["index.html"] = pages["learny.html"] = notebook_html
@@ -201,12 +201,6 @@ grey_css = ROOT / "src" / "learny-grey-probe.css"
 if grey_css.exists():
     grey_html = notebook_html.replace("if ('serviceWorker' in navigator) addEventListener('load'", "if (false) addEventListener('load'", 1)
     (ROOT / "learny-grey-probe.html").write_text(grey_html.replace("</head>", '<style id="learny-grey-probe">\n' + grey_css.read_text(encoding="utf-8") + "\n</style>\n</head>", 1), encoding="utf-8")
-# Проба 22 декабря 2026: схема шрифтов как в BitePal — Bricolage Grotesque для латиницы и цифр, TikTok Sans для русских букв.
-type_css = ROOT / "src" / "learny-type-probe.css"
-if type_css.exists():
-    type_html = notebook_html.replace("if ('serviceWorker' in navigator) addEventListener('load'", "if (false) addEventListener('load'", 1)
-    type_html = type_html.replace("family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap", "family=Bricolage+Grotesque:opsz,wdth,wght@12..96,85,800;12..96,100,400;12..96,100,500&family=Caveat:wght@600&family=TikTok+Sans:opsz,wdth,wght@12..36,85,800;12..36,100,400;12..36,100,500&display=swap")
-    (ROOT / "learny-type-probe.html").write_text(type_html.replace("</head>", '<style id="learny-type-probe">\n' + type_css.read_text(encoding="utf-8") + "\n</style>\n</head>", 1), encoding="utf-8")
 if "--previews-only" in sys.argv:
     print("Собраны три варианта Calm для сравнения")
     sys.exit(0)
@@ -221,6 +215,6 @@ sw = sw_path.read_text(encoding="utf-8")
 asset_urls = [f"{name}?v={landing_version}" for name in landing_assets]
 sw = re.sub(r"const LANDING_ASSETS = \[.*?\];", "const LANDING_ASSETS = " + json.dumps(asset_urls) + ";", sw)
 # Учитываем основную страницу: выбор другого варианта тоже обновляет офлайн-кэш.
-version = hashlib.sha1("".join(filename + "\n" + document for filename, document in pages.items()).encode()).hexdigest()[:10]
+version = hashlib.sha1("".join(filename + "\n" + document for filename, document in pages.items()).encode() + b"".join(f.read_bytes() for f in sorted((ROOT / "vendor").iterdir()))).hexdigest()[:10]
 sw_path.write_text(re.sub(r"const VERSION = '[^']*';", f"const VERSION = '{version}';", sw), encoding="utf-8")
 print(f"Собрано {len(pages)} вариантов, версия кэша {version}")

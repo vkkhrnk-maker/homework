@@ -994,7 +994,7 @@ body.home header.top .brand i img{filter:var(--brand-mark-filter)}
       </div>
       <div class="how-list" id="how-list"></div>
     </div>
-    <section class="today" id="today" aria-labelledby="today-title" hidden></section>
+    <section class="today" id="today" hidden></section>
     <div class="lesson-list" id="lesson-list"></div>
     <div class="vocab-box" id="vocab-box"></div>
   </section>
@@ -1364,11 +1364,20 @@ const UI = {
   cardAgain:    { ru: "Не\u00a0помню", en: "Forgot" },
   cardHard:     { ru: "Сложно", en: "Hard" },
   cardGood:     { ru: "Помню", en: "Got it" },
+  cardModes:    { ru: "Как повторять", en: "How to review" },
+  cardQuick:    { ru: "Вспомнить", en: "Recall" },
+  cardWrite:    { ru: "Вписать", en: "Type" },
+  cardListen:   { ru: "На\u00a0слух", en: "Listen" },
+  cardInput:    { ru: "Ваш ответ по-английски", en: "Your answer in English" },
+  cardWrote:    { ru: x => `Вы\u00a0написали «${x}»`, en: x => `You wrote “${x}”` },
+  cardAlmost:   { ru: x => `Почти, вы\u00a0написали «${x}»`, en: x => `Almost, you wrote “${x}”` },
   cardsDone:    { ru: "На\u00a0сегодня все повторено. Возвращайтесь позже.", en: "All reviewed for today. Come back later." },
   cardsMore:    { ru: (n, left) => `Повторено ${n}, осталось ${left}`, en: (n, left) => `${n} done, ${left} to go` },
   rvClose:      { ru: "Закрыть повторение", en: "Close review" },
   tdTitle:      { ru: "На\u00a0сегодня", en: "For today" },
   tdWords:      { ru: n => `Повторить ${countRu(n, "слово", "слова", "слов")}`, en: n => `Review ${n} ${n === 1 ? "word" : "words"}` },
+  tdWordsDo:    { ru: "Повторить слова", en: "Review words" },
+  tdTasksDo:    { ru: "Исправить ошибки", en: "Fix mistakes" },
   tdTasks:      { ru: n => `Исправить ${countRu(n, "ошибку", "ошибки", "ошибок")}`, en: n => `Fix ${n} ${n === 1 ? "mistake" : "mistakes"}` },
   rvMin:        { ru: n => `через ${n} мин`, en: n => `in ${n} min` },
   rvKeySpace:   { ru: "Пробел", en: "Space" },
@@ -1592,6 +1601,9 @@ const UI = {
   askChipMore:  { ru: "Еще примеры", en: "More examples" },
   askChipFix:   { ru: "Исправь задание", en: "Fix this task" },
   askFixPh:     { ru: "Своими словами", en: "In your own words" },
+  askFixTwo:    { ru: "Подходят два ответа", en: "Two answers fit" },
+  askFixOdd:    { ru: "Звучит неестественно", en: "Sounds unnatural" },
+  askFixHard:   { ru: "Слишком сложно", en: "Too difficult" },
   askFixFail:   { ru: "Не\u00a0получилось переписать", en: "Couldn't rewrite it" },
   askWhyBetter: { ru: w => `Почему точнее «${w}»?`, en: w => `Why is "${w}" better?` },
   fixItemBtn:   { ru: "Исправить задание", en: "Fix this task" },
@@ -4437,19 +4449,22 @@ function lessonResumeText(steps, completion) {
   if (current) return current.total ? t("cardStageProgress", current.label, current.n, current.total) : current.label;
   return t(steps.some(s => s.key === "theory") ? "cardTheoryReview" : "cardOpen");
 }
-/* «На сегодня»: повторить слова и исправить ошибки (22 декабря 2026, Виктория о тетради «5 слов вернулись»: «звучит непонятно»,
-   «зачем тут тетрадь»). Тетрадь — это урок, а повторение — действие, поэтому здесь низкая плашка с кнопками: что сделать и сколько.
-   Число на кнопке — сколько карточек или заданий откроется. Начатое повторение продолжается с того же места. Делать нечего — плашки нет */
+/* «На сегодня»: повторить слова и исправить ошибки. Две плитки, каждая — одно дело: сколько (цифра в полплитки, как на полке словаря),
+   что сделать и стрелка. До 24 декабря 2026 число стояло внутри надписи на кнопке, и плашку приходилось читать, а не видеть
+   (рефы: BandUp «74 words», you're in; плашка с двумя кнопками рядом с ними проигрывала). Заголовка нет: «8. Повторить слова» понятно и так,
+   для экранного диктора раздел назван. Тетрадью повторение не делаем: тетрадь — это урок (Виктория, 22 декабря: «зачем тут тетрадь»).
+   Цифра — сколько карточек или заданий откроется. Начатое повторение продолжается с того же места. Делать нечего — плиток нет */
+const GO_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 function renderToday() {
   const box = $("#today");
   if (!box) return;
   const going = review && review.i && review.i < review.queue.length;
   const words = going ? review.queue.length - review.i : vocabGroups().today.length ? reviewQueue().length : 0;
   const tasks = reviewSummary().session;
-  const act = (id, text, main) => `<button type="button" class="${main ? "primary-btn" : "ghost-btn"}" id="${id}">${escH(text)}</button>`;
+  const tile = (id, n, name, text) => n ? `<button type="button" class="today-tile" id="${id}" aria-label="${escH(name)}"><b>${n}</b><span>${text}</span><i>${GO_SVG}</i></button>` : "";
   box.hidden = !words && !tasks;
-  box.innerHTML = box.hidden ? "" : `<h2 id="today-title">${t("tdTitle")}</h2>
-    <div class="today-acts">${words ? act("today-words", t("tdWords", words), true) : ""}${tasks ? act("today-tasks", t("tdTasks", tasks), !words) : ""}</div>`;
+  box.setAttribute("aria-label", t("tdTitle"));
+  box.innerHTML = tile("today-words", words, t("tdWords", words), t("tdWordsDo")) + tile("today-tasks", tasks, t("tdTasks", tasks), t("tdTasksDo"));
   $("#today-words")?.addEventListener("click", () => startReview());
   $("#today-tasks")?.addEventListener("click", () => openMistakeReview());
 }
@@ -5754,7 +5769,9 @@ const CLOSE_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 
 function startReview() {
   if (review && review.i < review.queue.length) {
     const ids = new Set(getVocab().map(v => v.id));
+    if (!ids.has(review.queue[review.i].id)) { review.shown = false; review.task = review.plan = null; }
     review.queue = review.queue.filter((v, i) => i < review.i || ids.has(v.id));
+    review.total = review.queue.length;
   }
   if (!review || review.i >= review.queue.length) {
     const queue = reviewQueue();
@@ -5764,11 +5781,16 @@ function startReview() {
   document.body.classList.add("rv-open");
   reviewBehind(true);
   $("#review-screen").innerHTML = "";
-  drawCard();
+  if (rvLib) return drawCard();
+  /* повторение открыли раньше, чем пришел модуль со сроками: ждем недолго, без него тоже можно */
+  const r = review;
+  Promise.race([rvLoad(), new Promise(done => setTimeout(done, 2000))]).then(() => { if (review === r && document.body.classList.contains("rv-open")) drawCard(); });
 }
 /* страница под экраном повторения не ловит ни Tab, ни скринридер */
 function reviewBehind(on) { $$("body > :is(header, main, footer)").forEach(el => { el.inert = on; }); }
 function closeReview(done) {
+  if (phraseAudio && $("#review-screen").contains(phraseAudio.button)) stopPhraseAudio();
+  if (review) review.plan = null;   // вернутся через час — сроки посчитаются заново
   $("#review-screen").hidden = true;
   document.body.classList.remove("rv-open");
   reviewBehind(false);
@@ -5777,57 +5799,114 @@ function closeReview(done) {
   (document.body.dataset.cabTab === "words" ? $("#vb-review") : $("#today-words") || $("#today-tasks"))?.focus();
 }
 /* когда слово вернется при каждой оценке: над кнопкой, как у Anki, чтобы выбор был осознанным */
-const rvWhen = ms => ms < VB_DAY ? t("rvMin", Math.round(ms / 60e3)) : vbWhen(ms);
+const rvWhen = ms => ms < VB_DAY / 24 ? t("rvMin", Math.max(1, Math.round(ms / 60e3))) : vbWhen(ms);
 function rvNextBox(v, g) { const b = v.box || 0; return g === "again" ? 0 : g === "good" ? Math.min(5, b + 1) : b; }
+/* сроки считает FSRS, тот же модуль, что в читалке (vendor/cards.mjs, правится в shared/): интервал зависит от того, как дается
+   именно это слово. Модуль не загрузился — слово идет по прежним шести шагам, повторять можно и так */
+let rvLib = null, rvLoading = null;
+const rvLoad = () => rvLoading ??= Promise.all([import("./vendor/ts-fsrs.mjs"), import("./vendor/cards.mjs")])
+  .then(([lib, cards]) => { const inst = cards.engine(lib); rvLib = { ...cards, plan: (v, now) => cards.plan(lib, inst, v, now) }; })
+  .catch(() => { rvLoading = null; });
+setTimeout(rvLoad, 1500);
+function rvPlan(v, now = Date.now()) {
+  if (rvLib) return rvLib.plan(v, now);
+  return Object.fromEntries(["again", "hard", "good"].map(g => { const box = rvNextBox(v, g); return [g, { box, due: now + VINT[box], reps: (v.reps || 0) + 1 }]; }));
+}
+/* три способа повторять (26 декабря 2026, из читалки): вспомнить и оценить себя, вписать слово по переводу, вписать услышанное.
+   Выбор общий для всех карточек и запоминается */
+const RV_MODES = ["quick", "write", "listen"], RV_MODE_KEY = "et-review-mode-v1";
+const rvMode = () => rvLib && RV_MODES.includes(lsGet(RV_MODE_KEY)) ? lsGet(RV_MODE_KEY) : "quick";
+/* как спросить это слово. gap — слово в его фразе: [до, слово, после]. Без перевода вписывать не по чему, поэтому карточка обычная */
+function rvTask(v) {
+  const mode = rvMode(), gap = mode === "quick" ? null : rvLib.findWord(v.sentence, v.form, v.word);
+  if (mode === "listen") return { kind: "listen", gap, say: gap ? v.sentence : v.word };
+  if (mode === "write" && v.translation_ru) return { kind: "write", gap };
+  /* обратная карточка (23 декабря 2026): со второй полки слово спрашивается с русского, как у Anki и Reword, — узнавать
+     слово уже получается, теперь его надо вспомнить самому. Фраза в вопросе выдала бы слово, поэтому она уходит в ответ.
+     Первая же удачная оценка FSRS может увести слово дальше трех дней, поэтому нужны и два повторения */
+  return { kind: (v.box || 0) >= 2 && (v.reps || 0) >= 2 && v.translation_ru ? "back" : "front" };
+}
+const rvRu = v => `<div class="fc-word fc-ru${v.translation_ru.length > 18 ? " fc-long" : ""}" lang="ru">${escH(v.translation_ru)}</div>`;
+const rvPos = v => v.pos ? `<div class="fc-mean">${escH(v.pos)}</div>` : "";
+const rvSent = v => v.sentence ? `<div class="fc-sent" lang="en">${markWord(v.sentence, v.form, v.word)}</div>` : "";
+function rvQuestion(v, task) {
+  const phrase = v.kind === "phrase", { kind, gap } = task;
+  if (kind === "back") return rvRu(v) + rvPos(v);
+  if (kind === "front") return (phrase ? `<div class="fc-word fc-phrase"><span lang="en">${escH(v.word)}</span>${phraseAudioButton()}</div>
+      <div class="tr-say-status tr-hint" role="status"></div>` : `<div class="fc-word"><span lang="en">${escH(v.word)}</span>${wordAudioButton("fc-say")}</div>`) + rvPos(v) + rvSent(v);
+  const size = Math.max(6, Math.min(24, (gap ? gap[1] : v.word).length + 2));
+  const input = `<span class="rv-gap"><input id="rv-in" style="width:${size}ch" lang="en" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="120" aria-label="${t("cardInput")}"></span>`;
+  return (kind === "listen" ? `<div class="rv-listen">${phraseAudioButton()}<div class="tr-say-status tr-hint" role="status"></div></div>` : rvRu(v) + (gap ? "" : rvPos(v)))
+    + `<form class="rv-form" lang="en">${gap ? escH(gap[0]) + input + escH(gap[2]) : input}</form>`;
+}
+function rvAnswer(v, task, answer) {
+  const phrase = v.kind === "phrase", mean = v.meaning_en ? `<div class="fc-mean" lang="en">${escH(v.meaning_en)}</div>` : "";
+  const ru = `<div class="fc-tr">${v.translation_ru ? escH(v.translation_ru) : `<button type="button" class="link-btn" id="fc-find">${t("wdFindTr")}</button>`}</div>`;
+  const en = `<div class="fc-word fc-ans${phrase ? " fc-phrase" : ""}"><span lang="en">${escH(v.word)}</span>${phrase ? phraseAudioButton() : wordAudioButton("fc-say")}</div>
+      ${phrase ? `<div class="tr-say-status tr-hint" role="status"></div>` : ""}`;
+  if (task.kind === "front") return ru + mean;
+  if (task.kind === "back") return en + mean + rvSent(v);
+  const said = answer?.ok === "ok" ? t("verdictGood") : answer?.text ? t(answer.ok === "almost" ? "cardAlmost" : "cardWrote", answer.text) : "";
+  return (said ? `<div class="rv-said ${answer.ok}">${escH(said)}</div>` : "") + en + (task.kind === "listen" ? ru : "") + mean + (task.gap ? "" : rvSent(v));
+}
+/* звук у слова, фразы и задания «На слух»: root — вопрос или ответ карточки */
+function rvBindSay(root, text, word) {
+  const say = root.querySelector(".tr-say");
+  if (say) say.onclick = () => togglePhraseAudio(say, text, root.querySelector(".tr-say-status"));
+  const one = root.querySelector("#fc-say");
+  if (one) one.onclick = () => speakWord(word);
+}
 function drawCard() {
   const r = review, v = r?.queue[r.i], scr = $("#review-screen");
   if (!v) { closeReview(true); const left = dueWords().length; if (left || S.view !== "home" || document.body.dataset.cabTab !== "words") toast(left ? t("cardsMore", r.total, left) : t("cardsDone"), 2800); return; }
-  const phrase = v.kind === "phrase";
   const cur = getVocab().find(x => x.id === v.id) || v;
-  /* обратная карточка (23 декабря 2026): со второй полки слово спрашивается с русского, как у Anki и Reword, — узнавать
-     слово уже получается, теперь его надо вспомнить самому. Фраза в вопросе выдала бы слово, поэтому она уходит в ответ */
-  const back = (cur.box || 0) >= 2 && !!cur.translation_ru;
-  const grade = (g, cls, key) => `<div class="rv-g"><small>${rvWhen(VINT[rvNextBox(cur, g)])}</small><button class="${cls}" data-g="${g}" title="${key}">${t(g === "again" ? "cardAgain" : g === "hard" ? "cardHard" : "cardGood")}</button></div>`;
+  if (!r.task) { r.task = rvTask({ ...v, box: cur.box, reps: cur.reps }); r.answer = null; }
+  const task = r.task, typed = task.kind === "write" || task.kind === "listen";
+  if (r.shown) r.plan ??= rvPlan(cur);
+  /* вписанный ответ уже показал, помнит ли человек слово: лаймовой становится оценка, которая ему соответствует; выбрать можно любую */
+  const best = !typed ? "good" : { ok: "good", almost: "hard" }[r.answer?.ok] || "again";
+  const grade = (g, key) => `<div class="rv-g"><small>${rvWhen(r.plan[g].due - Date.now())}</small><button class="${g === best ? "primary-btn" : "ghost-btn"}" data-g="${g}" title="${g === best ? `${key}, ${t("rvKeySpace")}` : key}">${t(g === "again" ? "cardAgain" : g === "hard" ? "cardHard" : "cardGood")}</button></div>`;
   scr.setAttribute("aria-label", t("wrTitle"));
   if (!scr.querySelector(".rv-card")) {
-    scr.innerHTML = `<div class="rv-top"><button class="rv-close" id="rv-close" aria-label="${t("rvClose")}" title="Esc">${CLOSE_SVG}</button><div class="rv-strip" aria-hidden="true"></div><div class="rv-count"></div></div>
+    scr.innerHTML = `<div class="rv-head"><div class="rv-top"><button class="rv-close" id="rv-close" aria-label="${t("rvClose")}" title="Esc">${CLOSE_SVG}</button><div class="rv-strip" aria-hidden="true"></div><div class="rv-count"></div></div>
+      ${rvLib ? `<div class="seg rv-modes" role="group" aria-label="${t("cardModes")}">${RV_MODES.map(m => `<button type="button" data-rvm="${m}">${t({ quick: "cardQuick", write: "cardWrite", listen: "cardListen" }[m])}</button>`).join("")}</div>` : ""}</div>
       <div class="rv-card"></div>
       <div class="rv-acts"></div>`;
     scr.querySelector("#rv-close").onclick = () => closeReview(false);
+    scr.querySelectorAll("[data-rvm]").forEach(b => b.onclick = () => {
+      if (b.dataset.rvm === rvMode()) return;
+      lsSet(RV_MODE_KEY, b.dataset.rvm);
+      if (!review.shown) review.task = null;   // ответ уже открыт: эту карточку дооценивают как есть, новый способ со следующей
+      drawCard();
+    });
   }
-  const card = scr.querySelector(".rv-card"), acts = scr.querySelector(".rv-acts"), n = String(r.i);
+  const card = scr.querySelector(".rv-card"), acts = scr.querySelector(".rv-acts"), n = `${r.i} ${task.kind}`;
+  scr.querySelectorAll("[data-rvm]").forEach(b => b.setAttribute("aria-pressed", b.dataset.rvm === rvMode()));
   scr.querySelector(".rv-count").textContent = `${r.i + 1} / ${r.total}`;
   /* сегменты те же, что у вопросов урока: вспомнили (и с трудом) — зеленый, не помню — красный */
   scr.querySelector(".rv-strip").innerHTML = Array.from({ length: r.total }, (_, n) => `<i class="${n === r.i ? "now" : r.marks?.[n] || ""}"></i>`).join("");
   scr.hidden = false;
-  /* вопрос (слово, часть речи, фраза) рисуется один раз на карточку и при показе перевода не двигается; ответ появляется под ним */
+  /* вопрос рисуется один раз на карточку и при показе ответа не двигается; ответ появляется под ним */
   if (card.dataset.n !== n) {
     card.dataset.n = n;
-    card.innerHTML = back ? `<div class="rv-q"><div class="fc-word fc-ru${v.translation_ru.length > 18 ? " fc-long" : ""}" lang="ru">${escH(v.translation_ru)}</div>
-      ${v.pos ? `<div class="fc-mean">${escH(v.pos)}</div>` : ""}</div>
-      <div class="rv-a" aria-live="polite"></div>` : `<div class="rv-q">${phrase ? `<div class="fc-word fc-phrase"><span lang="en">${escH(v.word)}</span>${phraseAudioButton()}</div>
-        <div class="tr-say-status tr-hint" role="status"></div>` : `<div class="fc-word"><span lang="en">${escH(v.word)}</span>${wordAudioButton("fc-say")}</div>`}
-      ${v.pos ? `<div class="fc-mean">${escH(v.pos)}</div>` : ""}
-      ${v.sentence ? `<div class="fc-sent" lang="en">${markWord(v.sentence, v.form, v.word)}</div>` : ""}</div>
-      <div class="rv-a" aria-live="polite"></div>`;
+    if (phraseAudio && card.contains(phraseAudio.button)) stopPhraseAudio();
+    card.innerHTML = `<div class="rv-q">${rvQuestion(v, task)}</div><div class="rv-a" aria-live="polite"></div>`;
     scr.scrollTop = 0;
-    if (back) { /* вопрос по-русски: звук только у ответа */ } else if (phrase) {
-      const say = card.querySelector(".tr-say");
-      say.onclick = () => togglePhraseAudio(say, v.word, card.querySelector(".tr-say-status"));
-    } else card.querySelector("#fc-say").onclick = () => speakWord(v.word);
+    const q = card.querySelector(".rv-q"), form = q.querySelector(".rv-form");
+    rvBindSay(q, task.say || v.word, v.word);
+    if (form) {
+      form.onsubmit = e => { e.preventDefault(); rvCheck(); };
+      form.onclick = () => form.querySelector("input")?.focus();   // поле узкое: нажать можно в любое место фразы
+    }
+    if (task.kind === "listen" && !r.shown) q.querySelector(".tr-say").click();
   }
   if (r.shown) {
-    const ans = card.querySelector(".rv-a");
-    ans.innerHTML = back ? `<div class="fc-word fc-ans${phrase ? " fc-phrase" : ""}"><span lang="en">${escH(v.word)}</span>${phrase ? phraseAudioButton() : wordAudioButton("fc-say")}</div>
-        ${phrase ? `<div class="tr-say-status tr-hint" role="status"></div>` : ""}
-        ${v.meaning_en ? `<div class="fc-mean" lang="en">${escH(v.meaning_en)}</div>` : ""}
-        ${v.sentence ? `<div class="fc-sent" lang="en">${markWord(v.sentence, v.form, v.word)}</div>` : ""}`
-      : `<div class="fc-tr">${v.translation_ru ? escH(v.translation_ru) : `<button type="button" class="link-btn" id="fc-find">${t("wdFindTr")}</button>`}</div>${v.meaning_en ? `<div class="fc-mean" lang="en">${escH(v.meaning_en)}</div>` : ""}`;
-    if (back) {
-      const say = ans.querySelector(".tr-say");
-      if (say) say.onclick = () => togglePhraseAudio(say, v.word, ans.querySelector(".tr-say-status"));
-      else ans.querySelector("#fc-say").onclick = () => speakWord(v.word);
-    }
+    const ans = card.querySelector(".rv-a"), hole = card.querySelector(".rv-gap");
+    /* слово встает в свою фразу; без фразы на месте поля сразу стоит ответ, второй раз его не повторяем */
+    if (hole && task.gap) { hole.textContent = task.gap[1]; hole.classList.add("done"); }
+    else if (hole) hole.closest("form").hidden = true;
+    ans.innerHTML = rvAnswer(v, task, r.answer);
+    rvBindSay(ans, v.word, v.word);
     const find = ans.querySelector("#fc-find");
     if (find) find.onclick = async () => {
       find.disabled = true; find.textContent = t("wdFinding");
@@ -5837,35 +5916,48 @@ function drawCard() {
       find.disabled = false; find.textContent = t("wdFindTr"); toast(t("wdFindFail"));
     };
   }
-  acts.innerHTML = r.shown ? grade("again", "ghost-btn", "1") + grade("hard", "ghost-btn", "2") + grade("good", "primary-btn", `3, ${t("rvKeySpace")}`)
-    : `<button class="primary-btn" id="fc-show" title="${t("rvKeySpace")}">${t(back ? "cardShowWord" : "cardShow")}</button>`;
-  const show = acts.querySelector("#fc-show");
-  if (show) show.onclick = () => { r.shown = true; drawCard(); };
+  acts.innerHTML = r.shown ? grade("again", "1") + grade("hard", "2") + grade("good", "3")
+    : typed ? `<button class="ghost-btn" id="rv-idk">${t("idkBtn")}</button><button class="primary-btn" id="rv-check" title="Enter">${t("checkBtn")}</button>`
+    : `<button class="primary-btn" id="fc-show" title="${t("rvKeySpace")}">${t(task.kind === "back" ? "cardShowWord" : "cardShow")}</button>`;
+  const on = (sel, fn) => { const b = acts.querySelector(sel); if (b) b.onclick = fn; };
+  on("#fc-show", () => { r.shown = true; drawCard(); });
+  on("#rv-check", rvCheck);
+  on("#rv-idk", () => { r.answer = { ok: "no", text: "" }; r.shown = true; drawCard(); });
   acts.querySelectorAll("[data-g]").forEach(b => b.onclick = () => gradeWord(v, b.dataset.g));
-  acts.querySelector("#fc-show, [data-g=good]")?.focus({ preventScroll: true });
+  if (r.shown) card.querySelector(".rv-a").scrollIntoView({ block: "nearest" });   // низкий телефон: ответ не остается под краем
+  /* на телефоне клавиатура сама не выезжает, пока человек не коснулся поля; дальше остается под рукой */
+  if (typed && !r.shown) { if (r.typing || matchMedia("(pointer: fine)").matches) card.querySelector("#rv-in").focus({ preventScroll: true }); }
+  else acts.querySelector(`#fc-show, [data-g=${best}]`)?.focus({ preventScroll: true });
+}
+function rvCheck() {
+  const r = review, v = r?.queue[r.i], input = $("#rv-in");
+  if (!v || !input || r.shown) return;
+  if (!rvLib.normAns(input.value)) { input.focus(); return; }
+  r.typing = document.activeElement === input;
+  r.answer = { text: input.value.trim(), ok: rvLib.judge(input.value, r.task.gap ? r.task.gap[1] : v.word, v.word) };
+  r.shown = true;
+  drawCard();
 }
 function gradeWord(v, g) {
   if (!review) return;   // второе быстрое нажатие на последней карточке приходит, когда повторение уже закрыто
   const all = getVocab(), it = all.find(x => x.id === v.id);
   if (it) {
-    it.box = rvNextBox(it, g);
-    it.reps = (it.reps || 0) + 1;
-    it.due = Date.now() + VINT[it.box || 0];
-    it.updatedAt = Date.now();
+    Object.assign(it, (review.plan || rvPlan(it))[g], { updatedAt: Date.now() });
     setVocab(all);
   }
   (review.marks ??= [])[review.i] = g === "again" ? "bad" : "ok";
-  review.i++; review.shown = false;
+  review.i++; review.shown = false; review.task = review.plan = null;
   drawCard();
 }
-/* клавиши повторения, как у Anki: пробел или Enter показывают перевод и ставят «Помню», 1–3 — оценки, Esc закрывает */
+/* клавиши повторения, как у Anki: пробел или Enter показывают перевод и ставят главную оценку, 1–3 — оценки, Esc закрывает */
 document.addEventListener("keydown", e => {
   const scr = $("#review-screen");
-  if (scr.hidden || e.target.matches?.("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (scr.hidden || e.target.matches?.("input, textarea") && !(e.key === "Escape" && scr.contains(e.target)) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.repeat && (e.key === " " || e.key === "Enter")) { e.preventDefault(); return; }   // Enter держали на «Проверить»: оценку он не ставит
   const hit = sel => { const b = scr.querySelector(sel); if (b) { e.preventDefault(); b.click(); } };
   const onBtn = e.target.matches?.("button") && scr.contains(e.target);
   if (e.key === "Escape") { e.stopPropagation(); closeReview(false); }
-  else if (e.key === " " || e.key === "Enter") { if (!onBtn) hit(review?.shown ? "[data-g=good]" : "#fc-show"); }
+  else if (e.key === " " || e.key === "Enter") { if (!onBtn) hit(review?.shown ? ".rv-g .primary-btn" : "#fc-show"); }
   else if (e.key === "1") hit("[data-g=again]");
   else if (e.key === "2") hit("[data-g=hard]");
   else if (e.key === "3") hit("[data-g=good]");
@@ -6421,7 +6513,7 @@ function wireDrill(i) {
     const mine = state ? (p.lastInput?.[i] || "") : "";
     askTeacher(`Lesson: "${l.title}". Gap-fill sentence: "${stripTags(q.s[0])}___${stripTags(q.s[1])}"${q.verb ? ` (cue: ${q.verb})` : ""}.
 Correct answer: "${q.a[0]}"${q.also?.length ? `; also accepted: ${q.also.join(", ")}` : ""}.${mine ? ` The learner wrote: "${mine}".` : ""}
-Official explanation: ${stripTags(plainEn(q.why))}`, mine && mine !== q.a[0] ? mine : "", $("#drill-ask").dataset.q);
+Official explanation: ${stripTags(plainEn(q.why))}`, mine && mine !== q.a[0] ? mine : "", $("#drill-ask").dataset.q, aboutWord(q.s[0], q.a[0], q.s[1]));
   });
   $("#skip-btn")?.addEventListener("click", () => { p.i = drillStep(p, items, i, 1); if (p.i >= items.length) delete p.redo; save(); renderDrill(); });
   /* «Не знаю» (29 ноября 2026, Виктория: «не скип, а не знаю, чтобы сразу увидеть разбор»): пропуск уводил дальше без ответа,
@@ -6526,18 +6618,53 @@ function showFeedback(i, raw) {
    что не так, просьбу пишут в ту же строку, предложенная версия приходит ответом с кнопкой «Применить» */
 const SEND_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5v-13M6 11.5l6-6 6 6"/></svg>`;
 const askThreads = new Map();
-function askTeacher(context, ownAnswer, firstQ = "") {
+/* строка задания над разговором, на месте заголовка: окно закрывает задание, а ответ на него ссылается. Верное слово чернилами, остальное серым.
+   Заголовка «Вопрос по заданию» нет (24 декабря 2026, реф — лист с разговором на Are.na): он был крупнее ответа, ради которого окно открывают */
+const aboutWord = (before, word, after = "") => `${escH(stripTags(before))}<b>${escH(stripTags(word))}</b>${escH(stripTags(after))}`;
+// мини-диалог целиком в строку не встает: берем предложение, где ошибка
+function aboutGap(q, k) {
+  const fill = s => s.replace(/\{(\d+)\}/g, (_, n) => q.gaps[n - 1].a), at = `{${k + 1}}`;
+  const part = String(q.s).replace(/([.!?])\s+/g, "$1<br>").split("<br>").find(x => x.includes(at)) || at;
+  const [before, after] = part.replace(/^[A-Z]:\s+/, "").split(at);
+  return aboutWord(fill(before), q.gaps[k].a, fill(after));
+}
+function aboutAnswer(task, word) {
+  const [before, ...after] = task.split(/_{2,}/);
+  return after.length ? aboutWord(before, word, after.join("")) : aboutWord(task.replace(/[.\s]+$/, "") + "\u00a0— ", word);
+}
+/* Ответ: суть первой фразой и крупнее всего в окне, пояснение обычным текстом, примеры — английская строка и перевод под ней.
+   Раньше пять фраз шли одним абзацем вперемешку с примерами, и ответ приходилось вычитывать. say — тот же ответ словами, для продолжения разговора */
+function askAnswer(r) {
+  const tidy = s => safe(s || "").replace(/^(?:\s|<br>)+|(?:\s|<br>)+$/g, ""), text = tidy(typeof r === "string" ? r : r?.answer);
+  const list = arr(r?.examples).map(x => ({ en: tidy(typeof x === "string" ? x : x?.en), ru: tidy(x?.ru) })).filter(x => x.en).slice(0, 4);
+  if (!text && !list.length) return {};
+  const whole = s => (s.match(/<[bi]>/g) || []).length === (s.match(/<\/[bi]>/g) || []).length;   // фразу не режем посреди выделения
+  let lead = text, rest = "";
+  for (const m of text.matchAll(/[.!?…][»”"]?(?:\s+|<br>)|<br>/g)) {
+    const head = text.slice(0, m.index + m[0].replace(/<br>|\s+$/g, "").length);
+    if (stripTags(head).length > 12 && whole(head)) { lead = head; rest = text.slice(m.index + m[0].length); break; }
+  }
+  const big = stripTags(lead).length <= 100;   // длинная первая фраза крупным не читается
+  if (list.length) { lead = lead.replace(/<\/?b>/g, ""); rest = rest.replace(/<\/?b>/g, ""); }   // маркер — только у слова в примерах: четыре желтых пятна подряд спорили с сутью
+  const bare = s => s.replace(/\.$/, "");   // точка в конце ответа не нужна, как и в остальных коротких строках
+  return {
+    a: (lead ? `<p${big ? ' class="aq-lead"' : ""}>${rest ? lead : bare(lead)}</p>` : "") + (rest ? `<p>${bare(rest)}</p>` : "")
+      + (list.length ? `<ul class="aq-ex">${list.map(x => `<li><span lang="en">${x.en}</span>${x.ru ? `<small>${bare(x.ru)}</small>` : ""}</li>`).join("")}</ul>` : ""),
+    say: stripTags([text, ...list.map(x => x.en + (x.ru ? ` — ${x.ru}` : ""))].filter(Boolean).join(" ")) };
+}
+function askTeacher(context, ownAnswer, firstQ = "", about = "") {
   const thread = askThreads.get(context) || [];
   askThreads.set(context, thread);
   const ready = [ownAnswer ? t("askChipWhy", ownAnswer) : "", t("askChipSimple"), t("askChipMore")].filter(Boolean);
   const target = fixTarget(), edited = !!target && !!overrides[lesson().id]?.[target[1]];   // [вид, путь к заданию, чем перерисовать]
   if (thread.at(-1)?.start) thread.pop();   // правку начали и закрыли окно: заново о ней не спрашиваем
-  openSheet(`<h3>${t("askTitle")}</h3>
-    <div class="aq-log"><div class="aq-thread" id="aq-thread" role="log"></div><div class="ex-chips" id="aq-chips"></div></div>
+  openSheet(`<h3 class="learny-visually-hidden">${t("askTitle")}</h3>
+    <p class="aq-about" lang="en">${about}</p>
+    <div class="aq-log"><div class="aq-thread" id="aq-thread" role="log"></div><div class="ex-chips" id="aq-chips"></div><div class="aq-tail"></div></div>
     <form class="aq-bar"><textarea id="aq-text" rows="1" enterkeyhint="send" aria-label="${t("askPh")}" placeholder="${t("askPh")}"></textarea><button type="submit" class="aq-go" aria-label="${t("askSend")}">${SEND_SVG}</button></form>`, el => {
     const log = el.querySelector(".aq-log"), box = el.querySelector("#aq-thread"), chips = el.querySelector("#aq-chips"), field = el.querySelector("#aq-text"), go = el.querySelector(".aq-go");
     const waiting = () => thread.some(m => !m.a && !m.failed), fixing = () => !!thread.at(-1)?.fix;
-    let live = false; // пока окно открывается, у него своя анимация: рост и прокрутка включаются после
+    let live = false; // пока окно открывается, у него своя анимация: плавная прокрутка включается после
     // следующий вопрос можно набирать, пока идет ответ: поле открыто, стрелка ждет. Поле растет вместе с текстом
     const sync = () => {
       go.disabled = waiting() || !field.value.trim();
@@ -6545,7 +6672,7 @@ function askTeacher(context, ownAnswer, firstQ = "") {
     };
     const paint = () => {
       if (!box.isConnected) return;
-      const from = log.offsetHeight, last = thread.at(-1);
+      const last = thread.at(-1);
       thread.forEach((m, n) => {
         let pair = box.children[n];
         if (!pair) {
@@ -6561,19 +6688,25 @@ function askTeacher(context, ownAnswer, firstQ = "") {
       });
       // готовый вопрос закончен, поэтому уходит сразу; заданный второй раз не предлагаем. Когда предложена правка, решают только о ней
       const chip = (a, text) => `<button type="button" data-a="${a}">${escH(text)}</button>`;
-      const left = !last || (last.a && !last.next) ? [...ready.filter(c => !thread.some(m => m.q === c)).map(c => chip("ask", c)),
-        ...(target && !fixing() ? [chip("fix", t("askChipFix"))] : []), ...(last?.start && edited ? [chip("revert", t("fixRevert"))] : [])] : [];
+      const spare = (a, list) => list.filter(c => !thread.some(m => m.q === c)).map(c => chip(a, c));
+      // спросили «Что здесь не так?» — варианты отвечают на этот вопрос, а не возвращают к объяснениям
+      const left = last && (!last.a || last.next) ? [] : fixing() ? [...spare("why", [t("askFixTwo"), t("askFixOdd"), t("askFixHard")]), ...(last.start && edited ? [chip("revert", t("fixRevert"))] : [])]
+        : [...spare("ask", ready), ...(target ? [chip("fix", t("askChipFix"))] : [])];
       chips.hidden = !left.length;
       chips.innerHTML = left.join("");
       field.placeholder = t(fixing() ? "askFixPh" : "askPh");
       go.setAttribute("aria-label", t(fixing() ? "fixBtn" : "askSend"));
       sync();
-      // окно растет плавно: ответ приходит через несколько секунд, и поле под ним не должно прыгать
-      const to = log.offsetHeight;
-      if (live && from !== to && !matchMedia("(prefers-reduced-motion: reduce)").matches) log.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 240, easing: "cubic-bezier(.2,0,0,1)" });
     };
-    // длинный разговор листается так, чтобы новый вопрос встал наверх, а ответ читался под ним с первой строки
-    const toLast = smooth => { const last = box.lastElementChild; if (last) log.scrollTo({ top: last.offsetTop - log.offsetTop - 16, behavior: smooth ? "smooth" : "auto" }); };
+    /* высота окна не меняется, пока идет разговор: ответ приходит через несколько секунд, и ничего под пальцем не сдвигается.
+       Новый вопрос сразу встает наверх, ответ пишется под ним: под разговором держим пустое место, пока ответ его не занял */
+    const tail = log.querySelector(".aq-tail");
+    const toLast = smooth => {
+      const last = box.lastElementChild, end = chips.hidden ? box : chips;
+      if (!last) return;
+      tail.style.height = box.children.length > 1 ? Math.max(0, log.clientHeight - 32 - (end.offsetTop + end.offsetHeight - last.offsetTop)) + "px" : "";
+      log.scrollTo({ top: last.offsetTop - log.offsetTop - 16, behavior: smooth ? "smooth" : "auto" });
+    };
     // окно могли закрыть и открыть снова, пока ИИ думал: ответ показывает то, что открыто сейчас
     thread.show = () => { paint(); toLast(live); };
     const run = async m => {
@@ -6586,16 +6719,18 @@ function askTeacher(context, ownAnswer, firstQ = "") {
           const asks = thread.slice(0, thread.indexOf(m) + 1), from = asks.findLastIndex(x => x.start);
           const { next, diff } = await rewriteItem(ai, target[0], target[1], asks.slice(from + 1).filter(x => x.fix).map(x => x.q).join("\n"));
           if (diff) m.next = next;
-          m.a = diff ? `<div class="fx-diff">${diff}</div>` : t("fixNoChange");
+          m.a = diff ? `<div class="fx-diff">${diff}</div>` : `<p>${t("fixNoChange")}</p>`;
           return thread.show();
         }
-        const history = thread.slice(0, thread.indexOf(m)).filter(x => x.a && !x.fix).map(x => `Learner: ${x.q}\nTeacher: ${stripTags(x.a)}`).join("\n");
+        const history = thread.slice(0, thread.indexOf(m)).filter(x => x.a && !x.fix).map(x => `Learner: ${x.q}\nTeacher: ${x.say}`).join("\n");
         const r = await ai.json(`You are a friendly English teacher for a Russian-speaking learner (level B1–B2). The learner is doing this exercise:
 ${context}
 ${history ? `\nConversation so far:\n${history}\n` : ""}
 Learner's question: "${m.q}"
-Answer concisely (at most 5 short sentences), concretely, in the language of the question (Russian unless the learner writes in English). Put English examples in <i></i>. Use only <b>, <i> and <br> tags. Reply with ONLY one JSON object: {"answer": "your answer"}`, { quick: true });
-        m.a = safe(r?.answer || "");
+Answer in the language of the question (Russian unless the learner writes in English), concretely and briefly. Reply with ONLY one JSON object: {"answer": "...", "examples": [{"en": "...", "ru": "..."}]}
+"answer": the point first, in one short sentence of at most 10 words; add one or two more short sentences only if they are needed. No examples here.
+"examples": two short English sentences that show the difference (three when the learner asks for examples, none when they would not help); put the form in question in <b></b>; "ru" is the Russian translation, leave it out when you answer in English. No other tags.`, { quick: true });
+        Object.assign(m, askAnswer(r));
         if (!m.a) throw new Error("empty");
       } catch(e) { m.failed = AI_SHORT_ERRORS[e?.code] ? t(AI_SHORT_ERRORS[e.code]) : t(m.fix ? "askFixFail" : "askFail"); }
       thread.show();
@@ -6614,9 +6749,10 @@ Answer concisely (at most 5 short sentences), concretely, in the language of the
       const b = e.target.closest("button");
       if (!b) return;
       if (b.dataset.a === "revert") { revertOverride(lesson().id, target[1]); return leave("fixReverted"); }
-      if (b.dataset.a !== "fix") return send(b.textContent);
-      thread.push({ q: b.textContent, a: `${edited ? t("fixEdited") + ". " : ""}${t("fixSheetTitle")}`, fix: true, start: true });
-      thread.show(); field.focus();
+      if (b.dataset.a !== "fix") return send(b.textContent, b.dataset.a === "why");
+      thread.push({ q: b.textContent, a: `<p class="aq-lead">${t("fixSheetTitle")}</p>${edited ? `<p>${t("fixEdited")}</p>` : ""}`, fix: true, start: true });
+      thread.show();
+      if (matchMedia("(hover: hover)").matches) field.focus();   // на телефоне клавиатура закрыла бы варианты, а они быстрее набора
     });
     box.addEventListener("click", e => {
       const b = e.target.closest("[data-a]"), m = b && thread[[...box.children].indexOf(b.closest(".aq-pair"))];
@@ -6905,7 +7041,7 @@ function renderCloze(M, items, p) {
   $("#match-ask")?.addEventListener("click", () => {
     const mine = U.picks.filter(Boolean).length === gaps.length ? clozeText(q, U.picks) : "";
     askTeacher(`Lesson: "${lesson().title}". A mini-story where the learner chooses the right verb form for each gap: "${clozeText(q, [])}".
-Correct choices in order: ${gaps.map((g, k) => `${k + 1}) ${g.a} (other option: ${g.options.filter(o => o !== g.a).join(", ")})`).join("; ")}.${mine ? ` The learner's version: "${mine}".` : ""}`, "", $("#match-ask").dataset.q);
+Correct choices in order: ${gaps.map((g, k) => `${k + 1}) ${g.a} (other option: ${g.options.filter(o => o !== g.a).join(", ")})`).join("; ")}.${mine ? ` The learner's version: "${mine}".` : ""}`, "", $("#match-ask").dataset.q, aboutGap(q, Math.max(0, slip)));
   });
 }
 function renderMatch() {
@@ -6970,7 +7106,7 @@ function renderMatch() {
     const mine = done && chosen ? label(chosen) : "";
     askTeacher(`Lesson: "${lesson().title}". Question: "${stripTags(L(q.s))}"
 Options: ${opts.map(m => label(m.key)).join(" / ")}. Correct: "${label(q.a)}".${mine ? ` The learner chose: "${mine}".` : ""}
-${q.why ? `Official explanation: ${stripTags(plainEn(q.why))}` : ""}`, mine && chosen !== q.a ? mine : "", $("#match-ask").dataset.q);
+${q.why ? `Official explanation: ${stripTags(plainEn(q.why))}` : ""}`, mine && chosen !== q.a ? mine : "", $("#match-ask").dataset.q, aboutAnswer(L(q.s), label(q.a)));
   });
 }
 
@@ -7139,7 +7275,7 @@ function renderSpeak() {
   const main = (id, label, more = "") => `<button class="primary-btn" id="${id}"${more}>${label}</button>`;
   const side = (id, label) => `<button class="ghost-btn" id="${id}">${label}</button>`;
   const skip = side("s-next", t("skipBtn")), cancel = side("s-cancel", t("speakCancel"));
-  const strip = live => `<div class="rec-live${live ? "" : " is-still"}">${live ? `<span class="rec-dot" role="img" aria-label="${t("speakRecording")}"></span>` : ""}<span class="rec-wave" aria-hidden="true">${"<i></i>".repeat(WAVE)}</span><span class="rec-time"><b>${mmss(speakUI.took)}</b>${live ? ` / ${mmss(timerSeconds())}` : ""}</span></div>`;
+  const strip = live => `<div class="rec-live${live ? "" : " is-still"}"><span class="rec-dot" ${live ? `role="img" aria-label="${t("speakRecording")}"` : 'aria-hidden="true"'}></span><span class="rec-time"><b>${mmss(speakUI.took)}</b>${live ? ` / ${mmss(timerSeconds())}` : ""}</span><span class="rec-wave" aria-hidden="true">${"<i></i>".repeat(WAVE)}</span></div>`;
   const draft = speakDraft(i), count = text => t("wordCount", (text.trim().match(/\S+/g) || []).length, range ? `${range[0]}–${range[1]}` : "");
   const field = mode === "typing" || (mode === "checking" && !voice) ? `<div class="sp-field${writing ? " is-long" : ""}">
       <textarea class="sp-text" id="sp-text" placeholder="${t("speakTextPh")}" aria-label="${t("speakTextPh")}"${q.starter ? ` data-start="${escT(plain(q.starter))}"` : ""} autocapitalize="sentences"${mode === "checking" ? " readonly" : ""}>${escT(draft)}</textarea>
@@ -7269,7 +7405,7 @@ function speakResultHTML(a) {
   /* порядок (29 ноября 2026, Виктория: «не вижу сразу, что я сказала»): сначала ваш ответ с пометками, потом вывод о нем.
      Вывод над ответом читался оценкой непонятно чего, а сам ответ уезжал за первый экран */
   return `<div class="sp-result">
-    <div class="sp-label sp-label-first">${t(a.mode === "voice" ? "speakSaid" : "speakWrote")}</div>
+    <div class="sp-label sp-label-first">${t(a.mode === "voice" ? "speakSaid" : "speakWrote")}${a.attempt > 1 ? ` <span class="sp-try">${t("speakTry", a.attempt)}</span>` : ""}</div>
     <p class="sp-said">${marked.html || "—"}</p>
     ${verdict}
     ${progress}
@@ -7288,7 +7424,7 @@ function speakResultHTML(a) {
 const sayBtn = text => `<button type="button" class="tr-say sp-say say" data-say="${escT(plain(text))}" aria-label="${t("trSay")}" title="${t("trSay")}">${phraseAudioIcon("play")}</button>`;
 function progressHTML(a, fixes) {
   const prev = a.prev?.fixes || [];
-  if (!a.prev || !prev.length) return a.attempt > 1 ? `<p class="sp-progress"><span class="sp-try">${t("speakTry", a.attempt)}</span></p>` : "";
+  if (!a.prev || !prev.length) return "";
   const now = String(a.check?.transcript || "").toLowerCase();
   const again = new Set(fixes.map(m => String(m.said).toLowerCase().trim()));
   const rows = prev.map(m => {
@@ -7297,7 +7433,7 @@ function progressHTML(a, fixes) {
   });
   const done = rows.filter(r => r.fixed).length;
   return `<div class="sp-progress">
-    <p><span class="sp-try">${t("speakTry", a.attempt)}</span> ${done === rows.length ? t("speakAllFixed") : t("speakFixedOf", done, rows.length)}</p>
+    <p>${done === rows.length ? t("speakAllFixed") : t("speakFixedOf", done, rows.length)}</p>
     ${done ? `<ul>${rows.filter(r => r.fixed).map(r => `<li class="is-fixed">✓ <span>${escT(r.better)}</span></li>`).join("")}</ul>` : ""}
   </div>`;
 }
@@ -7540,11 +7676,12 @@ async function openReport(from) {
   show("report");
 }
 /* название урока крупным: строка не начинается с тире, а «&» не отрывается от соседних слов */
-function titleLines(s) { return String(s).replace(/ ([—–]) /g, "\u00a0$1 ").replace(/ (&|&amp;) /g, "\u00a0$1\u00a0"); }
+function titleLines(s) { return String(s).replace(/^([^—–]{1,18}) ([—–]) /, (m, a, d) => `${a.replace(/ /g, "\u00a0")} ${d} `).replace(/ ([—–]) /g, "\u00a0$1 ").replace(/ (&|&amp;) /g, "\u00a0$1 "); }
 /* мини-диалог в отчете: сам текст с ответами ученика на местах, чтобы было видно, какой из пропусков неверный.
    Раньше все ответы стояли одной зачеркнутой строкой, хотя ошибка бывала одна из трех */
-const clozeReportHTML = (q, picks) => clozeWith(q, (g, k) => picks[k] === g.a ? `<span class="rep-ans ok">${escH(g.a)}</span>`
-  : `${picks[k] ? `<span class="rep-ans no">${escH(picks[k])}</span> ` : ""}<ins class="rep-fix">${escH(g.a)}</ins>`);
+const talkLines = html => html.includes("<br>") ? html.split("<br>").map(x => `<span class="talk-line">${x}</span>`).join(" ") : html;   // реплика на строку
+const clozeReportHTML = (q, picks) => talkLines(clozeWith(q, (g, k) => picks[k] === g.a ? `<span class="rep-ans ok">${escH(g.a)}</span>`
+  : `${picks[k] ? `<span class="rep-ans no">${escH(picks[k])}</span> ` : ""}<ins class="rep-fix">${escH(g.a)}</ins>`));
 function reportRows() {
   const l = lesson(), p = prog(), rows = { drill: [], match: [], speak: [] }, hide = reportHidden();
   if (!hide.drill) (l.drill?.items || []).forEach((q, i) => {
@@ -7717,17 +7854,17 @@ function buildReportHTML() {
 <tbody>${list.map(row).join("\n")}${skipped.length ? `<tr><td class="m" colspan="4">${t("skippedRows", skipped.length, rangesOf(skipped))}</td></tr>` : ""}</tbody></table>`; };
   return `<!DOCTYPE html><html lang="${S.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escH(t("reportFor"))} — ${escH(l.title)}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap"><style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,85,800;12..96,100,500&family=Caveat:wght@600&family=TikTok+Sans:opsz,wdth,wght@12..36,85,800;12..36,100,500&display=swap"><style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#1a171c;font:500 16px/1.5 Geist,system-ui,-apple-system,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:#1a171c;font:500 16px/1.375 "Bricolage Grotesque","TikTok Sans",system-ui,-apple-system,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
 .wrap{max-width:808px;margin:0 auto;padding:48px 24px 96px}
-h1,h2,.v{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;color:#000;text-box:trim-both cap alphabetic}
-h1{margin:0;font-size:72px;line-height:.85;letter-spacing:-.01em;text-wrap:balance}
-h2{margin:48px 0 16px;font-size:40px;line-height:.9}
-.who{margin:16px 0 0;font-size:18px;color:#5b5660}
-.tiles{display:grid;grid:auto/auto-flow minmax(min-content,1fr);gap:8px;margin:32px 0 0;line-height:1.4}
+h1,h2,.v{font-weight:800;font-stretch:85%;letter-spacing:-.02em;color:#000;text-box:trim-both cap alphabetic}
+h1{margin:0;font-size:60px;line-height:1;text-wrap:balance}
+h2{margin:48px 0 16px;font-size:40px;line-height:1.05}
+.who{margin:16px 0 0;font-size:18px;line-height:1.3334;color:#5b5660}
+.tiles{display:grid;grid:auto/auto-flow minmax(min-content,1fr);gap:8px;margin:32px 0 0}
 .tiles>div{padding:24px;border-radius:20px;background:#efedf1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.v{margin-bottom:16px;font-size:48px;line-height:1;white-space:nowrap}.v small{display:inline;font-size:.5em;color:#5b5660}.none .v{color:#77717c}
+.v{margin-bottom:16px;font-size:40px;line-height:1;white-space:nowrap}.v small{display:inline;font-size:18px;font-weight:500;font-stretch:100%;letter-spacing:0;color:#5b5660}.none .v{color:#77717c}
 .m{color:#5b5660}
 table{width:100%;border-collapse:collapse}
 tr{border-bottom:1px solid rgba(60,45,30,.15)}
@@ -7736,13 +7873,13 @@ td{padding:12px 16px 12px 0;vertical-align:baseline}
 .num{width:1%;font-size:14px;color:#77717c;white-space:nowrap}
 .hand{font:600 22px/1 Caveat,"Bradley Hand",cursive;color:#4a1fbe;white-space:nowrap}
 .hand.no{color:#77717c;text-decoration:line-through 1.5px #e0442e}
-.hand.pen{color:#e0442e}
+.hand.pen{margin-right:.16em;color:#e0442e}
 .tick{width:15px;height:12px;margin-left:4px;fill:none;stroke:#2e9a70;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.talk{line-height:1.9}
-small{display:block;font-size:14px;color:#77717c}
+.talk{line-height:1.625}.talk-line{display:block}.talk-line+.talk-line{margin-top:8px}
+small{display:block;font-size:14px;line-height:1.4286;color:#77717c}
 .sp{padding:12px 0;border-bottom:1px solid rgba(60,45,30,.15)}.sp p{margin:0}.sp p+p{margin-top:8px}
-@media (max-width:630px){.wrap{padding:24px 24px 48px}h1{font-size:48px}h2{margin-top:32px;font-size:36px}.tiles{margin-top:24px;font-size:14px}.tiles>div{padding:16px;border-radius:14px}thead{display:none}tr{display:grid;grid-template-columns:24px 1fr;gap:4px 0;padding:12px 0}td{padding:0}td:not(.num){grid-column:2}td.m{grid-column:1/-1}.num{grid-row:span 3}td:empty{display:none}}
-@media (max-width:359px){.tiles{font-size:12px}.tiles>div{padding-inline:8px}.v{font-size:40px}}
+@media (max-width:630px){.wrap{padding:24px 24px 48px}h1{font-size:clamp(32px,10.2vw,44px)}h2{margin-top:32px;font-size:32px;line-height:1.0625}.v{font-size:32px}.tiles{margin-top:24px;font-size:14px}.tiles>div{padding:16px;border-radius:14px}thead{display:none}tr{display:grid;grid-template-columns:24px 1fr;gap:4px 0;padding:12px 0}td{padding:0}td:not(.num){grid-column:2}td.m{grid-column:1/-1}.num{grid-row:span 3}td:empty{display:none}}
+@media (max-width:359px){.tiles{font-size:12px}.tiles>div{padding-inline:8px}.v{font-size:28px}}
 @media print{.wrap{max-width:none;padding:0}tr,.sp{break-inside:avoid}h2{break-after:avoid}}
 </style></head><body><div class="wrap">
 <h1>${titleLines(escH(l.title))}</h1>

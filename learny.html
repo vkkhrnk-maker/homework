@@ -2066,7 +2066,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
 :root:is(#_#_,[data-calm]) body[data-calm-page="welcome"] :is(#view-home > *, .app-footer) { display: none; }
 
 </style>
-<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,85,800;12..96,100,500&family=Caveat:wght@600&family=TikTok+Sans:opsz,wdth,wght@12..36,85,800;12..36,100,500&display=swap">
 <style id="learny-notebook-app">
 /* Материалы лендинга и рабочей тетради. Цветные обложки, закладки и чернила
    одинаковы в обоих вариантах бумаги. */
@@ -2108,11 +2108,13 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
    Материалы листа и обложек общие с лендингом.
    Источник общего вида — лендинг (learny-notebook-landing.css и стилистика G из learny-looks.css), языка упражнения — проба (learny-notebook.css); значения скопированы сюда.
    Стилистика с 23 ноября 2026 — та же, что у лендинга G:
-   Шрифты: Geist одним начертанием 500 (Medium; до 23 декабря 2026 — 400) — интерфейс и английский текст; Sofia Sans Extra Condensed 900 — крупные заголовки, чистым черным;
-   Caveat 600 — только написанное рукой. Других начертаний страница не грузит, ложный жирный выключен.
+   Шрифты с 24 декабря 2026 — пара: Bricolage Grotesque набирает латиницу и цифры, TikTok Sans — русские буквы (своей кириллицы у Bricolage нет;
+   высота строчных, штрих и шкала ширины у них совпадают). Два начертания — две роли: 500 (Medium) — весь текст, подписи и кнопки;
+   800 шириной 85 % — заголовки, слова и цифры, чистым черным. Caveat 600 — только написанное рукой. Других начертаний страница не грузит,
+   ложный жирный выключен. Лендинг остается на Geist и Sofia Sans Extra Condensed: его строки подогнаны под них.
    Шкала одна на все экраны (22 декабря 2026, Виктория: «все разрозненно, много каких-то стилей»; было 76 стилей текста и 8 высот кнопок).
    Текст: 14 подписи, 16 обычный, 18 ответы, поля и текст урока, 28/22 диалог, 36/28 вопрос (компьютер/телефон); у каждого размера своя одна высота строки.
-   Узкий: 72/48 заголовок экрана, 48/36 заголовок окна, раздела и обложки. Рука: 28 и 22.
+   Заголовки: 60/44 экран, 40/32 окно, раздел и обложка. Рука: 28 и 22.
    Кнопки двух высот: 56 — главное действие, пара к нему, ответы и поля; 40 — шапка, шаги, тихие действия.
    Цвет: глубокий зеленый — главная и окна поверх нее; лайм с темно-зеленым текстом — главная кнопка и наведение;
    заливка цветом текста — текущее и выбранное. Фиолетовый — чернила ученика, красный карандаш — правка, маркер — свое, галочка — верно.
@@ -2147,9 +2149,9 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   --nb-control-hover: light-dark(#fff, #443c36);
   --nb-header-paper: var(--paper-label);
   --nb-print: #1a171c;
-  --nb-ui: "Geist", system-ui, -apple-system, sans-serif;
+  --nb-ui: "Bricolage Grotesque", "TikTok Sans", system-ui, -apple-system, sans-serif;
   --nb-read: var(--nb-ui);
-  --nb-disp: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --nb-disp: var(--nb-ui);   /* та же пара: заголовок отличают насыщенность и ширина, они записаны в самих стилях --t-h1 и --t-h2 */
   --nb-hand: "Caveat", "Bradley Hand", cursive;
   /* стилистика лендинга G: глубокий зеленый, лайм как главная кнопка и наведение, плашка шапки */
   --nb-deep: #0e6b44;
@@ -2175,24 +2177,33 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   --danger: var(--nb-pencil-ink); --danger-soft: var(--nb-pencil-soft); --warn: var(--nb-pencil-ink); --warn-soft: var(--nb-pencil-soft);
   --calm-chip-bg: var(--nb-sheet); --calm-chip-hover: var(--nb-plate); --learny-paper-mint: var(--nb-tint); --learny-muted-border: var(--nb-line); --calm-band: var(--nb-bg);
   --scrim: rgba(26,23,28,.46); --shadow: none;
-  --font: var(--nb-ui); --read-font: var(--nb-read); --display-font: var(--nb-disp); --display-weight: 900; --mono: var(--nb-ui);
+  --font: var(--nb-ui); --read-font: var(--nb-read); --display-font: var(--nb-disp); --display-weight: 800; --mono: var(--nb-ui);
   /* ----- шкала текста: пишем стиль целиком, а не размер. Нового размера не вводим, выбираем из этих ----- */
-  --t-s: 500 14px/1.4 var(--nb-ui);        /* подпись, счетчик */
-  --t-m: 500 16px/1.375 var(--nb-ui);       /* обычный текст, указание к заданию, подпись раздела */
-  --t-l: 500 18px/1.45 var(--nb-ui);       /* ответы, поля, текст урока и разбора, перевод слова */
+  /* Шаг строк — одно правило (24 декабря 2026, Виктория: «в некоторых местах некорректная межстрочка»): у текста 500 строка на 6 выше кегля
+     (14/20, 16/22, 18/24, 22/28, 28/34, 36/42), у заголовков 800 — на 2, от 44 вровень с кеглем. Чем крупнее текст, тем плотнее строки.
+     Раньше у 18 строка была просторнее, чем у 16, у 28 в вопросе и в диалоге разная, и дробные шаги (26,1 · 33,6) ложились то в 26, то в 27.
+     Разрядка — тоже одна на размер: до 18 ноль, 22–36 — --track-q, заголовки — --track-h */
+  --t-s: 500 14px/1.4286 var(--nb-ui);     /* 14/20: подпись, счетчик */
+  --t-m: 500 16px/1.375 var(--nb-ui);      /* 16/22: обычный текст, указание к заданию, подпись раздела */
+  --t-l: 500 18px/1.3334 var(--nb-ui);     /* 18/24: ответы, поля, текст урока и разбора, перевод слова */
   --t-btn: 500 16px/1 var(--nb-ui); --t-btn-l: 500 18px/1 var(--nb-ui);   /* те же 16 и 18 в кнопках высотой 40 и 56 */
-  --t-talk: 500 28px/1.35 var(--nb-ui);    /* диалог */
-  --t-ask: 500 36px/1.2 var(--nb-ui);      /* вопрос */
-  --t-h1: 900 72px/.85 var(--nb-disp);     /* заголовок экрана, слово на повторении */
-  --t-h2: 900 48px/.9 var(--nb-disp);      /* заголовок окна, раздела, обложки, слово в списке */
-  --t-pen: 600 28px/1.1 var(--nb-hand); --t-pen-s: 600 22px/1.1 var(--nb-hand);
+  --t-talk: 500 28px/1.2143 var(--nb-ui);  /* 28/34: диалог, ответ ИИ */
+  --t-ask: 500 36px/1.1667 var(--nb-ui);   /* 36/42: вопрос */
+  --track-q: -.01em;                       /* разрядка вопроса и диалога */
+  /* semi-condensed (87,5 %) выбирает загруженную ширину 85 %: у сокращенной записи шрифта процентов нет, а отдельная строка ширины терялась бы */
+  --t-h1: 800 semi-condensed 60px/1 var(--nb-disp);      /* заголовок экрана, слово на повторении */
+  --t-h2: 800 semi-condensed 40px/1.05 var(--nb-disp);   /* заголовок окна, раздела, обложки, слово в списке, цифра в плашке */
+  --track-h: -.02em;                                     /* разрядка всех заголовков */
+  --t-pen: 600 28px/1.1429 var(--nb-hand); --t-pen-s: 600 22px/1.0909 var(--nb-hand);   /* 28/32 и 22/24 */
   @media (max-width: 800px) {
-    --t-talk: 500 22px/1.35 var(--nb-ui); --t-ask: 500 28px/1.2 var(--nb-ui);
-    --t-h1: 900 48px/.9 var(--nb-disp); --t-h2: 900 36px/.95 var(--nb-disp);
+    --t-talk: 500 22px/1.2728 var(--nb-ui); --t-ask: 500 28px/1.2143 var(--nb-ui);   /* 22/28 и 28/34 */
+    /* заголовок экрана идет за шириной: «Modal Verbs — Uses, / Rules & Examples» встает в две строки и на 320, и на 430 */
+    --t-h1: 800 semi-condensed clamp(32px, 10.2vw, 44px)/1 var(--nb-disp); --t-h2: 800 semi-condensed 32px/1.0625 var(--nb-disp);
   }
   /* прежние имена, на них стоят нижние слои */
-  --t-display: 900 clamp(64px, 9.6vw, 150px)/.84 var(--nb-disp); --track-display: -.006em;
-  --t-title: var(--t-h1); --track-title: -.006em; --t-head: var(--t-l); --track-head: -.01em; --t-lead: var(--t-l);
+  --t-display: 800 semi-condensed clamp(48px, 14vw, 80px)/1 var(--nb-disp); --track-display: -.03em;   /* самый крупный: каталог и пустой словарь */
+  @media (min-width: 801px) { --t-display: 800 semi-condensed clamp(72px, 9vw, 136px)/.95 var(--nb-disp); }
+  --t-title: var(--t-h1); --track-title: var(--track-h); --t-head: var(--t-l); --track-head: 0; --t-lead: var(--t-l);
   --t-body: var(--t-m); --t-body-strong: var(--t-m); --t-caption: var(--t-s); --t-caption-strong: var(--t-s);
   --t-lesson: var(--t-l); --t-lesson-2: var(--t-m); --t-lesson-label: var(--t-m);
 
@@ -2204,7 +2215,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   /* цвет шага — только у его пилюли */
   &:not([data-nb-view="home"]) { --nb-stage: var(--nb-paper); --nb-on-stage: var(--nb-ink); }
 
-  & body { font: var(--t-body); letter-spacing: -.01em; color: var(--nb-ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; transition: none; }
+  & body { font: var(--t-body); letter-spacing: 0; color: var(--nb-ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; transition: none; }
   /* крупные заголовки — чистым черным, как на лендинге */
   & :is(.section-heading h1, .done-card h2, .learner-desk-title, #learny-library-title, .vb-head h2, .learny-own-title) { color: #000; }
   & :focus-visible { outline: 2px solid var(--nb-ink); outline-offset: 2px; }
@@ -2217,7 +2228,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
      На телефоне главное действие и пара к нему занимают всю ширину.
      ===================================================================== */
   & :is(.primary-btn, .ghost-btn) {
-    height: var(--b-l); min-height: var(--b-l); padding: 0 28px; border-radius: var(--nb-pill); font: var(--t-btn-l); letter-spacing: -.01em; white-space: nowrap;
+    height: var(--b-l); min-height: var(--b-l); padding: 0 28px; border-radius: var(--nb-pill); font: var(--t-btn-l); letter-spacing: 0; white-space: nowrap;
     transition: background-color .2s var(--nb-ease), color .2s var(--nb-ease), scale .15s var(--nb-ease), opacity .15s var(--nb-ease), box-shadow .2s var(--nb-ease);
   }
   & :is(.primary-btn, .ghost-btn):active:not(:disabled) { scale: .97; transform: none; }
@@ -2231,7 +2242,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   --hit: 14px;
   & :where(.link-btn, .fix-btn, .ask-why, .tr-save, .nb-new-stop, .nb-new-more, .nb-new-list-go, .nb-ready-sign, .desk-catalog, .q-counter button, .question-tools button) {
     display: inline-flex; align-items: center; height: auto; min-height: var(--b-m); margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
-    font: var(--t-m); letter-spacing: -.01em; text-align: left; color: var(--nb-ink-2);
+    font: var(--t-m); letter-spacing: 0; text-align: left; color: var(--nb-ink-2);
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     transition: color .15s var(--nb-ease), text-decoration-color .15s var(--nb-ease);
   }
@@ -2262,7 +2273,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
 
   /* подписи разделов — обычным текстом тише, без капса */
   & :where(.toc-label, .q-strip > span, .aside-card h4, .sp-label, .report-group, .rule .use-name, .sh-sub, .learny-stage .eyebrow, #view-report .section-heading .eyebrow) {
-    margin: 0; padding: 0; font: var(--t-m); letter-spacing: -.01em; text-transform: none; color: var(--nb-ink-2);
+    margin: 0; padding: 0; font: var(--t-m); letter-spacing: 0; text-transform: none; color: var(--nb-ink-2);
   }
 
   /* =====================================================================
@@ -2460,7 +2471,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .question-tools { gap: var(--sp-pair); }
   & .q-counter > button:first-of-type { margin-left: auto; }
   & #drill-card .q-sentence, & #match-card .q-sentence {
-    max-width: none !important; font: var(--t-ask); letter-spacing: -.012em; color: var(--nb-ink); text-wrap: pretty;
+    max-width: none !important; font: var(--t-ask); letter-spacing: var(--track-q); color: var(--nb-ink); text-wrap: pretty;
     text-decoration: none; background: none; border-radius: 0;
   }
   & .q-sentence.tr.tr-on { background: none; }
@@ -2469,12 +2480,12 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .blank:not(.nb-gap) { border-bottom: 1.5px solid var(--nb-ink-3); }
   /* Место под галочку есть в пропуске с самого начала: слово встает в середину и при проверке не двигается (22 декабря 2026:
      раньше каждое верное слово отъезжало влево на 5–14 px, а иногда вместе с пропуском переходило на другую строку) */
-  & .nb-gap { position: relative; display: inline-block; min-width: 4.3em; margin: 0 .12em 0 .06em; padding: 0 .5em; border: 0; text-align: center; line-height: 1; white-space: nowrap; vertical-align: baseline; }
+  & .nb-gap { position: relative; display: inline-block; min-width: 4.3em; margin: -.12em .12em 0 .06em; padding: 0 .5em; border: 0; text-align: center; line-height: 1; white-space: nowrap; vertical-align: baseline; }
   /* Пометки в строке (22 декабря 2026, Виктория: «такие исправления оставить в таком стиле, но поаккуратнее»; рефы — таблица
      корректорских знаков, Duolingo «son → petit», Grammarly). Почерк остается, небрежность уходит:
      — все слова от руки одного размера и веса и стоят ровно: наклон в строке читался как съехавший элемент;
      — ошибка приглушена серым, зачеркнута одной тонкой линией; ярче всего верное слово;
-     — у верного слова свое место над ошибкой: вырастает одна эта строка, а не интервалы всего текста, и ни на что оно не ложится;
+     — у верного слова свое место над ошибкой: вырастает одна эта строка, и ровно на высоту слова (24 декабря 2026: было на две строки, 76 вместо 34);
      — черта под пропуском и галочка тонкие, галочка стоит в строке сразу за словом */
   & :is(.nb-ans, .nb-fixword) { font: 600 1.24em/1 var(--nb-hand); letter-spacing: 0; text-decoration: none; white-space: nowrap; }
   & .nb-ans { position: relative; display: inline-block; padding: 0 .14em; color: var(--nb-ball); }
@@ -2482,7 +2493,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .nb-ans.nb-wrong { color: var(--nb-ink-3); }
   /* «Не знаю»: слово вписал не ученик, поэтому красным, как любую правку */
   & .nb-ans.nb-given { color: var(--nb-pencil); }
-  & .nb-fixword { display: block; margin-bottom: -.06em; padding: .2em .14em 0; color: var(--nb-pencil); }   /* к своей ошибке ближе, чем к строке выше */
+  & .nb-fixword { display: block; padding: 0 .14em; line-height: .8; color: var(--nb-pencil); }   /* к своей ошибке ближе, чем к строке выше */
   & .nb-fixword.nb-own { color: var(--nb-ball); }
   & .nb-uline { position: absolute; left: 0; bottom: -.2em; width: 100%; height: .16em; color: var(--nb-ink-3); overflow: visible; pointer-events: none; }
   & .nb-uline path { fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -2587,9 +2598,9 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     scroll-margin-top: calc(var(--nb-sticky, 0px) + 80px);
   }
   & .learny-work .rule:last-child { margin-bottom: 0; }
-  /* название правила — крупное, значит Sofia: «исключений нет» (DESIGN.md, «Шрифты»). Здесь стоял книжный шрифт, а когда его
+  /* название правила — крупное, значит заголовочный 800: «исключений нет» (DESIGN.md, «Шрифты»). Здесь стоял книжный шрифт, а когда его
      убрали 23 ноября, на его место встал Geist. По плакатному слову правило находят взглядом на странице в несколько экранов */
-  & .rule .modal-name { font: var(--t-h1); letter-spacing: -.01em; color: #000; text-wrap: balance; text-box: trim-both cap alphabetic; }
+  & .rule .modal-name { font: var(--t-h1); letter-spacing: var(--track-h); color: #000; text-wrap: balance; text-box: trim-both cap alphabetic; }
   & .rule .gloss { margin-top: var(--sp-block); font: var(--t-l); color: var(--nb-ink-2); }
   & .rule .use { margin-top: calc(2 * var(--sp-text)); padding-top: 0; border-top: 0; }
   /* «Исправить» видна только у выбранного значения: ее зона 40 не должна раздвигать подпись и текст */
@@ -2598,7 +2609,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .rule .formula, & .rule:nth-child(n) .formula { margin: var(--sp-text) 0 0; padding: var(--sp-tile); border: 0; border-radius: var(--r-s); background: var(--nb-bg); box-shadow: none; font: var(--t-l); color: var(--nb-ink); }
   & .rule .formula-label { margin-bottom: var(--sp-pair); font: var(--t-m); color: var(--nb-ink-2); }
   & .rule .examples { gap: var(--sp-text); margin: var(--sp-text) 0 0; }
-  & .rule .examples li { padding-left: var(--sp-pair); font: var(--t-l); letter-spacing: -.005em; color: var(--nb-ink); }
+  & .rule .examples li { padding-left: var(--sp-pair); font: var(--t-l); color: var(--nb-ink); }
   & .rule .examples li::before, & .rule .examples li:not(.wrong)::before { left: 0; top: calc(.355em - 2.5px); width: 5px; height: 5px; background: var(--nb-ink-3); }
   /* изучаемое слово в примере — маркером, как слово во фразе в словаре. Раньше его держал жирный, а с 23 ноября у Geist одно
      начертание и ложный жирный выключен: выделения в уроках есть, а на странице их не было видно (22 декабря 2026) */
@@ -2624,16 +2635,16 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   /* пометка карандашом над теорией, пока перевод ни разу не открывали */
   & .nb-tr-hint { margin: 0 0 var(--sp-block); font: var(--t-pen-s); color: var(--nb-pencil-ink); rotate: -1deg; transform-origin: left center; }
   & .tr.tr-on { text-decoration-color: transparent; background: rgba(255,228,106,.62); border-radius: .3em .15em; }
-  & .tr-alt { font: italic 500 .88em/1.4 var(--nb-ui); color: var(--nb-ink-2); }
+  & .tr-alt { font: var(--t-m); color: var(--nb-ink-2); }
   & .wd:hover { background: rgba(255,228,106,.62); color: var(--nb-ink); }
 
   /* =====================================================================
      Мини-истории: текст с пропусками, текущий пропуск закрашен маркером
      ===================================================================== */
   & #match-card > .eyebrow.eyebrow { margin: 0 !important; font: var(--t-m); letter-spacing: 0; text-transform: none; color: var(--nb-ink-2); }
-  & .learny-work .cz-text { max-width: none; font: var(--t-talk); letter-spacing: -.008em; color: var(--nb-ink); }
+  & .learny-work .cz-text { max-width: none; font: var(--t-talk); letter-spacing: var(--track-q); color: var(--nb-ink); }
   & .cz-text .gap, & .cz-text .gap:is(.active, .right, .wrong) {
-    position: relative; display: inline-block; min-width: 4.3em; min-height: 0; margin: 0 .16em; padding: 0 .5em; border: 0; border-radius: .3em .15em; background: none; box-shadow: none;
+    position: relative; display: inline-block; min-width: 4.3em; min-height: 0; margin: -.12em .16em 0; padding: 0 .5em; border: 0; border-radius: .3em .15em; background: none; box-shadow: none;
     font: inherit; line-height: 1; text-align: center; white-space: nowrap; color: inherit; text-decoration: none; vertical-align: baseline; opacity: 1;
   }
   & .cz-text .gap.active { background: var(--nb-mark) no-repeat 0 -.02em / 100% 1.22em; }
@@ -2660,8 +2671,8 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   /* =====================================================================
      Говорение: вопрос набран, ответ записан от руки, слово преподавателя — карандашом
      ===================================================================== */
-  & .learny-work .speak-q { max-width: none; font: var(--t-ask); letter-spacing: -.012em; color: var(--nb-ink); text-wrap: pretty; }
-  & .learny-work .speak-q.long { max-width: none; font: var(--t-talk); letter-spacing: -.008em; color: var(--nb-ink); text-wrap: pretty; }
+  & .learny-work .speak-q { max-width: none; font: var(--t-ask); letter-spacing: var(--track-q); color: var(--nb-ink); text-wrap: pretty; }
+  & .learny-work .speak-q.long { max-width: none; font: var(--t-talk); letter-spacing: var(--track-q); color: var(--nb-ink); text-wrap: pretty; }
   /* как отвечать — под вопросом и только пока в шаге нет ни одного ответа: одно и то же указание в три строки стояло над каждым
      из 35 вопросов, а с темой над ним выходило три уровня текста подряд (22 декабря 2026) */
   & .speak-how { margin: var(--sp-block) 0 0; font: var(--t-m); color: var(--nb-ink-2); text-wrap: pretty; }
@@ -2671,9 +2682,10 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   /* полоска записи: живой звук и время. Стоит на месте «Написать ответ» и той же высоты (22 декабря 2026, рефы Slack, 5 Minute Journal) */
   & .rec-live { box-sizing: border-box; width: 320px; height: var(--b-l); margin: 0; padding: 0 var(--sp-text); gap: var(--sp-group); border-radius: var(--nb-pill); background: var(--nb-sheet); font: var(--t-btn); color: var(--nb-ink-2); }
   & .rec-dot { flex: none; width: 10px; height: 10px; background: var(--nb-pencil); }
-  & .rec-wave { height: 32px; color: var(--nb-ink); }
+  /* время рядом с точкой, как в диктофоне; дальше голос: свежее справа, старое гаснет к началу (24 декабря 2026) */
+  & .rec-wave { height: var(--b-m); gap: 2px; margin-left: var(--sp-group); color: var(--nb-ink); mask-image: linear-gradient(90deg, transparent, #000 70%); }
+  & .is-still .rec-dot { background: var(--nb-line); animation: none; }
   & .rec-live.is-still .rec-wave { color: var(--nb-ink-3); }
-  & .rec-time { margin-left: var(--sp-group); }
   & .rec-time b { font-weight: inherit; color: var(--nb-ink); }
   & .rec-live.is-last .rec-time b { color: var(--nb-pencil-ink); }   /* последние 10 секунд */
   & #view-speak #timer { display: none !important; }   /* время — в самой полоске */
@@ -2705,7 +2717,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .sp-said, & .sp-said.nb-long { margin: var(--sp-text) 0 0; padding: 0; border-radius: 0; background: none; font: var(--t-l); letter-spacing: 0; color: var(--nb-ink); }
   & .sp-mark { position: relative; padding: 0; border: 0; border-radius: 0; background: none; color: var(--nb-ink-3); text-decoration: none; white-space: nowrap; }
   & .sp-mark .nb-strike { top: 60%; left: 0; width: 100%; }
-  & .nb-ins { display: inline-block; margin: 0 .12em 0 .2em; font: 600 1.24em/1 var(--nb-hand); color: var(--nb-pencil); text-decoration: none; white-space: nowrap; }
+  & .nb-ins { display: inline-block; margin: -.1em .12em 0 .2em; font: 600 1.24em/1 var(--nb-hand); color: var(--nb-pencil); text-decoration: none; white-space: nowrap; }
   & .sp-fixes { display: block; margin-top: var(--sp-text); border-top: 1px solid var(--nb-rule); }
   & .sp-fixes li { display: block; padding: var(--sp-text) 0; border-bottom: 1px solid var(--nb-rule); border-radius: 0; background: none; }
   & .sp-fix { font: var(--t-l); color: var(--nb-ink); }
@@ -2715,7 +2727,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .sp-fixes b { font: 600 1.24em/1.1 var(--nb-hand); color: var(--nb-pencil); }
   & .sp-fixes small { display: block; margin-top: var(--sp-text); font: var(--t-m); color: var(--nb-ink-2); }
   /* транскрипция произношения — тихо рядом с правкой */
-  & .sp-sounds { margin-left: var(--sp-group); font: var(--t-m); letter-spacing: .02em; color: var(--nb-ink-2); }
+  & .sp-sounds { margin-left: var(--sp-group); font: var(--t-m); color: var(--nb-ink-2); }
   /* вставка пропущенного слова: галочка между словами и слово над строкой, как правка ручкой; выше становится только эта строка */
   & .nb-caret { position: relative; display: inline-block; width: .5em; height: 2em; vertical-align: baseline; }
   & .nb-caret-mark { position: absolute; left: 50%; bottom: -.28em; width: .62em; height: .78em; translate: -50% 0; overflow: visible; }
@@ -2729,7 +2741,9 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   /* сравнение с прошлой попыткой: строка-итог и список прошлых правок; учтенные — зеленым с галочкой, оставшиеся — карандашом */
   & .sp-progress { margin-top: var(--sp-text); }
   & .sp-progress > p { margin: 0; font: var(--t-l); color: var(--nb-ink); }
-  & .sp-try { display: inline-block; margin-right: var(--sp-group); padding: 2px 10px; border-radius: 999px; background: var(--nb-mint); font: var(--t-s); color: var(--nb-green); vertical-align: 2px; }
+  /* номер попытки — справа в строке «Вы сказали»: зеленой плашкой в начале строки итога он отрывал от нее вторую строку */
+  & .sp-label-first { position: relative; }
+  & .sp-try { position: absolute; right: 0; bottom: 0; font: var(--t-s); color: var(--nb-ink-2); text-box: trim-both cap alphabetic; }
   & .sp-progress ul { display: grid; gap: var(--sp-text); margin: var(--sp-text) 0 0; padding: 0; list-style: none; }
   & .sp-progress li { font: var(--t-l); color: var(--nb-ink); }
   & .sp-progress li.is-fixed { color: var(--nb-green); }
@@ -2746,7 +2760,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
      счет на тех же плашках, что в отчете, ошибка зачеркнута и исправлена так же, как в задании
      ===================================================================== */
   & .done-card { display: block; justify-items: normal; padding: 0; text-align: left; }
-  & .done-card > h2 { margin: 0; outline: 0; font: var(--t-h1); letter-spacing: -.01em; color: #000; text-wrap: balance; text-box: trim-both cap alphabetic; }
+  & .done-card > h2 { margin: 0; outline: 0; font: var(--t-h1); letter-spacing: var(--track-h); color: #000; text-wrap: balance; text-box: trim-both cap alphabetic; }
   & .done-card > h2 .nb-tick { width: .56em; height: .42em; margin-left: .16em; vertical-align: .06em; }
   & .done-card > h2 .nb-tick path { stroke-dasharray: 1; animation: nb-draw .36s var(--nb-ease) .2s both; }
   & .done-card > p { margin: var(--sp-block) 0 0; max-width: none; font: var(--t-l); color: var(--nb-ink-2); }
@@ -2763,9 +2777,9 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .rv-fix s { position: relative; margin: 0 .04em 0 .08em; color: var(--nb-ink-3); text-decoration: none; white-space: nowrap; }
   & .rv-fix s .nb-strike { top: 58%; }
   & .rv-fix ins:first-child { margin-left: 0; }
-  & .rv-fix ins { display: inline-block; margin: 0 .1em; font: 600 1.24em/1 var(--nb-hand); color: var(--nb-pencil); text-decoration: none; white-space: nowrap; }
+  & .rv-fix ins { display: inline-block; margin: -.1em .1em 0; font: 600 1.24em/1 var(--nb-hand); color: var(--nb-pencil); text-decoration: none; white-space: nowrap; }
   /* конец урока: «Дальше» и слова — разделы с тем же заголовком, что шаги в отчете */
-  & :is(.out-next, .sug-box) > h3 { margin: 0 0 var(--sp-block); font: var(--t-h2); letter-spacing: -.006em; text-transform: none; color: #000; text-box: trim-both cap alphabetic; }
+  & :is(.out-next, .sug-box) > h3 { margin: 0 0 var(--sp-block); font: var(--t-h2); letter-spacing: var(--track-h); text-transform: none; color: #000; text-box: trim-both cap alphabetic; }
   & .out-box { display: block; max-width: none; margin: var(--sp-section) 0 0; padding: 0; border-radius: 0; background: none; }
   & .out-box:not(:has(*)) { display: none; }
   & .out-main { margin: 0; font: var(--t-l); color: var(--nb-ink); }
@@ -2809,14 +2823,14 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
      21 декабря 2026, Виктория: «как будто с отступами какая-то беда, и заголовки разные». Название урока и шагов набраны
      узким жирным, как правила в теории, подписи — обычным регистром, расстояния — по шкале
      ===================================================================== */
-  & .nb-report-head > .eyebrow.eyebrow { margin: 0; font: var(--t-h1); letter-spacing: -.01em; text-transform: none; color: #000; text-wrap: balance; text-box: trim-both cap alphabetic; }
+  & .nb-report-head > .eyebrow.eyebrow { margin: 0; font: var(--t-h1); letter-spacing: var(--track-h); text-transform: none; color: #000; text-wrap: balance; text-box: trim-both cap alphabetic; }
   & .nb-report-head > .report-progress { margin: var(--sp-block) 0 0; font: var(--t-l); color: var(--nb-ink-2); }
   /* счет по шагам — каждый на своей белой карточке: цифра сверху, под ней шаг и сколько верно. Карточка без цвета шага:
      зеленый и розовый в отчете читались бы как «верно» и «ошибка» (21 декабря 2026, Виктория: «не хватает форграундов») */
   & :is(.nb-report-head, .done-card) > .report-summary { display: grid; grid: auto / auto-flow minmax(min-content, 1fr); gap: var(--sp-group); margin: var(--sp-block) 0 0; }
   & :is(.nb-report-head, .done-card) .summary-tile { display: flex; flex-direction: column; padding: var(--sp-tile); border: 0; border-radius: var(--r-l); background: var(--nb-sheet); }
-  & :is(.nb-report-head, .done-card) .summary-tile .value { order: -1; margin: 0 0 var(--sp-pair); font: 900 48px/1 var(--nb-disp); letter-spacing: 0; color: #000; white-space: nowrap; text-box: trim-both cap alphabetic; }
-  & :is(.nb-report-head, .done-card) .summary-tile .value small { font-size: .5em; color: var(--nb-ink-2); }
+  & :is(.nb-report-head, .done-card) .summary-tile .value { order: -1; margin: 0 0 var(--sp-pair); font: var(--t-h2); letter-spacing: var(--track-h); color: #000; white-space: nowrap; text-box: trim-both cap alphabetic; }
+  & :is(.nb-report-head, .done-card) .summary-tile .value small { font: var(--t-l); letter-spacing: 0; color: var(--nb-ink-2); }
   & :is(.nb-report-head, .done-card) .summary-tile.is-empty .value { color: var(--nb-ink-3); }
   & :is(.nb-report-head, .done-card) .summary-tile :is(.label, .sub) { min-width: 0; margin: 0; font: var(--t-m); letter-spacing: 0; text-transform: none; overflow-wrap: break-word; color: var(--nb-ink); }
   & :is(.nb-report-head, .done-card) .summary-tile .sub { margin-top: var(--sp-pair); color: var(--nb-ink-2); }
@@ -2850,7 +2864,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & #report-card { margin-top: var(--sp-section); }
   & .report-part { margin: 0; padding: var(--sp-block); border-radius: var(--r-l); background: var(--nb-sheet); }
   & .report-part + .report-part { margin-top: var(--sp-pair); }
-  & #report-card .report-group { margin: 0 0 var(--sp-block); padding: 0; font: var(--t-h2); letter-spacing: -.006em; text-transform: none; color: #000; text-box: trim-both cap alphabetic; }
+  & #report-card .report-group { margin: 0 0 var(--sp-block); padding: 0; font: var(--t-h2); letter-spacing: var(--track-h); text-transform: none; color: #000; text-box: trim-both cap alphabetic; }
   @media (max-width: 800px) {
     & :is(.nb-report-head, .done-card) .summary-tile :is(.label, .sub) { font: var(--t-s); }
     & #view-report .name-row input { max-width: none; }
@@ -2874,7 +2888,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & #report-card .answers-table tr.row-bad { background: none; }
   & #report-card .try-note { display: block; margin-top: var(--sp-group); font: var(--t-s); color: var(--nb-ink-3); }
   /* ответ ученика от руки чернилами, верное с первого раза — галочка, ошибка зачеркнута, правка карандашом в соседней колонке */
-  & #report-card .nb-hand { position: relative; display: inline-block; font: var(--t-pen-s); letter-spacing: -.005em; color: var(--nb-ball); text-decoration: none; white-space: nowrap; }
+  & #report-card .nb-hand { position: relative; display: inline-block; font: var(--t-pen-s); color: var(--nb-ball); text-decoration: none; white-space: nowrap; }
   & #report-card .nb-hand.nb-wrong { color: var(--nb-ink-3); }
   & #report-card .nb-hand .nb-strike { top: 58%; left: -2%; width: 104%; }
   & #report-card .nb-hand.nb-pen { color: var(--nb-pencil); }
@@ -2887,11 +2901,15 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .sp-rep small { font: var(--t-s); color: var(--nb-ink-2); }
   /* верно с первого раза отмечено галочкой: повторять то же слово в колонке «Правильно» незачем, в ней остаются только правки */
   & #report-card td.correct.nb-same { visibility: hidden; }
-  /* мини-диалог: ответы вписаны в текст, поэтому колонок нет, а строкам нужен воздух под рукописные слова */
-  & #report-card .row-cloze .sentence { line-height: 1.9; }
+  /* мини-диалог: ответы вписаны в текст, поэтому колонок нет. Реплика — отдельной строкой, как в уроке; 16/26 — наименьший шаг,
+     при котором строка с рукописным словом не выше соседней (стояло 1.9 на все строки, и реплики сливались) */
+  & #report-card .row-cloze .sentence { line-height: 1.625; }
+  & #report-card .talk-line { display: block; }
+  & #report-card .talk-line + .talk-line { margin-top: var(--sp-group); }
   & #report-card .row-cloze .nb-hand { line-height: 1; }
   & #report-card .row-cloze .nb-tick { width: 15px; height: 12px; margin-left: 4px; vertical-align: 1px; }
-  & #report-card .row-cloze .rep-fix { text-decoration: none; }
+  & #report-card .row-cloze .rep-fix { margin-right: .16em; text-decoration: none; }   /* почерк наклонен вправо и ложился на следующее слово */
+  & #report-card .answers-table tbody tr:last-child, & #report-card .answers-table tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
   /* на телефоне строка отчета — список: предложение, мой ответ, верный; линия только между строками */
   @media (max-width: 630px) {
     & #report-card .answers-table td { border-bottom: 0; padding: 0; }
@@ -3071,7 +3089,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & body:is([data-calm-page="catalog"], [data-calm-page="welcome"]) #lesson-list .lesson-card:focus-visible { outline-color: var(--nb-ink); outline-offset: 3px; }
   /* лесенка из шести ступеней равной ширины, как на лендинге: «Свой урок» встает последним, справа */
   & .nb-row-tab { --step: calc((100% - 236px) / 6); position: absolute; left: calc(30px + var(--tx, 0) * var(--step)); bottom: calc(100% - 1px); display: grid; align-items: center; min-width: calc(var(--step) - 6px); max-width: 46%; height: 38px; padding: 2px 24px 0; border-radius: 14px 14px 0 0;
-    background: var(--c); font: var(--t-btn); letter-spacing: -.01em; white-space: nowrap; }
+    background: var(--c); font: var(--t-btn); letter-spacing: 0; white-space: nowrap; }
   & .nb-row-tab::before, & .nb-row-tab::after { content: ""; position: absolute; bottom: 0; width: 14px; height: 14px; }
   & .nb-row-tab::before { right: 100%; background: radial-gradient(circle at 0 0, transparent 13.5px, var(--c) 14px); }
   & .nb-row-tab::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--c) 14px); }
@@ -3080,7 +3098,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & #lesson-list .nb-own-row .learny-lesson-meta { display: none; }
   & #lesson-list .learny-lesson-copy { position: absolute; left: 32px; right: 42%; top: 34px; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; opacity: 0; transition: opacity .2s var(--nb-ease); }
   /* название урока — узким, как все крупное: название Geist рядом с узким заголовком шага было вторым голосом для той же роли */
-  & #lesson-list .learny-lesson-name { max-width: 12em; font: var(--t-h1); letter-spacing: -.006em; text-wrap: balance; }
+  & #lesson-list .learny-lesson-name { max-width: 12em; font: var(--t-h1); letter-spacing: var(--track-h); text-wrap: balance; }
   /* у «Своего урока» заголовок — из чего урок делается (не повтор ярлычка), вместо крупного слова — стрелка */
   & #lesson-list .nb-own-row .learny-lesson-sub { display: none; }
   & .nb-row-word.nb-own-arrow { bottom: -.02em; font: 500 clamp(150px, 16vw, 240px)/.8 var(--nb-ui); letter-spacing: 0; color: color-mix(in srgb, var(--c) 62%, #fff); }
@@ -3089,7 +3107,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & #lesson-list .learny-lesson-meta-inline { display: none; }
   & #lesson-list .learny-row-arrow { position: static; grid-area: auto; justify-self: start; margin-top: 4px; font: var(--t-btn); color: inherit; transition: translate .15s var(--nb-ease); }
   & .nb-row-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
-  & .nb-row-word { position: absolute; right: 5%; bottom: -.12em; font: 900 clamp(150px, 18vw, 270px)/.8 var(--nb-disp); letter-spacing: -.01em; white-space: nowrap; color: var(--wc, color-mix(in srgb, var(--c) 70%, #fff)); opacity: 0; transition: opacity .25s var(--nb-ease); }
+  & .nb-row-word { position: absolute; right: 5%; bottom: -.12em; font: 800 semi-condensed clamp(130px, 15vw, 230px)/.8 var(--nb-disp); letter-spacing: -.04em; white-space: nowrap; color: var(--wc, color-mix(in srgb, var(--c) 70%, #fff)); opacity: 0; transition: opacity .25s var(--nb-ease); }
   & #lesson-list .lesson-card.nb-open { --h: 264px; }
   /* на главной стопка стоит на нижнем крае страницы: последний разделитель, «Свой урок», уходит под край, а не обрывается над зеленым полем */
   & body:is([data-calm-page="catalog"], [data-calm-page="welcome"]) main.wrap { padding-bottom: 0; }
@@ -3109,7 +3127,9 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-meta { left: 28px; right: 28px; top: 28px; opacity: .82; }
   & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-copy { left: 28px; right: 28px; top: 58px; }
   & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-name { font: var(--t-h2); }
-  & body[data-calm-page="cabinet"] #lesson-list .nb-row-word { right: 6%; font-size: clamp(110px, 9vw, 150px); }
+  /* три тетради в ряд на планшете: 40 рвал длинное слово посередине */
+  @media (min-width: 801px) and (max-width: 1279px) { & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-name { font: 800 semi-condensed 32px/1.0625 var(--nb-disp); } }
+  & body[data-calm-page="cabinet"] #lesson-list .nb-row-word { right: 6%; font-size: clamp(96px, 8.4vw, 132px); }
   & body[data-calm-page="cabinet"] #lesson-list .nb-own-row { order: -1; }
   /* сделанные уроки уходят в конец и приглушены: приглушать надо то, что уже позади */
   & body[data-calm-page="cabinet"] #lesson-list .lesson-card.is-done { filter: saturate(.25); }
@@ -3127,17 +3147,28 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & body.home[data-calm-page="cabinet"] :is(.learner-desk, #learny-library-title, #vocab-box .vb-head h2) { display: none; }
   & body.home[data-calm-page="cabinet"]:not([data-cab-tab="lessons"]) #learny-library { display: none; }
   & body.home[data-calm-page="cabinet"]:not([data-cab-tab="words"]) #vocab-box { display: none; }
-  & body.home[data-calm-page="cabinet"][data-cab-tab="settings"] .nb-settings { display: grid; gap: var(--sp-pair); max-width: 760px; margin: var(--sp-block) 0 0; }
-  /* каждая настройка — белая карточка: слева название и что она меняет, справа переключатель (рефы Canva и Plane, 22 декабря 2026).
-     Переключатель выше двух строк текста, поэтому его лишняя высота вычтена: иначе он раздвигал бы название и пояснение */
-  & .nb-set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-pair) var(--sp-section); align-items: start; padding: var(--sp-block); border-radius: var(--r-l); background: var(--nb-sheet); }
+  & body.home[data-calm-page="cabinet"][data-cab-tab="settings"] .nb-settings { display: grid; gap: var(--sp-pair); max-width: 760px; margin: var(--sp-block) auto 0; }
+  /* строка настройки нажимается целиком; между строками воздух вместо линий, как в Revolut */
+  & .nb-set-list { overflow: hidden; padding: var(--sp-group) 0; border-radius: var(--r-l); background: var(--nb-sheet); }
+  & .nb-set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-text); align-items: center; box-sizing: border-box; width: 100%; min-height: calc(var(--b-m) + 2 * var(--sp-text)); margin: 0; padding: var(--sp-text) var(--sp-block); border: 0; background: none; text-align: left; color: var(--nb-ink); -webkit-tap-highlight-color: transparent; transition: background-color .15s var(--nb-ease); }
+  & button.nb-set { cursor: pointer; }
   & .nb-set[hidden] { display: none; }
-  & .nb-set > h3 { margin: 0; font: var(--t-l); letter-spacing: -.01em; color: var(--nb-ink); }
-  & .nb-set > p { margin: 0; font: var(--t-m); color: var(--nb-ink-2); }
-  & .nb-set > :not(h3) { grid-column: 1; }
-  & .nb-set > :is(.seg, .nb-set-ai-b) { grid-area: 1 / 2 / span 2; align-self: center; margin-block: calc(-1 * var(--sp-pair)); }
-  /* на белой карточке вторая кнопка серая, как «Фото или файл» в поле нового урока: белая на белом не видна */
-  & .nb-set .ghost-btn:not(:hover) { background: var(--nb-plate); }
+  & .nb-set-text { text-box: trim-both cap alphabetic; }
+  & .nb-set-text :is(b, small) { display: block; font: var(--t-l); letter-spacing: 0; }
+  & .nb-set-text small, & .nb-set-space .desk-storage { font: var(--t-m); color: var(--nb-ink-2); }
+  & .nb-set-space .desk-storage { display: block; margin: 0; padding: 0; border: 0; }
+  @media (hover: hover) { & button.nb-set:hover { background: color-mix(in srgb, var(--nb-bg) 60%, transparent); } }
+  & button.nb-set:active { background: var(--nb-bg); }
+  & button.nb-set:focus-visible { outline: 2px solid var(--nb-ink); outline-offset: -6px; border-radius: var(--r-l); }
+  /* тумблер — высотой тихой кнопки, 40; ручка под пальцем вытягивается к той стороне, куда поедет */
+  & .nb-tog { position: relative; width: 64px; height: var(--b-m); border-radius: var(--nb-pill); background: var(--nb-line); transition: background-color .25s var(--nb-ease); }
+  & .nb-tog::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 32px; border-radius: var(--nb-pill); background: #fff; transition: translate .35s var(--nb-push), width .2s var(--nb-ease), background-color .25s var(--nb-ease); }
+  & .nb-set[aria-checked="true"] .nb-tog { background: var(--nb-lime); }
+  & .nb-set[aria-checked="true"] .nb-tog::before { translate: 24px 0; background: var(--nb-on-lime); }
+  & .nb-set:active .nb-tog::before { width: 38px; }
+  & .nb-set[aria-checked="true"]:active .nb-tog::before { translate: 18px 0; }
+  & .nb-set-go { display: grid; place-items: center; width: var(--b-m); height: var(--b-m); border-radius: 50%; background: var(--nb-plate); }
+  & .nb-set-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
   & .nb-set-space .desk-storage { display: grid; justify-items: start; gap: var(--sp-pair); margin: 0; padding: 0; border: 0; font: var(--t-m); }
 
   /* словарь — полки по времени возврата (21 декабря 2026, вариант B, доска refs/2026-12-21-vocab-screen/, рефы AI OS и Sound Shelf).
@@ -3183,11 +3214,11 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .vb-soon { --vb-c: #ffc533; }
   & .vb-later { --vb-c: #25a873; --vb-on: #1a171c; }
   /* подпись переносится — на линии цифры стоит ее последняя строка: по первой вторая свисала под цифру (Виктория: «тут все развалилось») */
-  & .vb-n { display: flex; align-items: last baseline; gap: var(--sp-pair); margin: 0; font: 900 clamp(120px, 14vw, 200px)/.8 var(--nb-disp); letter-spacing: -.01em; text-box: trim-both cap alphabetic; }
+  & .vb-n { display: flex; align-items: last baseline; gap: var(--sp-pair); margin: 0; font: 800 semi-condensed clamp(112px, 13vw, 184px)/.8 var(--nb-disp); letter-spacing: -.04em; text-box: trim-both cap alphabetic; }
   /* оптическая поправка: по базовой линии цифра и подпись совпадают, но круглый низ «3» сужается к точке, а у букв низ плоский,
      и глаз читает цифру на ~0.025em выше; сдвиг без влияния на раскладку (Виктория, 21 декабря 2026: «цифра подскоченная») */
   & .vb-n b { transform: translateY(.025em); }
-  & .vb-n span { max-width: 7em; font: var(--t-h2); text-wrap: balance; }
+  & .vb-n span { font: var(--t-h2); letter-spacing: var(--track-h); text-wrap: balance; }
   & .vb-next { margin: var(--sp-text) 0 0; font: var(--t-m); }
   & .vb-sh { display: flex; align-items: baseline; gap: var(--sp-pair); margin: 0 0 var(--sp-pair); font: var(--t-m); letter-spacing: 0; text-transform: none; color: inherit; }
   & .vb-note { margin: 0 0 var(--sp-pair); font: var(--t-m); }
@@ -3198,7 +3229,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .vb-li { border-top: 1px solid rgba(26,23,28,.14); }
   & .vb-li[hidden] { display: none; }
   & .vb-li button { display: flex; align-items: baseline; justify-content: flex-start; gap: var(--sp-pair); width: 100%; margin: 0; padding: var(--sp-pair) 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; text-align: left; cursor: pointer; }
-  & .vb-li b { font: var(--t-h2); letter-spacing: -.006em; overflow-wrap: anywhere; text-box: trim-both cap alphabetic; }
+  & .vb-li b { font: var(--t-h2); letter-spacing: var(--track-h); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; }
   & .vb-li b { flex: none; max-width: 100%; }
   & .vb-li span { flex: 1 1 0; min-width: 0; text-align: left; font: var(--t-m); color: color-mix(in srgb, currentColor 80%, transparent); }
   @media (hover: hover) { & .vb-li button:hover b { text-decoration: underline; text-underline-offset: .12em; text-decoration-thickness: .06em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); } }
@@ -3210,7 +3241,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .vb-empty { max-width: none; min-height: calc(100svh - var(--vb-top, 90px)); }
   & body[data-cab-tab="words"]:has(.vb-empty) main.wrap { padding-bottom: 0; }
   /* заголовок того же размера, что и цифра слов: он и стоит на ее месте */
-  & .vb-empty .vb-n span { max-width: none; font: 900 clamp(88px, 14vw, 200px)/.84 var(--nb-disp); }
+  & .vb-empty .vb-n span { font: var(--t-display); letter-spacing: var(--track-display); }
   & .vb-empty .vb-next { max-width: 46ch; margin-top: var(--sp-block); font: var(--t-l); }
   @media (max-width: 1000px) { & .vb-words { grid-template-columns: minmax(0, 1fr); } }
   & #vb-add svg { display: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
@@ -3222,7 +3253,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     & .vb-search + #vb-add svg { display: block; }
     & .vb-search + #vb-add span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     & .vb-search input { text-overflow: ellipsis; }
-    & .vb-n { font-size: 120px; }
+    & .vb-n { font-size: 112px; }
     & .vb-acts > .primary-btn { flex: 1; }
   }
   & .desk-storage { margin-top: clamp(48px, 6vw, 80px); padding-top: 18px; border-top: 1px solid var(--nb-line); gap: 4px 18px; font: var(--t-s); color: var(--nb-ink-2); }
@@ -3233,7 +3264,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     & .learner-desk-head { flex-direction: column; align-items: flex-start; gap: 18px; }
     & .desk-create.desk-create { margin-bottom: 0; }
     & #learny-library, & body[data-calm-page="cabinet"] #learny-library { grid-template-columns: minmax(0,1fr); }
-    & body:is([data-calm-page="catalog"], [data-calm-page="welcome"]) #learny-library-title { font-size: clamp(56px, 17vw, 96px); }
+    & body:is([data-calm-page="catalog"], [data-calm-page="welcome"]) #learny-library-title { font: var(--t-display); }
     & #lesson-list { padding-top: 34px; }
     & #lesson-list .lesson-card, & body[data-calm-page="cabinet"] #lesson-list .lesson-card.is-resumed { --h: 76px; border-radius: 13px 13px 0 0; }
     & .nb-row-tab { left: calc(18px + var(--tm, 0) * 40%); min-width: 0; max-width: 54%; height: 34px; padding: 2px 16px 0; font: 500 14px/34px var(--nb-ui); overflow: hidden; text-overflow: ellipsis; display: block; }
@@ -3249,9 +3280,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     & body[data-calm-page="cabinet"] #lesson-list .lesson-card:not(.nb-own-row) :is(.learny-lesson-meta, .nb-row-word), & body[data-calm-page="cabinet"] #lesson-list .nb-own-row .nb-row-word { display: block; }
     & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-meta { left: 20px; top: 22px; }
     & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-copy { left: 20px; right: 20px; top: 48px; }
-    & body[data-calm-page="cabinet"] #lesson-list .nb-row-word { font-size: 104px; }
-    & .nb-set { grid-template-columns: minmax(0, 1fr); }
-    & .nb-set > :is(.seg, .nb-set-ai-b) { grid-area: auto; justify-self: start; margin-block: var(--sp-group) 0; }
+    & body[data-calm-page="cabinet"] #lesson-list .nb-row-word { font-size: 92px; }
     & .vb-list { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
   }
 
@@ -3261,7 +3290,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   /* окно стоит на том же сером, что и страница: поля, просьбы и вторые кнопки в нем белые, как везде (22 декабря 2026) */
   & :is(.sheet, .ask-box) { padding: var(--sp-group) var(--sp-edge) calc(var(--sp-edge) + env(safe-area-inset-bottom, 0px)); background: var(--nb-bg); border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: none; }
   @media (min-width: 600px) { & :is(.sheet, .ask-box) { padding: var(--sp-block); border-radius: var(--r-l); } }
-  & .sheet h3 { margin: 0 0 var(--sp-block); font: var(--t-h2); letter-spacing: -.004em; color: #000; text-wrap: balance; text-box: trim-both cap alphabetic; }
+  & .sheet h3 { margin: 0 0 var(--sp-block); font: var(--t-h2); letter-spacing: var(--track-h); color: #000; text-wrap: balance; text-box: trim-both cap alphabetic; }
   & .sheet p { margin: 0 0 var(--sp-text); font: var(--t-m); color: var(--nb-ink-2); }
   & .sheet .field label, & .sheet .field small { font: var(--t-s); letter-spacing: 0; text-transform: none; color: var(--nb-ink-2); }
   & .sheet .field { gap: var(--sp-pair); margin-top: var(--sp-text); }
@@ -3339,7 +3368,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   /* слово: в листе — заголовок окна, на повторении — заголовок экрана; перевод 18, пояснения и фраза 16 */
   & .wd-title { font: var(--t-h2) !important; }
   & .fc-word { margin: 0; padding: 0 var(--sp-section); font: var(--t-h1) !important; }
-  & :is(.wd-title, .fc-word) { letter-spacing: -.006em; color: var(--nb-ink) !important; text-box: trim-both cap alphabetic; }
+  & :is(.wd-title, .fc-word) { letter-spacing: var(--track-h); color: var(--nb-ink) !important; text-box: trim-both cap alphabetic; }
   & :is(.wd-tr, .fc-tr) { margin: var(--sp-text) 0 0; font: var(--t-l); color: var(--nb-ink); }
   /* обратная карточка: русский вопрос тем же кеглем, длинный — на ступень меньше; английский ответ — кеглем заголовка окна, не перевода */
   & .fc-word.fc-long { font: var(--t-h2) !important; }
@@ -3357,6 +3386,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
      После ответа карточка не двигается: перевод появляется под фразой, а внизу оценки со сроком возврата над каждой */
   & #review-screen { position: fixed; inset: 0; z-index: var(--layer-sheet); display: grid; grid-template-rows: auto 1fr auto; row-gap: var(--sp-pair); padding: calc(var(--sp-group) + env(safe-area-inset-top, 0px)) var(--sp-edge) calc(var(--sp-edge) + env(safe-area-inset-bottom, 0px)); background: var(--nb-bg); color: var(--nb-ink); overflow: auto; }
   & body.rv-open { overflow: hidden; }
+  & .rv-head { display: grid; justify-items: center; gap: var(--sp-group); }
   & .rv-top { display: flex; align-items: center; gap: var(--sp-pair); justify-self: center; width: min(480px, 100%); height: var(--b-m); }
   & .rv-close { flex: none; width: var(--b-m); height: var(--b-m); margin-left: -10px; padding: 0; border: 0; border-radius: var(--nb-pill); background: none; color: var(--nb-ink); box-shadow: none; display: grid; place-items: center; cursor: pointer; transition: background-color .15s var(--nb-ease); }
   & .rv-close:hover { background: var(--nb-plate); }
@@ -3368,19 +3398,32 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .rv-strip i.bad { background: var(--nb-pencil); }
   & .rv-strip i.now { height: 6px; background: var(--nb-ink); }
   /* слово у всех карточек на одной высоте, перевод появляется под фразой: взгляд не ищет, где слово, и ничего не прыгает (22 декабря 2026) */
-  & .rv-card { align-self: start; justify-self: center; width: min(720px, 100%); margin-top: clamp(24px, 16svh, 160px); text-align: center; }
+  & .rv-card { align-self: start; justify-self: center; width: min(720px, 100%); margin-top: clamp(24px, 16svh - 56px, 104px); text-align: center; }   /* 56 — ряд способов под шапкой: слово осталось на прежней высоте */
+  & .rv-a { scroll-margin-bottom: 112px; }   /* ответ не прячется под прилипшими оценками */
   & .rv-a > :first-child { margin-top: var(--sp-block); }
   @media (prefers-reduced-motion: no-preference) {
     & .rv-q { animation: rv-next .18s var(--nb-ease); }
     & .rv-a > * { animation: rv-answer .18s var(--nb-ease); }
   }
+  /* «Вписать» и «На слух»: поле стоит прямо во фразе, на его месте потом появляется слово. Кегль поля 18: мельче 16 iPhone приближает страницу */
+  & .rv-form { margin: var(--sp-block) 0 0; font: var(--t-l); line-height: 2; color: var(--nb-ink); cursor: text; text-wrap: balance; }
+  & .rv-gap input { max-width: 100%; height: var(--b-m); padding: 0 8px; border: 0; border-bottom: 1.5px solid var(--nb-ink); border-radius: 0; background: var(--nb-plate); box-shadow: none; outline: 0; font: var(--t-l); color: var(--nb-ink); text-align: center; vertical-align: middle; }
+  & .rv-gap input:focus { background: var(--nb-sheet); }
+  & .rv-gap.done { background: var(--nb-mark); border-radius: .3em .15em; padding: 0 .1em; }
+  & .rv-said { font: var(--t-m); color: var(--nb-ink-2); }
+  & .rv-said.ok { color: var(--nb-green); }
+  & .rv-said.no { color: var(--nb-pencil); }
+  /* «На слух»: звук здесь и есть вопрос, поэтому значок крупный, на плашке и по центру */
+  & .rv-listen .say { --say: 32px; position: static; width: 80px; height: 80px; margin: 0; background: var(--nb-plate); color: var(--nb-ink); }
+  & .rv-listen .tr-say-status { min-height: 20px; margin: var(--sp-group) 0 0; }
+  & .rv-listen + .rv-form { margin-top: var(--sp-group); }
   & .rv-acts { position: sticky; bottom: 0; background: var(--nb-bg); justify-self: center; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-group); width: min(480px, 100%); align-items: end; }
   & .rv-g { display: grid; gap: var(--sp-pair); justify-items: center; }
   & .rv-g small { font: var(--t-s); color: var(--nb-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  & .rv-g button, & .rv-acts > .primary-btn { width: 100%; padding: 0 8px; }
-  @media (max-width: 600px) { & .rv-acts { width: 100%; } & .fc-word { padding: 0 32px; } }
+  & .rv-g button, & .rv-acts > :is(.primary-btn, .ghost-btn) { width: 100%; padding: 0 8px; }
+  @media (max-width: 600px) { & .rv-acts, & .rv-modes { width: 100%; } & .rv-modes button { flex: 1 1 auto; padding: 0 8px; } & .fc-word { padding: 0 32px; } }
   /* 320: длинные подписи кнопок держатся в колонке, а не раздвигают ее */
-  @media (max-width: 340px) { & .rv-g button { padding: 0 4px; font: var(--t-btn); } & .vb-acts :is(.ghost-btn, .primary-btn) { padding-inline: var(--sp-pair); font: var(--t-btn); } }
+  @media (max-width: 340px) { & .rv-g small { font-size: 12px; letter-spacing: -.02em; } & .rv-g button { padding: 0 4px; font: var(--t-btn); } & .vb-acts :is(.ghost-btn, .primary-btn) { padding-inline: var(--sp-pair); font: var(--t-btn); } }
   /* поля в окнах — те же белые поля, что в уроке: одна строка — пилюля 56, несколько строк — прямоугольник; рамка только в фокусе */
   & :is(.field input, .field textarea, .sheet .sp-text) { border: 1.5px solid transparent; border-radius: var(--r-l); background: var(--nb-sheet); box-shadow: none; font: var(--t-l); color: var(--nb-ink); outline: 0; transition: border-color .15s var(--nb-ease); }
   & :is(.field input, .field textarea, .sheet .sp-text):focus { border-color: var(--nb-ink); }
@@ -3394,22 +3437,38 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   /* вопрос по заданию — разговор, а не форма (22 декабря 2026, Виктория: «оч странный экран диалога»): ответ, поле и готовые вопросы
      были одинаковыми белыми плашками. Теперь у каждой роли свой вид: свой вопрос — серая плашка справа, ответ — обычный текст на фоне окна,
      готовые вопросы — пилюли под ответом, ввод — строка внизу со стрелкой внутри. Листается только разговор, заголовок и строка ввода стоят */
-  & .sheet:has(.aq-bar) { display: flex; flex-direction: column; overflow: hidden; }
+  /* высота окна постоянная (24 декабря 2026): раньше лист рос, когда приходил ответ, и вопрос с полем уезжали вверх на полэкрана.
+     Самое крупное в окне — ответ, заголовка нет: на его месте строка задания, которое окно закрыло */
+  & .sheet:has(.aq-bar) { display: flex; flex-direction: column; height: calc(100svh - 2 * var(--sp-section)); overflow: hidden; }
+  @media (min-width: 600px) { & .sheet:has(.aq-bar) { height: min(640px, 100svh - 2 * var(--sp-section)); } }
+  & .sheet .aq-about { margin: 0 var(--sp-section) var(--sp-text) 0; font: var(--t-m); color: var(--nb-ink-2); text-wrap: pretty; }
+  & .aq-about b { font-weight: inherit; color: var(--nb-ink); }
   & .sheet:has(.aq-bar) > * { flex: none; }
   /* поле 16 вокруг разговора: в нем строки при прокрутке мягко исчезают, а не срезаются под заголовком; там же помещается обводка пилюль в фокусе */
-  & .sheet:has(.aq-bar) > .aq-log { flex: 0 1 auto; min-height: 0; max-height: none; margin: calc(-1 * var(--sp-pair)); padding: var(--sp-pair); overflow: auto; mask-image: linear-gradient(transparent, #000 var(--sp-pair), #000 calc(100% - var(--sp-pair)), transparent); }
+  & .sheet:has(.aq-bar) > .aq-log { flex: 1 1 0; min-height: 0; max-height: none; margin: calc(-1 * var(--sp-pair)); padding: var(--sp-pair); overflow: auto; mask-image: linear-gradient(transparent, #000 var(--sp-pair), #000 calc(100% - var(--sp-pair)), transparent); }
   & .aq-thread { gap: var(--sp-block); margin: 0; }
   & .aq-pair { gap: var(--sp-text); }
   & .aq-me { max-width: 85%; padding: var(--sp-pair); border-radius: var(--r-l); background: var(--nb-plate); font: var(--t-m); color: var(--nb-ink); overflow-wrap: anywhere; }
   & .aq-ans { padding: 0; border-radius: 0; background: none; font: var(--t-l); color: var(--nb-ink); }
   & .aq-ans i { font: inherit; }
+  & .sheet .aq-ans p { margin: 0; font: var(--t-l); color: inherit; text-wrap: pretty; }
+  /* суть ответа — самый крупный текст окна, 28/34 и на телефоне, и на компьютере (реф Are.na: лист с разговором) */
+  & .sheet .aq-ans .aq-lead { font: var(--t-talk); letter-spacing: var(--track-q); }
+  @media (max-width: 800px) { & .sheet .aq-ans .aq-lead { font: var(--t-ask); } }
+  & .sheet .aq-ans p + p { margin-top: var(--sp-text); }
+  & .aq-ans:has(> p) { text-box: normal; }   /* строки срезаны у самих абзацев */
+  /* примеры: английская строка и перевод под ней — группа, пример от примера — пара */
+  & .aq-ex { display: grid; gap: var(--sp-text); margin: var(--sp-text) 0 0; padding: 0; list-style: none; }
+  & .aq-ex li { text-box: trim-both cap alphabetic; }
+  & .aq-ex :is(span, small) { display: block; }   /* фраза и перевод — соседние строки одного абзаца, поэтому между ними обычный шаг, а не отступ */
+  & .aq-ex small { font: var(--t-m); color: var(--nb-ink-2); }
   & .aq-ans:is([data-state="wait"], [data-state="failed"]) { color: var(--nb-ink-2); }
   & .aq-ans .link-btn { display: flex; margin: calc(var(--sp-text) - var(--hit)) 0 calc(-1 * var(--hit)); }
   & .aq-ans .fx-diff { max-height: none; margin: 0; padding: 0; overflow: visible; }
   & .aq-ans .primary-btn { display: flex; margin-top: var(--sp-text); }
   @media (max-width: 599px) { & .aq-ans .primary-btn { width: 100%; } }
   & .aq-log .ex-chips { margin-top: var(--sp-text); }
-  & .aq-bar { margin-top: var(--sp-block); border-radius: calc(var(--b-l) / 2); background: var(--nb-sheet); transition: box-shadow .15s var(--nb-ease); }
+  & .aq-bar { margin-top: var(--sp-pair); border-radius: calc(var(--b-l) / 2); background: var(--nb-sheet); transition: box-shadow .15s var(--nb-ease); }
   & .aq-bar:focus-within { box-shadow: inset 0 0 0 1.5px var(--nb-ink); }
   & .aq-bar:has(.aq-go:focus-visible) { box-shadow: none; }
   & .aq-bar textarea, & .aq-bar textarea:is(:focus, :focus-visible) { width: 100%; height: var(--b-l); max-height: 160px; padding: 15px 0 15px var(--sp-text); border: 0; background: none; outline: 0; box-shadow: none; font: var(--t-l); color: var(--nb-ink); }
@@ -3423,7 +3482,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     & .aq-pair, & .aq-ans:is([data-state="done"], [data-state="offer"]), & .aq-log .ex-chips:not([hidden]) { animation: aq-in .24s var(--nb-ease); }
     & .aq-ans[data-state="wait"] { animation: aq-think 1.6s ease-in-out infinite; }
   }
-  & .sheet .space-code { border-radius: var(--r-l); background: var(--nb-sheet); font: 500 22px/1.3 var(--nb-ui); }
+  & .sheet .space-code { border-radius: var(--r-l); background: var(--nb-sheet); font: 500 22px/1.2728 var(--nb-ui); }
   /* ---------- окно «Свой урок» — «открытка» из пробы A (learny-composer-probe.html?v=a, выбрана 23 ноября 2026) ----------
      Светлая карточка в лаймовой рамке поверх затемненной главной. Окно вырастает из кнопки, которая его открыла,
      и при закрытии уходит обратно в нее (это скрипт). Тексты: заголовок, одна строка-подсказка, поле с примером,
@@ -3445,7 +3504,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & #lesson-composer .nb-card > :nth-child(3) { transition-delay: .1s; }
   & #lesson-composer .nb-card > :nth-child(4) { transition-delay: .15s; }
   & #lesson-composer .nb-card > :nth-child(5) { transition-delay: .2s; }
-  & .learny-own-title { margin: 0; font: 900 clamp(48px, 5.6vw, 72px)/.84 var(--nb-disp); letter-spacing: -.004em; color: #000; text-wrap: balance; }
+  & .learny-own-title { margin: 0; font: 800 semi-condensed clamp(44px, 4.8vw, 60px)/1 var(--nb-disp); letter-spacing: var(--track-h); color: #000; text-wrap: balance; }
   & .learny-own-lede { max-width: 26em; margin: 12px auto 0; font: 500 20px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
   & .composer-close { position: absolute; right: 12px; top: 12px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--nb-pill); background: none;
     font: 500 26px/1 var(--nb-ui); color: var(--nb-ink); transition: background-color .15s var(--nb-ease); }
@@ -3463,7 +3522,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .intake .drop-card .material-composer:focus-within { box-shadow: inset 0 0 0 1.5px rgba(26, 23, 28, .18); }
   & .intake .drop-card .material-composer.is-dragging { outline: 0; background: var(--nb-lime); }
   & .intake .drop-card .material-composer::after { content: attr(data-drop); position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit;
-    font: 900 40px/1 var(--nb-disp); color: var(--nb-on-lime); opacity: 0; pointer-events: none; transition: opacity .15s var(--nb-ease); }
+    font: var(--t-h2); letter-spacing: var(--track-h); color: var(--nb-on-lime); opacity: 0; pointer-events: none; transition: opacity .15s var(--nb-ease); }
   & .intake .drop-card .material-composer.is-dragging::after { opacity: 1; }
   & .intake .drop-card .material-composer.is-dragging > * { visibility: hidden; }
   & .learny-own .learny-material-label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -3485,14 +3544,14 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .learny-own .material-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; flex: none; background: #fff; box-shadow: inset 0 0 0 1px rgba(26,23,28,.12); }
   & .learny-own .material-pdf { display: grid; place-items: center; font: 500 12px/1 var(--nb-ui); letter-spacing: .06em; color: var(--nb-ink-2); }
   & .learny-own .material-file-copy { min-width: 0; flex: 1; }
-  & .learny-own .material-file-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink); }
-  & .learny-own .material-file-meta { display: block; margin-top: 2px; font: 500 12px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
+  & .learny-own .material-file-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-s); color: var(--nb-ink); }
+  & .learny-own .material-file-meta { display: block; margin-top: 2px; font: 500 12px/1.5 var(--nb-ui); color: var(--nb-ink-2); }
   & .learny-own .material-remove { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--nb-pill); background: none; font: 500 22px/1 var(--nb-ui); color: var(--nb-ink-2);
     transition: background-color .15s var(--nb-ease), color .15s var(--nb-ease); }
   & .learny-own .material-remove:hover:not(:disabled) { background: var(--nb-ink); color: #fff; }
   /* после распознавания: под текстом в поле одна строка — проверить и поправить; ниже кнопки она не повторяется.
      Пока файлы не распознаны, строки о том, куда они уйдут, нет: это уже сказано последней строкой окна */
-  & .learny-own .material-review { margin: 0; padding: 0 20px 14px; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
+  & .learny-own .material-review { margin: 0; padding: 0 20px 14px; font: var(--t-s); color: var(--nb-ink-2); }
   & .learny-own .material-composer[data-pending] .material-review { display: none; }
   /* под полем: файл и ограничение одной строкой */
   & .learny-own .nb-attach-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-top: 12px; }
@@ -3500,7 +3559,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     background: none; font: 500 16px/1 var(--nb-ui); color: var(--nb-ink); transition: background-color .15s var(--nb-ease); }
   & .learny-own #material-attach:hover:not(:disabled) { background: rgba(14,107,68,.1); }
   & .learny-own #material-attach svg { width: 20px; height: 20px; }
-  & .learny-own #material-help { flex: none; padding: 0; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); }
+  & .learny-own #material-help { flex: none; padding: 0; font: var(--t-s); color: var(--nb-ink-2); }
   /* главная кнопка окна — во всю ширину, глубоким зеленым: на лаймовой рамке лаймовая кнопка бы потерялась */
   & .learny-own .drop-actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 24px; text-align: center; }
   & .learny-own #parse-btn { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; height: 72px; min-height: 72px; margin: 0; padding: 0 24px;
@@ -3523,7 +3582,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     font: 500 16px/1 var(--nb-ui); color: var(--nb-ink); text-decoration: none; transition: background-color .15s var(--nb-ease), color .15s var(--nb-ease); }
   & .learny-own #parse-stop:hover { background: var(--nb-ink); color: #fff; }
   /* подсказки и ошибки — строкой текста под кнопкой, без цветной плашки: ошибка написана красным карандашом учителя */
-  & .learny-own #parse-hint, & .learny-own #parse-hint.err { max-width: 34em; margin: 0 auto; padding: 0; border-radius: 0; background: none; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); text-wrap: pretty; }
+  & .learny-own #parse-hint, & .learny-own #parse-hint.err { max-width: 34em; margin: 0 auto; padding: 0; border-radius: 0; background: none; font: var(--t-s); color: var(--nb-ink-2); text-wrap: pretty; }
   & .learny-own #parse-hint.err { color: var(--nb-pencil-ink); }
   /* «ИИ подготовит объяснения…» до нажатия — лишняя строка: сколько ждать, видно по ходу разбора.
      «Проверьте текст…» уже стоит в поле под распознанным текстом */
@@ -3543,7 +3602,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     font: 500 20px/1 var(--nb-ui); color: var(--nb-ink); transition: background-color .15s var(--nb-ease), color .15s var(--nb-ease); }
   & .learny-own .intake-level-options button:hover:not(:disabled) { background: var(--nb-ink); color: #fff; }
   & .learny-own .intake-level-options button:disabled { opacity: .4; }
-  & .learny-own-note { max-width: none; margin: 16px 0 0; font: 500 14px/1.3 var(--nb-ui); color: var(--nb-ink-2); text-align: center; }
+  & .learny-own-note { max-width: none; margin: 16px 0 0; font: var(--t-s); color: var(--nb-ink-2); text-align: center; }
   @media (max-width: 640px) {
     & #lesson-composer, & #lesson-composer[open] { padding: max(16px, env(safe-area-inset-top)) 16px 16px; place-items: center; }
     & #lesson-composer .learny-own, & body.home #lesson-composer .learny-own { padding: 8px; border-radius: 20px; }
@@ -3710,7 +3769,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .nb-acct-b[aria-expanded="true"] { background: var(--hd-hover-bg); color: var(--hd-hover-fg); }
   @media (hover: hover) { & .nb-acct-b:hover { background: var(--hd-hover-bg); color: var(--hd-hover-fg); } }
   & .nb-acct-b:focus-visible { outline: 2px solid var(--hd-fg); outline-offset: 2px; }
-  & .nb-ava { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #0e6b44; color: #fff; font: 900 24px/1 var(--nb-disp); }
+  & .nb-ava { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #0e6b44; color: #fff; font: 800 semi-condensed 18px/1 var(--nb-disp); }
   & .nb-ava.is-anon { background: var(--nb-plate); color: var(--nb-ink-2); }
   & .nb-ava svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
   & .nb-acct-name { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3789,9 +3848,9 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     .rule .gloss, .rule .use-name, .rule .use-note, .rule .formula, .rule .formula-label, .rule .examples li, .rule .callout, .learny-stage td div, .reading-p,
     .done-card > p, .review-item p, .review-item small, .out-main, .out-col h4, .out-col li, .out-next p, .out-lesson span, .out-lesson small, .sug-lead, .sug-row b, .sug-row span,
     .nb-report-head > .report-progress, .summary-tile .label, .summary-tile .sub, #view-report #copy-status, .sp-rep b, .sp-rep p, .sp-rep small,
-    .vb-next, .vb-sh, .vb-note, .vb-li span, .learny-empty, .nb-set > h3, .nb-set > p, .desk-storage-note,
+    .vb-next, .vb-sh, .vb-note, .vb-li span, .learny-empty, 
     .sheet p, .sheet .field label, .sheet .field small, .sheet .fx-line, .sheet .fx-key, .sheet .ex-change b, .sheet .ex-change li, .vb-add-stat, .auth-lead, .auth-note, .auth-email,
-    .wd-tr, .wd-meta, .wd-line, .fc-tr, .fc-mean, .fc-sent, .rv-g small, .tr-words, .tr-en, .tr-ru, .tr-pop-translation, .tr-hint, .aq-me, .aq-ans, .nb-new-ready p, .nb-new-err, .nb-new-hint
+    .wd-tr, .wd-meta, .wd-line, .fc-tr, .fc-mean, .fc-sent, .rv-g small, .tr-words, .tr-en, .tr-ru, .tr-pop-translation, .tr-hint, .aq-me, .aq-ans, .aq-about, .sheet .aq-ans p, .today-tile span, .nb-new-ready p, .nb-new-err, .nb-new-hint
   ) { text-box: trim-both cap alphabetic; }
 
   /* урок на компьютере: шапка → шаги → полоса вопросов — одна группа навигации, до задания раздел */
@@ -3803,12 +3862,12 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     & main > section:not(#view-home) { padding-top: var(--sp-section); }
   }
   /* задание: указание → вопрос — блок, вопрос → ответы, поле, кнопки или разбор — раздел, ответы между собой — группа, ответы → действия — блок.
-     Верх вопроса не срезан, поэтому вычитается пустое место над его прописными: .245 кегля при межстрочном 1.2 и .32 при 1.35 */
+     Верх вопроса не срезан, поэтому вычитается пустое место над его прописными: половина строки минус .33 кегля при любом межстрочном */
   & .learny-stage :is(#drill-card, #match-card, #speak-card) { margin-top: 0; }
-  & :is(#drill-card, #match-card) .q-sentence { margin: calc(var(--sp-block) - .245em) 0 0; text-box: trim-end cap alphabetic; }
-  & #match-card .cz-text { margin: calc(var(--sp-block) - .32em) 0 0; text-box: trim-end cap alphabetic; }
-  /* реплики диалога разделены блоком: шаг строк внутри реплики .64 кегля, иначе не видно, где кончил говорить один и начал другой */
-  & #match-card .cz-line + .cz-line { margin-top: calc(var(--sp-block) - .64em); }
+  & :is(#drill-card, #match-card) .q-sentence { margin: calc(var(--sp-block) - .5lh + .33em) 0 0; text-box: trim-end cap alphabetic; }
+  & #match-card .cz-text { margin: calc(var(--sp-block) - .5lh + .33em) 0 0; text-box: trim-end cap alphabetic; }
+  /* реплики диалога разделены блоком: иначе не видно, где кончил говорить один и начал другой. Вычитается пустое место между строками внутри реплики */
+  & #match-card .cz-line + .cz-line { margin-top: calc(var(--sp-block) - 1lh + .66em); }
   & #speak-card .speak-q { margin: var(--sp-block) 0 0; }
   & #speak-card .q-counter:not(:has(> :not(.nb-gone))) + .speak-q { margin-top: 0; }
   & #speak-card > :is(.sp-actions, .sp-field, .sp-told) { margin-top: var(--sp-section); }
@@ -3832,7 +3891,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & body[data-calm-page="cabinet"] #lesson-list { margin-top: 0; }   /* над сеткой в кабинете ничего нет: раздел отмеряет сам блок */
   /* каталог: заголовок → фильтры 24, фильтры → тетради — раздел */
   & body:is([data-calm-page="catalog"], [data-calm-page="welcome"]) .learny-filters { margin-top: var(--sp-block); }
-  /* под заголовком каталога фильтры: отступ от низа хвостов «у», «р» — рамка кончается на базовой линии плюс их глубина у Sofia, .2 кегля */
+  /* под заголовком каталога фильтры: отступ от низа хвостов «у», «р» — рамка кончается на базовой линии плюс их глубина, .2 кегля */
   & body:is([data-calm-page="catalog"], [data-calm-page="welcome"]) #learny-library-title { text-box: trim-end cap alphabetic; padding-bottom: .2em; }
   & body:is([data-calm-page="catalog"], [data-calm-page="welcome"]) #lesson-list { margin-top: var(--sp-section); }
   /* телефон, урок: от полосы вопросов до задания — раздел (32); верхнее поле страницы урока не добавляем сверху */
@@ -3913,7 +3972,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   }
   & .answers-table .row-skip td { padding-top: var(--sp-group, 8px); font: var(--t-s); color: var(--nb-ink-2); }
   /* настройки открываются из меню аккаунта, в плашке их нет — страница сама говорит, где вы */
-  & .nb-settings-title { margin: 0 0 var(--sp-pair); font: var(--t-h1); letter-spacing: -.01em; color: var(--nb-ink); text-box: trim-both cap alphabetic; }
+  & .nb-settings-title { margin: 0 0 var(--sp-pair); font: var(--t-h1); letter-spacing: var(--track-h); color: var(--nb-ink); text-box: trim-both cap alphabetic; }
   /* «← Мои уроки» — только в уроке; в кабинете и каталоге — плашка «Уроки · Словарь» */
   & .nb-appnav .nb-appnav-back { display: none; }
   & body:not(.home) .nb-appnav .nb-appnav-back { display: inline-flex; }
@@ -4001,7 +4060,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & body.home[data-calm-page="cabinet"]:not([data-cab-tab="lessons"]) .nb-new { display: none; }
   & body.home[data-calm-page="cabinet"] .nb-new::after {
     content: attr(data-drop); position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit;
-    font: var(--t-h2); color: var(--nb-on-lime); opacity: 0; pointer-events: none; transition: opacity .15s var(--nb-ease);
+    font: var(--t-h2); letter-spacing: var(--track-h); color: var(--nb-on-lime); opacity: 0; pointer-events: none; transition: opacity .15s var(--nb-ease);
   }
   & body.home[data-calm-page="cabinet"] .nb-new.is-dragging::after { opacity: 1; }
   & body.home[data-calm-page="cabinet"] .nb-new.is-dragging > * { visibility: hidden; }
@@ -4033,7 +4092,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & .nb-new-ready:not([hidden]) { display: grid; gap: var(--sp-text); justify-items: start; padding: var(--sp-group); }
   & .nb-new-ready p { margin: 0; }
   & .nb-new-ready-label, & .nb-ready-label { font: var(--t-lesson-2); color: var(--nb-ink-2); }
-  & .nb-new-ready-title { font: var(--t-h2); color: var(--nb-ink); }
+  & .nb-new-ready-title { font: var(--t-h2); letter-spacing: var(--track-h); color: var(--nb-ink); }
   & .nb-new-ready-meta, & .nb-ready-meta { font: var(--t-m); color: var(--nb-ink-2); }
   & .nb-new-ready-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-group) var(--sp-pair); margin-top: var(--sp-group); }
   & .nb-new-more { white-space: nowrap; }
@@ -4042,7 +4101,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & #lesson-composer .nb-card.is-ready > :not(.nb-ready, .composer-close) { display: none; }
   & #lesson-composer .nb-ready:not([hidden]) { display: grid; gap: 16px; justify-items: center; padding: 32px 0 0; }
   & #lesson-composer .nb-ready p { margin: 0; }
-  & #lesson-composer .nb-ready-title { margin: 0; font: 900 48px/1 var(--nb-disp); color: var(--nb-ink); text-wrap: balance; }
+  & #lesson-composer .nb-ready-title { margin: 0; font: var(--t-h2); letter-spacing: var(--track-h); color: var(--nb-ink); text-wrap: balance; }
   & #lesson-composer .nb-ready-open { height: 64px; margin-top: 16px; padding: 0 36px; font-size: 20px; }
   /* в поле список слов: строка под кнопками — сколько распознано и выход в словарь карточками */
   & .nb-new-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-group); margin: 0; padding: 0 var(--sp-group); font: var(--t-m); color: var(--nb-ink-2); }
@@ -4060,17 +4119,32 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   & body.home[data-calm-page="cabinet"][data-cab-tab="lessons"]:not([data-cab-first]) .nb-new:not(.is-building, .is-ready) + .desk-catalog:not([hidden]) {
     display: flex; width: max-content; margin: calc(var(--sp-text) - var(--hit)) 0 calc(-1 * var(--hit));
   }
-  /* «На сегодня» — дела на день перед уроками: повторить слова, исправить ошибки. Лайм тот же, что у полки «на сегодня» в словаре,
-     и главная кнопка на нем чернильная, как там; название слева, действия справа, как у поля нового урока над плашкой */
-  & body.home[data-calm-page="cabinet"] .today:not([hidden]) {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-text) var(--sp-block);
-    grid-column: 1 / -1; margin: 0 0 var(--sp-block); padding: var(--sp-block); border-radius: var(--r-l); background: var(--nb-lime); color: var(--nb-on-lime);
+  /* «На сегодня» — дела на день перед уроками: плитка на дело, цифра в полплитки. Лайм тот же, что у полки «на сегодня» в словаре;
+     ошибки — на белом красным карандашом, которым их правят в уроке. Нажимается вся плитка, стрелка в круге говорит, что это действие.
+     На компьютере плитки стоят в тех же колонках, что и тетради под ними */
+  & body.home[data-calm-page="cabinet"] .today:not([hidden]) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-group); margin: 0 0 var(--sp-block); }
+  & .today-tile { display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; align-items: center; gap: var(--sp-text) var(--sp-group); min-width: 0; padding: var(--sp-pair); border: 0; border-radius: var(--r-l); background: var(--nb-lime); color: var(--nb-on-lime); text-align: left; cursor: pointer; transition: scale .15s var(--nb-ease); }
+  /* цифра идет за шириной плитки: «20» и стрелка встают в строку и на 320 */
+  & .today-tile b { font: 800 semi-condensed clamp(52px, 53vw - 114px, 88px)/1 var(--nb-disp); letter-spacing: -.04em; text-box: trim-both cap alphabetic; }
+  & .today-tile span { grid-area: 2 / 1 / auto / -1; align-self: end; font: var(--t-l); }
+  & .today-tile i { grid-area: 1 / 2; display: grid; place-items: center; width: var(--b-m); height: var(--b-m); border-radius: 50%; background: var(--nb-ink); color: #fff; transition: background-color .2s var(--nb-ease), color .2s var(--nb-ease), translate .2s var(--nb-ease); }
+  & .today-tile svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  & #today-tasks { background: var(--nb-sheet); color: var(--nb-ink); }
+  & #today-tasks b { color: var(--nb-pencil); }
+  & #today-tasks i { background: var(--nb-plate); color: var(--nb-ink); }
+  @media (hover: hover) { & .today-tile:hover i, & #today-tasks:hover i { background: var(--nb-ink); color: #fff; translate: 3px 0; } }
+  & .today-tile:active { scale: .98; }
+  & .today-tile:focus-visible { outline: 2px solid var(--nb-ink); outline-offset: 2px; }
+  /* одно дело на телефоне и любые на компьютере — в строку: цифра, что сделать, стрелка */
+  @media (max-width: 800px) { & .today-tile:only-child { grid-template: auto / auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-pair); padding: var(--sp-text); } & .today-tile:only-child span { grid-area: 1 / 2; align-self: center; } & .today-tile:only-child i { grid-area: 1 / 3; } }
+  @media (min-width: 801px) {
+    & body.home[data-calm-page="cabinet"] .today:not([hidden]) { grid: auto / repeat(3, minmax(0, 1fr)); gap: var(--sp-block); }
+    & .today-tile { grid-template: auto / auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-pair); padding: var(--sp-block); }
+    & .today-tile span { grid-area: 1 / 2; align-self: center; }
+    & .today-tile i { grid-area: 1 / 3; }
   }
-  & .today h2 { margin: 0; font: var(--t-h2); letter-spacing: -.006em; color: inherit; text-box: trim-both cap alphabetic; }
-  & .today-acts { display: flex; flex-wrap: wrap; gap: var(--sp-group); }
-  & body[data-calm-page="cabinet"] .today .primary-btn { background: var(--nb-ink); color: #fff; box-shadow: none; }
-  & body[data-calm-page="cabinet"] .today .primary-btn:hover { background: var(--nb-deep); color: #fff; box-shadow: none; }
-  @media (max-width: 599px) { & .today-acts, & .today-acts > button { flex: 1 1 100%; } }
+  /* до 900 тетради во всю ширину: две плитки делят ее пополам, в трети подпись ложилась на стрелку */
+  @media (min-width: 801px) and (max-width: 900px) { & body.home[data-calm-page="cabinet"] .today:not([hidden]) { grid: auto / repeat(2, minmax(0, 1fr)); } }
   /* подпись к образцам — пара с сеткой: 16 до тетрадей (у сетки свои 32 сверху здесь не нужны) */
   & body[data-cab-first] .learny-empty { margin: 0 0 var(--sp-pair, 16px); font: var(--t-m); color: var(--nb-ink); }
   & body[data-cab-first] .learny-empty + #lesson-list { margin-top: 0; }
@@ -4118,6 +4192,8 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
     & body[data-calm-page="cabinet"] #lesson-list .lesson-card.lesson-card { height: 340px; }
   }
   & .nb-new-go, & .nb-new-attach { white-space: nowrap; }
+  /* самый узкий телефон: «Create my lesson» со стрелкой не помещалось в кнопку */
+  @media (max-width: 340px) { & .nb-new-attach ~ .nb-new-go { padding: 0 12px; font: var(--t-btn); } & .nb-new-attach ~ .nb-new-go span:last-child { display: none; } }
 }
 
 @keyframes otp-caret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
@@ -4512,7 +4588,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
       </div>
       <div class="how-list" id="how-list"></div>
     </div>
-    <section class="today" id="today" aria-labelledby="today-title" hidden></section>
+    <section class="today" id="today" hidden></section>
     <div class="lesson-list" id="lesson-list"></div>
     <div class="vocab-box" id="vocab-box"></div>
   </section>
@@ -4893,11 +4969,20 @@ const UI = {
   cardAgain:    { ru: "Не\u00a0помню", en: "Forgot" },
   cardHard:     { ru: "Сложно", en: "Hard" },
   cardGood:     { ru: "Помню", en: "Got it" },
+  cardModes:    { ru: "Как повторять", en: "How to review" },
+  cardQuick:    { ru: "Вспомнить", en: "Recall" },
+  cardWrite:    { ru: "Вписать", en: "Type" },
+  cardListen:   { ru: "На\u00a0слух", en: "Listen" },
+  cardInput:    { ru: "Ваш ответ по-английски", en: "Your answer in English" },
+  cardWrote:    { ru: x => `Вы\u00a0написали «${x}»`, en: x => `You wrote “${x}”` },
+  cardAlmost:   { ru: x => `Почти, вы\u00a0написали «${x}»`, en: x => `Almost, you wrote “${x}”` },
   cardsDone:    { ru: "На\u00a0сегодня все повторено. Возвращайтесь позже.", en: "All reviewed for today. Come back later." },
   cardsMore:    { ru: (n, left) => `Повторено ${n}, осталось ${left}`, en: (n, left) => `${n} done, ${left} to go` },
   rvClose:      { ru: "Закрыть повторение", en: "Close review" },
   tdTitle:      { ru: "На\u00a0сегодня", en: "For today" },
   tdWords:      { ru: n => `Повторить ${countRu(n, "слово", "слова", "слов")}`, en: n => `Review ${n} ${n === 1 ? "word" : "words"}` },
+  tdWordsDo:    { ru: "Повторить слова", en: "Review words" },
+  tdTasksDo:    { ru: "Исправить ошибки", en: "Fix mistakes" },
   tdTasks:      { ru: n => `Исправить ${countRu(n, "ошибку", "ошибки", "ошибок")}`, en: n => `Fix ${n} ${n === 1 ? "mistake" : "mistakes"}` },
   rvMin:        { ru: n => `через ${n} мин`, en: n => `in ${n} min` },
   rvKeySpace:   { ru: "Пробел", en: "Space" },
@@ -5121,6 +5206,9 @@ const UI = {
   askChipMore:  { ru: "Еще примеры", en: "More examples" },
   askChipFix:   { ru: "Исправь задание", en: "Fix this task" },
   askFixPh:     { ru: "Своими словами", en: "In your own words" },
+  askFixTwo:    { ru: "Подходят два ответа", en: "Two answers fit" },
+  askFixOdd:    { ru: "Звучит неестественно", en: "Sounds unnatural" },
+  askFixHard:   { ru: "Слишком сложно", en: "Too difficult" },
   askFixFail:   { ru: "Не\u00a0получилось переписать", en: "Couldn't rewrite it" },
   askWhyBetter: { ru: w => `Почему точнее «${w}»?`, en: w => `Why is "${w}" better?` },
   fixItemBtn:   { ru: "Исправить задание", en: "Fix this task" },
@@ -7966,19 +8054,22 @@ function lessonResumeText(steps, completion) {
   if (current) return current.total ? t("cardStageProgress", current.label, current.n, current.total) : current.label;
   return t(steps.some(s => s.key === "theory") ? "cardTheoryReview" : "cardOpen");
 }
-/* «На сегодня»: повторить слова и исправить ошибки (22 декабря 2026, Виктория о тетради «5 слов вернулись»: «звучит непонятно»,
-   «зачем тут тетрадь»). Тетрадь — это урок, а повторение — действие, поэтому здесь низкая плашка с кнопками: что сделать и сколько.
-   Число на кнопке — сколько карточек или заданий откроется. Начатое повторение продолжается с того же места. Делать нечего — плашки нет */
+/* «На сегодня»: повторить слова и исправить ошибки. Две плитки, каждая — одно дело: сколько (цифра в полплитки, как на полке словаря),
+   что сделать и стрелка. До 24 декабря 2026 число стояло внутри надписи на кнопке, и плашку приходилось читать, а не видеть
+   (рефы: BandUp «74 words», you're in; плашка с двумя кнопками рядом с ними проигрывала). Заголовка нет: «8. Повторить слова» понятно и так,
+   для экранного диктора раздел назван. Тетрадью повторение не делаем: тетрадь — это урок (Виктория, 22 декабря: «зачем тут тетрадь»).
+   Цифра — сколько карточек или заданий откроется. Начатое повторение продолжается с того же места. Делать нечего — плиток нет */
+const GO_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 function renderToday() {
   const box = $("#today");
   if (!box) return;
   const going = review && review.i && review.i < review.queue.length;
   const words = going ? review.queue.length - review.i : vocabGroups().today.length ? reviewQueue().length : 0;
   const tasks = reviewSummary().session;
-  const act = (id, text, main) => `<button type="button" class="${main ? "primary-btn" : "ghost-btn"}" id="${id}">${escH(text)}</button>`;
+  const tile = (id, n, name, text) => n ? `<button type="button" class="today-tile" id="${id}" aria-label="${escH(name)}"><b>${n}</b><span>${text}</span><i>${GO_SVG}</i></button>` : "";
   box.hidden = !words && !tasks;
-  box.innerHTML = box.hidden ? "" : `<h2 id="today-title">${t("tdTitle")}</h2>
-    <div class="today-acts">${words ? act("today-words", t("tdWords", words), true) : ""}${tasks ? act("today-tasks", t("tdTasks", tasks), !words) : ""}</div>`;
+  box.setAttribute("aria-label", t("tdTitle"));
+  box.innerHTML = tile("today-words", words, t("tdWords", words), t("tdWordsDo")) + tile("today-tasks", tasks, t("tdTasks", tasks), t("tdTasksDo"));
   $("#today-words")?.addEventListener("click", () => startReview());
   $("#today-tasks")?.addEventListener("click", () => openMistakeReview());
 }
@@ -9283,7 +9374,9 @@ const CLOSE_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 
 function startReview() {
   if (review && review.i < review.queue.length) {
     const ids = new Set(getVocab().map(v => v.id));
+    if (!ids.has(review.queue[review.i].id)) { review.shown = false; review.task = review.plan = null; }
     review.queue = review.queue.filter((v, i) => i < review.i || ids.has(v.id));
+    review.total = review.queue.length;
   }
   if (!review || review.i >= review.queue.length) {
     const queue = reviewQueue();
@@ -9293,11 +9386,16 @@ function startReview() {
   document.body.classList.add("rv-open");
   reviewBehind(true);
   $("#review-screen").innerHTML = "";
-  drawCard();
+  if (rvLib) return drawCard();
+  /* повторение открыли раньше, чем пришел модуль со сроками: ждем недолго, без него тоже можно */
+  const r = review;
+  Promise.race([rvLoad(), new Promise(done => setTimeout(done, 2000))]).then(() => { if (review === r && document.body.classList.contains("rv-open")) drawCard(); });
 }
 /* страница под экраном повторения не ловит ни Tab, ни скринридер */
 function reviewBehind(on) { $$("body > :is(header, main, footer)").forEach(el => { el.inert = on; }); }
 function closeReview(done) {
+  if (phraseAudio && $("#review-screen").contains(phraseAudio.button)) stopPhraseAudio();
+  if (review) review.plan = null;   // вернутся через час — сроки посчитаются заново
   $("#review-screen").hidden = true;
   document.body.classList.remove("rv-open");
   reviewBehind(false);
@@ -9306,57 +9404,114 @@ function closeReview(done) {
   (document.body.dataset.cabTab === "words" ? $("#vb-review") : $("#today-words") || $("#today-tasks"))?.focus();
 }
 /* когда слово вернется при каждой оценке: над кнопкой, как у Anki, чтобы выбор был осознанным */
-const rvWhen = ms => ms < VB_DAY ? t("rvMin", Math.round(ms / 60e3)) : vbWhen(ms);
+const rvWhen = ms => ms < VB_DAY / 24 ? t("rvMin", Math.max(1, Math.round(ms / 60e3))) : vbWhen(ms);
 function rvNextBox(v, g) { const b = v.box || 0; return g === "again" ? 0 : g === "good" ? Math.min(5, b + 1) : b; }
+/* сроки считает FSRS, тот же модуль, что в читалке (vendor/cards.mjs, правится в shared/): интервал зависит от того, как дается
+   именно это слово. Модуль не загрузился — слово идет по прежним шести шагам, повторять можно и так */
+let rvLib = null, rvLoading = null;
+const rvLoad = () => rvLoading ??= Promise.all([import("./vendor/ts-fsrs.mjs"), import("./vendor/cards.mjs")])
+  .then(([lib, cards]) => { const inst = cards.engine(lib); rvLib = { ...cards, plan: (v, now) => cards.plan(lib, inst, v, now) }; })
+  .catch(() => { rvLoading = null; });
+setTimeout(rvLoad, 1500);
+function rvPlan(v, now = Date.now()) {
+  if (rvLib) return rvLib.plan(v, now);
+  return Object.fromEntries(["again", "hard", "good"].map(g => { const box = rvNextBox(v, g); return [g, { box, due: now + VINT[box], reps: (v.reps || 0) + 1 }]; }));
+}
+/* три способа повторять (26 декабря 2026, из читалки): вспомнить и оценить себя, вписать слово по переводу, вписать услышанное.
+   Выбор общий для всех карточек и запоминается */
+const RV_MODES = ["quick", "write", "listen"], RV_MODE_KEY = "et-review-mode-v1";
+const rvMode = () => rvLib && RV_MODES.includes(lsGet(RV_MODE_KEY)) ? lsGet(RV_MODE_KEY) : "quick";
+/* как спросить это слово. gap — слово в его фразе: [до, слово, после]. Без перевода вписывать не по чему, поэтому карточка обычная */
+function rvTask(v) {
+  const mode = rvMode(), gap = mode === "quick" ? null : rvLib.findWord(v.sentence, v.form, v.word);
+  if (mode === "listen") return { kind: "listen", gap, say: gap ? v.sentence : v.word };
+  if (mode === "write" && v.translation_ru) return { kind: "write", gap };
+  /* обратная карточка (23 декабря 2026): со второй полки слово спрашивается с русского, как у Anki и Reword, — узнавать
+     слово уже получается, теперь его надо вспомнить самому. Фраза в вопросе выдала бы слово, поэтому она уходит в ответ.
+     Первая же удачная оценка FSRS может увести слово дальше трех дней, поэтому нужны и два повторения */
+  return { kind: (v.box || 0) >= 2 && (v.reps || 0) >= 2 && v.translation_ru ? "back" : "front" };
+}
+const rvRu = v => `<div class="fc-word fc-ru${v.translation_ru.length > 18 ? " fc-long" : ""}" lang="ru">${escH(v.translation_ru)}</div>`;
+const rvPos = v => v.pos ? `<div class="fc-mean">${escH(v.pos)}</div>` : "";
+const rvSent = v => v.sentence ? `<div class="fc-sent" lang="en">${markWord(v.sentence, v.form, v.word)}</div>` : "";
+function rvQuestion(v, task) {
+  const phrase = v.kind === "phrase", { kind, gap } = task;
+  if (kind === "back") return rvRu(v) + rvPos(v);
+  if (kind === "front") return (phrase ? `<div class="fc-word fc-phrase"><span lang="en">${escH(v.word)}</span>${phraseAudioButton()}</div>
+      <div class="tr-say-status tr-hint" role="status"></div>` : `<div class="fc-word"><span lang="en">${escH(v.word)}</span>${wordAudioButton("fc-say")}</div>`) + rvPos(v) + rvSent(v);
+  const size = Math.max(6, Math.min(24, (gap ? gap[1] : v.word).length + 2));
+  const input = `<span class="rv-gap"><input id="rv-in" style="width:${size}ch" lang="en" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="120" aria-label="${t("cardInput")}"></span>`;
+  return (kind === "listen" ? `<div class="rv-listen">${phraseAudioButton()}<div class="tr-say-status tr-hint" role="status"></div></div>` : rvRu(v) + (gap ? "" : rvPos(v)))
+    + `<form class="rv-form" lang="en">${gap ? escH(gap[0]) + input + escH(gap[2]) : input}</form>`;
+}
+function rvAnswer(v, task, answer) {
+  const phrase = v.kind === "phrase", mean = v.meaning_en ? `<div class="fc-mean" lang="en">${escH(v.meaning_en)}</div>` : "";
+  const ru = `<div class="fc-tr">${v.translation_ru ? escH(v.translation_ru) : `<button type="button" class="link-btn" id="fc-find">${t("wdFindTr")}</button>`}</div>`;
+  const en = `<div class="fc-word fc-ans${phrase ? " fc-phrase" : ""}"><span lang="en">${escH(v.word)}</span>${phrase ? phraseAudioButton() : wordAudioButton("fc-say")}</div>
+      ${phrase ? `<div class="tr-say-status tr-hint" role="status"></div>` : ""}`;
+  if (task.kind === "front") return ru + mean;
+  if (task.kind === "back") return en + mean + rvSent(v);
+  const said = answer?.ok === "ok" ? t("verdictGood") : answer?.text ? t(answer.ok === "almost" ? "cardAlmost" : "cardWrote", answer.text) : "";
+  return (said ? `<div class="rv-said ${answer.ok}">${escH(said)}</div>` : "") + en + (task.kind === "listen" ? ru : "") + mean + (task.gap ? "" : rvSent(v));
+}
+/* звук у слова, фразы и задания «На слух»: root — вопрос или ответ карточки */
+function rvBindSay(root, text, word) {
+  const say = root.querySelector(".tr-say");
+  if (say) say.onclick = () => togglePhraseAudio(say, text, root.querySelector(".tr-say-status"));
+  const one = root.querySelector("#fc-say");
+  if (one) one.onclick = () => speakWord(word);
+}
 function drawCard() {
   const r = review, v = r?.queue[r.i], scr = $("#review-screen");
   if (!v) { closeReview(true); const left = dueWords().length; if (left || S.view !== "home" || document.body.dataset.cabTab !== "words") toast(left ? t("cardsMore", r.total, left) : t("cardsDone"), 2800); return; }
-  const phrase = v.kind === "phrase";
   const cur = getVocab().find(x => x.id === v.id) || v;
-  /* обратная карточка (23 декабря 2026): со второй полки слово спрашивается с русского, как у Anki и Reword, — узнавать
-     слово уже получается, теперь его надо вспомнить самому. Фраза в вопросе выдала бы слово, поэтому она уходит в ответ */
-  const back = (cur.box || 0) >= 2 && !!cur.translation_ru;
-  const grade = (g, cls, key) => `<div class="rv-g"><small>${rvWhen(VINT[rvNextBox(cur, g)])}</small><button class="${cls}" data-g="${g}" title="${key}">${t(g === "again" ? "cardAgain" : g === "hard" ? "cardHard" : "cardGood")}</button></div>`;
+  if (!r.task) { r.task = rvTask({ ...v, box: cur.box, reps: cur.reps }); r.answer = null; }
+  const task = r.task, typed = task.kind === "write" || task.kind === "listen";
+  if (r.shown) r.plan ??= rvPlan(cur);
+  /* вписанный ответ уже показал, помнит ли человек слово: лаймовой становится оценка, которая ему соответствует; выбрать можно любую */
+  const best = !typed ? "good" : { ok: "good", almost: "hard" }[r.answer?.ok] || "again";
+  const grade = (g, key) => `<div class="rv-g"><small>${rvWhen(r.plan[g].due - Date.now())}</small><button class="${g === best ? "primary-btn" : "ghost-btn"}" data-g="${g}" title="${g === best ? `${key}, ${t("rvKeySpace")}` : key}">${t(g === "again" ? "cardAgain" : g === "hard" ? "cardHard" : "cardGood")}</button></div>`;
   scr.setAttribute("aria-label", t("wrTitle"));
   if (!scr.querySelector(".rv-card")) {
-    scr.innerHTML = `<div class="rv-top"><button class="rv-close" id="rv-close" aria-label="${t("rvClose")}" title="Esc">${CLOSE_SVG}</button><div class="rv-strip" aria-hidden="true"></div><div class="rv-count"></div></div>
+    scr.innerHTML = `<div class="rv-head"><div class="rv-top"><button class="rv-close" id="rv-close" aria-label="${t("rvClose")}" title="Esc">${CLOSE_SVG}</button><div class="rv-strip" aria-hidden="true"></div><div class="rv-count"></div></div>
+      ${rvLib ? `<div class="seg rv-modes" role="group" aria-label="${t("cardModes")}">${RV_MODES.map(m => `<button type="button" data-rvm="${m}">${t({ quick: "cardQuick", write: "cardWrite", listen: "cardListen" }[m])}</button>`).join("")}</div>` : ""}</div>
       <div class="rv-card"></div>
       <div class="rv-acts"></div>`;
     scr.querySelector("#rv-close").onclick = () => closeReview(false);
+    scr.querySelectorAll("[data-rvm]").forEach(b => b.onclick = () => {
+      if (b.dataset.rvm === rvMode()) return;
+      lsSet(RV_MODE_KEY, b.dataset.rvm);
+      if (!review.shown) review.task = null;   // ответ уже открыт: эту карточку дооценивают как есть, новый способ со следующей
+      drawCard();
+    });
   }
-  const card = scr.querySelector(".rv-card"), acts = scr.querySelector(".rv-acts"), n = String(r.i);
+  const card = scr.querySelector(".rv-card"), acts = scr.querySelector(".rv-acts"), n = `${r.i} ${task.kind}`;
+  scr.querySelectorAll("[data-rvm]").forEach(b => b.setAttribute("aria-pressed", b.dataset.rvm === rvMode()));
   scr.querySelector(".rv-count").textContent = `${r.i + 1} / ${r.total}`;
   /* сегменты те же, что у вопросов урока: вспомнили (и с трудом) — зеленый, не помню — красный */
   scr.querySelector(".rv-strip").innerHTML = Array.from({ length: r.total }, (_, n) => `<i class="${n === r.i ? "now" : r.marks?.[n] || ""}"></i>`).join("");
   scr.hidden = false;
-  /* вопрос (слово, часть речи, фраза) рисуется один раз на карточку и при показе перевода не двигается; ответ появляется под ним */
+  /* вопрос рисуется один раз на карточку и при показе ответа не двигается; ответ появляется под ним */
   if (card.dataset.n !== n) {
     card.dataset.n = n;
-    card.innerHTML = back ? `<div class="rv-q"><div class="fc-word fc-ru${v.translation_ru.length > 18 ? " fc-long" : ""}" lang="ru">${escH(v.translation_ru)}</div>
-      ${v.pos ? `<div class="fc-mean">${escH(v.pos)}</div>` : ""}</div>
-      <div class="rv-a" aria-live="polite"></div>` : `<div class="rv-q">${phrase ? `<div class="fc-word fc-phrase"><span lang="en">${escH(v.word)}</span>${phraseAudioButton()}</div>
-        <div class="tr-say-status tr-hint" role="status"></div>` : `<div class="fc-word"><span lang="en">${escH(v.word)}</span>${wordAudioButton("fc-say")}</div>`}
-      ${v.pos ? `<div class="fc-mean">${escH(v.pos)}</div>` : ""}
-      ${v.sentence ? `<div class="fc-sent" lang="en">${markWord(v.sentence, v.form, v.word)}</div>` : ""}</div>
-      <div class="rv-a" aria-live="polite"></div>`;
+    if (phraseAudio && card.contains(phraseAudio.button)) stopPhraseAudio();
+    card.innerHTML = `<div class="rv-q">${rvQuestion(v, task)}</div><div class="rv-a" aria-live="polite"></div>`;
     scr.scrollTop = 0;
-    if (back) { /* вопрос по-русски: звук только у ответа */ } else if (phrase) {
-      const say = card.querySelector(".tr-say");
-      say.onclick = () => togglePhraseAudio(say, v.word, card.querySelector(".tr-say-status"));
-    } else card.querySelector("#fc-say").onclick = () => speakWord(v.word);
+    const q = card.querySelector(".rv-q"), form = q.querySelector(".rv-form");
+    rvBindSay(q, task.say || v.word, v.word);
+    if (form) {
+      form.onsubmit = e => { e.preventDefault(); rvCheck(); };
+      form.onclick = () => form.querySelector("input")?.focus();   // поле узкое: нажать можно в любое место фразы
+    }
+    if (task.kind === "listen" && !r.shown) q.querySelector(".tr-say").click();
   }
   if (r.shown) {
-    const ans = card.querySelector(".rv-a");
-    ans.innerHTML = back ? `<div class="fc-word fc-ans${phrase ? " fc-phrase" : ""}"><span lang="en">${escH(v.word)}</span>${phrase ? phraseAudioButton() : wordAudioButton("fc-say")}</div>
-        ${phrase ? `<div class="tr-say-status tr-hint" role="status"></div>` : ""}
-        ${v.meaning_en ? `<div class="fc-mean" lang="en">${escH(v.meaning_en)}</div>` : ""}
-        ${v.sentence ? `<div class="fc-sent" lang="en">${markWord(v.sentence, v.form, v.word)}</div>` : ""}`
-      : `<div class="fc-tr">${v.translation_ru ? escH(v.translation_ru) : `<button type="button" class="link-btn" id="fc-find">${t("wdFindTr")}</button>`}</div>${v.meaning_en ? `<div class="fc-mean" lang="en">${escH(v.meaning_en)}</div>` : ""}`;
-    if (back) {
-      const say = ans.querySelector(".tr-say");
-      if (say) say.onclick = () => togglePhraseAudio(say, v.word, ans.querySelector(".tr-say-status"));
-      else ans.querySelector("#fc-say").onclick = () => speakWord(v.word);
-    }
+    const ans = card.querySelector(".rv-a"), hole = card.querySelector(".rv-gap");
+    /* слово встает в свою фразу; без фразы на месте поля сразу стоит ответ, второй раз его не повторяем */
+    if (hole && task.gap) { hole.textContent = task.gap[1]; hole.classList.add("done"); }
+    else if (hole) hole.closest("form").hidden = true;
+    ans.innerHTML = rvAnswer(v, task, r.answer);
+    rvBindSay(ans, v.word, v.word);
     const find = ans.querySelector("#fc-find");
     if (find) find.onclick = async () => {
       find.disabled = true; find.textContent = t("wdFinding");
@@ -9366,35 +9521,48 @@ function drawCard() {
       find.disabled = false; find.textContent = t("wdFindTr"); toast(t("wdFindFail"));
     };
   }
-  acts.innerHTML = r.shown ? grade("again", "ghost-btn", "1") + grade("hard", "ghost-btn", "2") + grade("good", "primary-btn", `3, ${t("rvKeySpace")}`)
-    : `<button class="primary-btn" id="fc-show" title="${t("rvKeySpace")}">${t(back ? "cardShowWord" : "cardShow")}</button>`;
-  const show = acts.querySelector("#fc-show");
-  if (show) show.onclick = () => { r.shown = true; drawCard(); };
+  acts.innerHTML = r.shown ? grade("again", "1") + grade("hard", "2") + grade("good", "3")
+    : typed ? `<button class="ghost-btn" id="rv-idk">${t("idkBtn")}</button><button class="primary-btn" id="rv-check" title="Enter">${t("checkBtn")}</button>`
+    : `<button class="primary-btn" id="fc-show" title="${t("rvKeySpace")}">${t(task.kind === "back" ? "cardShowWord" : "cardShow")}</button>`;
+  const on = (sel, fn) => { const b = acts.querySelector(sel); if (b) b.onclick = fn; };
+  on("#fc-show", () => { r.shown = true; drawCard(); });
+  on("#rv-check", rvCheck);
+  on("#rv-idk", () => { r.answer = { ok: "no", text: "" }; r.shown = true; drawCard(); });
   acts.querySelectorAll("[data-g]").forEach(b => b.onclick = () => gradeWord(v, b.dataset.g));
-  acts.querySelector("#fc-show, [data-g=good]")?.focus({ preventScroll: true });
+  if (r.shown) card.querySelector(".rv-a").scrollIntoView({ block: "nearest" });   // низкий телефон: ответ не остается под краем
+  /* на телефоне клавиатура сама не выезжает, пока человек не коснулся поля; дальше остается под рукой */
+  if (typed && !r.shown) { if (r.typing || matchMedia("(pointer: fine)").matches) card.querySelector("#rv-in").focus({ preventScroll: true }); }
+  else acts.querySelector(`#fc-show, [data-g=${best}]`)?.focus({ preventScroll: true });
+}
+function rvCheck() {
+  const r = review, v = r?.queue[r.i], input = $("#rv-in");
+  if (!v || !input || r.shown) return;
+  if (!rvLib.normAns(input.value)) { input.focus(); return; }
+  r.typing = document.activeElement === input;
+  r.answer = { text: input.value.trim(), ok: rvLib.judge(input.value, r.task.gap ? r.task.gap[1] : v.word, v.word) };
+  r.shown = true;
+  drawCard();
 }
 function gradeWord(v, g) {
   if (!review) return;   // второе быстрое нажатие на последней карточке приходит, когда повторение уже закрыто
   const all = getVocab(), it = all.find(x => x.id === v.id);
   if (it) {
-    it.box = rvNextBox(it, g);
-    it.reps = (it.reps || 0) + 1;
-    it.due = Date.now() + VINT[it.box || 0];
-    it.updatedAt = Date.now();
+    Object.assign(it, (review.plan || rvPlan(it))[g], { updatedAt: Date.now() });
     setVocab(all);
   }
   (review.marks ??= [])[review.i] = g === "again" ? "bad" : "ok";
-  review.i++; review.shown = false;
+  review.i++; review.shown = false; review.task = review.plan = null;
   drawCard();
 }
-/* клавиши повторения, как у Anki: пробел или Enter показывают перевод и ставят «Помню», 1–3 — оценки, Esc закрывает */
+/* клавиши повторения, как у Anki: пробел или Enter показывают перевод и ставят главную оценку, 1–3 — оценки, Esc закрывает */
 document.addEventListener("keydown", e => {
   const scr = $("#review-screen");
-  if (scr.hidden || e.target.matches?.("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (scr.hidden || e.target.matches?.("input, textarea") && !(e.key === "Escape" && scr.contains(e.target)) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.repeat && (e.key === " " || e.key === "Enter")) { e.preventDefault(); return; }   // Enter держали на «Проверить»: оценку он не ставит
   const hit = sel => { const b = scr.querySelector(sel); if (b) { e.preventDefault(); b.click(); } };
   const onBtn = e.target.matches?.("button") && scr.contains(e.target);
   if (e.key === "Escape") { e.stopPropagation(); closeReview(false); }
-  else if (e.key === " " || e.key === "Enter") { if (!onBtn) hit(review?.shown ? "[data-g=good]" : "#fc-show"); }
+  else if (e.key === " " || e.key === "Enter") { if (!onBtn) hit(review?.shown ? ".rv-g .primary-btn" : "#fc-show"); }
   else if (e.key === "1") hit("[data-g=again]");
   else if (e.key === "2") hit("[data-g=hard]");
   else if (e.key === "3") hit("[data-g=good]");
@@ -9950,7 +10118,7 @@ function wireDrill(i) {
     const mine = state ? (p.lastInput?.[i] || "") : "";
     askTeacher(`Lesson: "${l.title}". Gap-fill sentence: "${stripTags(q.s[0])}___${stripTags(q.s[1])}"${q.verb ? ` (cue: ${q.verb})` : ""}.
 Correct answer: "${q.a[0]}"${q.also?.length ? `; also accepted: ${q.also.join(", ")}` : ""}.${mine ? ` The learner wrote: "${mine}".` : ""}
-Official explanation: ${stripTags(plainEn(q.why))}`, mine && mine !== q.a[0] ? mine : "", $("#drill-ask").dataset.q);
+Official explanation: ${stripTags(plainEn(q.why))}`, mine && mine !== q.a[0] ? mine : "", $("#drill-ask").dataset.q, aboutWord(q.s[0], q.a[0], q.s[1]));
   });
   $("#skip-btn")?.addEventListener("click", () => { p.i = drillStep(p, items, i, 1); if (p.i >= items.length) delete p.redo; save(); renderDrill(); });
   /* «Не знаю» (29 ноября 2026, Виктория: «не скип, а не знаю, чтобы сразу увидеть разбор»): пропуск уводил дальше без ответа,
@@ -10055,18 +10223,53 @@ function showFeedback(i, raw) {
    что не так, просьбу пишут в ту же строку, предложенная версия приходит ответом с кнопкой «Применить» */
 const SEND_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5v-13M6 11.5l6-6 6 6"/></svg>`;
 const askThreads = new Map();
-function askTeacher(context, ownAnswer, firstQ = "") {
+/* строка задания над разговором, на месте заголовка: окно закрывает задание, а ответ на него ссылается. Верное слово чернилами, остальное серым.
+   Заголовка «Вопрос по заданию» нет (24 декабря 2026, реф — лист с разговором на Are.na): он был крупнее ответа, ради которого окно открывают */
+const aboutWord = (before, word, after = "") => `${escH(stripTags(before))}<b>${escH(stripTags(word))}</b>${escH(stripTags(after))}`;
+// мини-диалог целиком в строку не встает: берем предложение, где ошибка
+function aboutGap(q, k) {
+  const fill = s => s.replace(/\{(\d+)\}/g, (_, n) => q.gaps[n - 1].a), at = `{${k + 1}}`;
+  const part = String(q.s).replace(/([.!?])\s+/g, "$1<br>").split("<br>").find(x => x.includes(at)) || at;
+  const [before, after] = part.replace(/^[A-Z]:\s+/, "").split(at);
+  return aboutWord(fill(before), q.gaps[k].a, fill(after));
+}
+function aboutAnswer(task, word) {
+  const [before, ...after] = task.split(/_{2,}/);
+  return after.length ? aboutWord(before, word, after.join("")) : aboutWord(task.replace(/[.\s]+$/, "") + "\u00a0— ", word);
+}
+/* Ответ: суть первой фразой и крупнее всего в окне, пояснение обычным текстом, примеры — английская строка и перевод под ней.
+   Раньше пять фраз шли одним абзацем вперемешку с примерами, и ответ приходилось вычитывать. say — тот же ответ словами, для продолжения разговора */
+function askAnswer(r) {
+  const tidy = s => safe(s || "").replace(/^(?:\s|<br>)+|(?:\s|<br>)+$/g, ""), text = tidy(typeof r === "string" ? r : r?.answer);
+  const list = arr(r?.examples).map(x => ({ en: tidy(typeof x === "string" ? x : x?.en), ru: tidy(x?.ru) })).filter(x => x.en).slice(0, 4);
+  if (!text && !list.length) return {};
+  const whole = s => (s.match(/<[bi]>/g) || []).length === (s.match(/<\/[bi]>/g) || []).length;   // фразу не режем посреди выделения
+  let lead = text, rest = "";
+  for (const m of text.matchAll(/[.!?…][»”"]?(?:\s+|<br>)|<br>/g)) {
+    const head = text.slice(0, m.index + m[0].replace(/<br>|\s+$/g, "").length);
+    if (stripTags(head).length > 12 && whole(head)) { lead = head; rest = text.slice(m.index + m[0].length); break; }
+  }
+  const big = stripTags(lead).length <= 100;   // длинная первая фраза крупным не читается
+  if (list.length) { lead = lead.replace(/<\/?b>/g, ""); rest = rest.replace(/<\/?b>/g, ""); }   // маркер — только у слова в примерах: четыре желтых пятна подряд спорили с сутью
+  const bare = s => s.replace(/\.$/, "");   // точка в конце ответа не нужна, как и в остальных коротких строках
+  return {
+    a: (lead ? `<p${big ? ' class="aq-lead"' : ""}>${rest ? lead : bare(lead)}</p>` : "") + (rest ? `<p>${bare(rest)}</p>` : "")
+      + (list.length ? `<ul class="aq-ex">${list.map(x => `<li><span lang="en">${x.en}</span>${x.ru ? `<small>${bare(x.ru)}</small>` : ""}</li>`).join("")}</ul>` : ""),
+    say: stripTags([text, ...list.map(x => x.en + (x.ru ? ` — ${x.ru}` : ""))].filter(Boolean).join(" ")) };
+}
+function askTeacher(context, ownAnswer, firstQ = "", about = "") {
   const thread = askThreads.get(context) || [];
   askThreads.set(context, thread);
   const ready = [ownAnswer ? t("askChipWhy", ownAnswer) : "", t("askChipSimple"), t("askChipMore")].filter(Boolean);
   const target = fixTarget(), edited = !!target && !!overrides[lesson().id]?.[target[1]];   // [вид, путь к заданию, чем перерисовать]
   if (thread.at(-1)?.start) thread.pop();   // правку начали и закрыли окно: заново о ней не спрашиваем
-  openSheet(`<h3>${t("askTitle")}</h3>
-    <div class="aq-log"><div class="aq-thread" id="aq-thread" role="log"></div><div class="ex-chips" id="aq-chips"></div></div>
+  openSheet(`<h3 class="learny-visually-hidden">${t("askTitle")}</h3>
+    <p class="aq-about" lang="en">${about}</p>
+    <div class="aq-log"><div class="aq-thread" id="aq-thread" role="log"></div><div class="ex-chips" id="aq-chips"></div><div class="aq-tail"></div></div>
     <form class="aq-bar"><textarea id="aq-text" rows="1" enterkeyhint="send" aria-label="${t("askPh")}" placeholder="${t("askPh")}"></textarea><button type="submit" class="aq-go" aria-label="${t("askSend")}">${SEND_SVG}</button></form>`, el => {
     const log = el.querySelector(".aq-log"), box = el.querySelector("#aq-thread"), chips = el.querySelector("#aq-chips"), field = el.querySelector("#aq-text"), go = el.querySelector(".aq-go");
     const waiting = () => thread.some(m => !m.a && !m.failed), fixing = () => !!thread.at(-1)?.fix;
-    let live = false; // пока окно открывается, у него своя анимация: рост и прокрутка включаются после
+    let live = false; // пока окно открывается, у него своя анимация: плавная прокрутка включается после
     // следующий вопрос можно набирать, пока идет ответ: поле открыто, стрелка ждет. Поле растет вместе с текстом
     const sync = () => {
       go.disabled = waiting() || !field.value.trim();
@@ -10074,7 +10277,7 @@ function askTeacher(context, ownAnswer, firstQ = "") {
     };
     const paint = () => {
       if (!box.isConnected) return;
-      const from = log.offsetHeight, last = thread.at(-1);
+      const last = thread.at(-1);
       thread.forEach((m, n) => {
         let pair = box.children[n];
         if (!pair) {
@@ -10090,19 +10293,25 @@ function askTeacher(context, ownAnswer, firstQ = "") {
       });
       // готовый вопрос закончен, поэтому уходит сразу; заданный второй раз не предлагаем. Когда предложена правка, решают только о ней
       const chip = (a, text) => `<button type="button" data-a="${a}">${escH(text)}</button>`;
-      const left = !last || (last.a && !last.next) ? [...ready.filter(c => !thread.some(m => m.q === c)).map(c => chip("ask", c)),
-        ...(target && !fixing() ? [chip("fix", t("askChipFix"))] : []), ...(last?.start && edited ? [chip("revert", t("fixRevert"))] : [])] : [];
+      const spare = (a, list) => list.filter(c => !thread.some(m => m.q === c)).map(c => chip(a, c));
+      // спросили «Что здесь не так?» — варианты отвечают на этот вопрос, а не возвращают к объяснениям
+      const left = last && (!last.a || last.next) ? [] : fixing() ? [...spare("why", [t("askFixTwo"), t("askFixOdd"), t("askFixHard")]), ...(last.start && edited ? [chip("revert", t("fixRevert"))] : [])]
+        : [...spare("ask", ready), ...(target ? [chip("fix", t("askChipFix"))] : [])];
       chips.hidden = !left.length;
       chips.innerHTML = left.join("");
       field.placeholder = t(fixing() ? "askFixPh" : "askPh");
       go.setAttribute("aria-label", t(fixing() ? "fixBtn" : "askSend"));
       sync();
-      // окно растет плавно: ответ приходит через несколько секунд, и поле под ним не должно прыгать
-      const to = log.offsetHeight;
-      if (live && from !== to && !matchMedia("(prefers-reduced-motion: reduce)").matches) log.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 240, easing: "cubic-bezier(.2,0,0,1)" });
     };
-    // длинный разговор листается так, чтобы новый вопрос встал наверх, а ответ читался под ним с первой строки
-    const toLast = smooth => { const last = box.lastElementChild; if (last) log.scrollTo({ top: last.offsetTop - log.offsetTop - 16, behavior: smooth ? "smooth" : "auto" }); };
+    /* высота окна не меняется, пока идет разговор: ответ приходит через несколько секунд, и ничего под пальцем не сдвигается.
+       Новый вопрос сразу встает наверх, ответ пишется под ним: под разговором держим пустое место, пока ответ его не занял */
+    const tail = log.querySelector(".aq-tail");
+    const toLast = smooth => {
+      const last = box.lastElementChild, end = chips.hidden ? box : chips;
+      if (!last) return;
+      tail.style.height = box.children.length > 1 ? Math.max(0, log.clientHeight - 32 - (end.offsetTop + end.offsetHeight - last.offsetTop)) + "px" : "";
+      log.scrollTo({ top: last.offsetTop - log.offsetTop - 16, behavior: smooth ? "smooth" : "auto" });
+    };
     // окно могли закрыть и открыть снова, пока ИИ думал: ответ показывает то, что открыто сейчас
     thread.show = () => { paint(); toLast(live); };
     const run = async m => {
@@ -10115,16 +10324,18 @@ function askTeacher(context, ownAnswer, firstQ = "") {
           const asks = thread.slice(0, thread.indexOf(m) + 1), from = asks.findLastIndex(x => x.start);
           const { next, diff } = await rewriteItem(ai, target[0], target[1], asks.slice(from + 1).filter(x => x.fix).map(x => x.q).join("\n"));
           if (diff) m.next = next;
-          m.a = diff ? `<div class="fx-diff">${diff}</div>` : t("fixNoChange");
+          m.a = diff ? `<div class="fx-diff">${diff}</div>` : `<p>${t("fixNoChange")}</p>`;
           return thread.show();
         }
-        const history = thread.slice(0, thread.indexOf(m)).filter(x => x.a && !x.fix).map(x => `Learner: ${x.q}\nTeacher: ${stripTags(x.a)}`).join("\n");
+        const history = thread.slice(0, thread.indexOf(m)).filter(x => x.a && !x.fix).map(x => `Learner: ${x.q}\nTeacher: ${x.say}`).join("\n");
         const r = await ai.json(`You are a friendly English teacher for a Russian-speaking learner (level B1–B2). The learner is doing this exercise:
 ${context}
 ${history ? `\nConversation so far:\n${history}\n` : ""}
 Learner's question: "${m.q}"
-Answer concisely (at most 5 short sentences), concretely, in the language of the question (Russian unless the learner writes in English). Put English examples in <i></i>. Use only <b>, <i> and <br> tags. Reply with ONLY one JSON object: {"answer": "your answer"}`, { quick: true });
-        m.a = safe(r?.answer || "");
+Answer in the language of the question (Russian unless the learner writes in English), concretely and briefly. Reply with ONLY one JSON object: {"answer": "...", "examples": [{"en": "...", "ru": "..."}]}
+"answer": the point first, in one short sentence of at most 10 words; add one or two more short sentences only if they are needed. No examples here.
+"examples": two short English sentences that show the difference (three when the learner asks for examples, none when they would not help); put the form in question in <b></b>; "ru" is the Russian translation, leave it out when you answer in English. No other tags.`, { quick: true });
+        Object.assign(m, askAnswer(r));
         if (!m.a) throw new Error("empty");
       } catch(e) { m.failed = AI_SHORT_ERRORS[e?.code] ? t(AI_SHORT_ERRORS[e.code]) : t(m.fix ? "askFixFail" : "askFail"); }
       thread.show();
@@ -10143,9 +10354,10 @@ Answer concisely (at most 5 short sentences), concretely, in the language of the
       const b = e.target.closest("button");
       if (!b) return;
       if (b.dataset.a === "revert") { revertOverride(lesson().id, target[1]); return leave("fixReverted"); }
-      if (b.dataset.a !== "fix") return send(b.textContent);
-      thread.push({ q: b.textContent, a: `${edited ? t("fixEdited") + ". " : ""}${t("fixSheetTitle")}`, fix: true, start: true });
-      thread.show(); field.focus();
+      if (b.dataset.a !== "fix") return send(b.textContent, b.dataset.a === "why");
+      thread.push({ q: b.textContent, a: `<p class="aq-lead">${t("fixSheetTitle")}</p>${edited ? `<p>${t("fixEdited")}</p>` : ""}`, fix: true, start: true });
+      thread.show();
+      if (matchMedia("(hover: hover)").matches) field.focus();   // на телефоне клавиатура закрыла бы варианты, а они быстрее набора
     });
     box.addEventListener("click", e => {
       const b = e.target.closest("[data-a]"), m = b && thread[[...box.children].indexOf(b.closest(".aq-pair"))];
@@ -10434,7 +10646,7 @@ function renderCloze(M, items, p) {
   $("#match-ask")?.addEventListener("click", () => {
     const mine = U.picks.filter(Boolean).length === gaps.length ? clozeText(q, U.picks) : "";
     askTeacher(`Lesson: "${lesson().title}". A mini-story where the learner chooses the right verb form for each gap: "${clozeText(q, [])}".
-Correct choices in order: ${gaps.map((g, k) => `${k + 1}) ${g.a} (other option: ${g.options.filter(o => o !== g.a).join(", ")})`).join("; ")}.${mine ? ` The learner's version: "${mine}".` : ""}`, "", $("#match-ask").dataset.q);
+Correct choices in order: ${gaps.map((g, k) => `${k + 1}) ${g.a} (other option: ${g.options.filter(o => o !== g.a).join(", ")})`).join("; ")}.${mine ? ` The learner's version: "${mine}".` : ""}`, "", $("#match-ask").dataset.q, aboutGap(q, Math.max(0, slip)));
   });
 }
 function renderMatch() {
@@ -10499,7 +10711,7 @@ function renderMatch() {
     const mine = done && chosen ? label(chosen) : "";
     askTeacher(`Lesson: "${lesson().title}". Question: "${stripTags(L(q.s))}"
 Options: ${opts.map(m => label(m.key)).join(" / ")}. Correct: "${label(q.a)}".${mine ? ` The learner chose: "${mine}".` : ""}
-${q.why ? `Official explanation: ${stripTags(plainEn(q.why))}` : ""}`, mine && chosen !== q.a ? mine : "", $("#match-ask").dataset.q);
+${q.why ? `Official explanation: ${stripTags(plainEn(q.why))}` : ""}`, mine && chosen !== q.a ? mine : "", $("#match-ask").dataset.q, aboutAnswer(L(q.s), label(q.a)));
   });
 }
 
@@ -10668,7 +10880,7 @@ function renderSpeak() {
   const main = (id, label, more = "") => `<button class="primary-btn" id="${id}"${more}>${label}</button>`;
   const side = (id, label) => `<button class="ghost-btn" id="${id}">${label}</button>`;
   const skip = side("s-next", t("skipBtn")), cancel = side("s-cancel", t("speakCancel"));
-  const strip = live => `<div class="rec-live${live ? "" : " is-still"}">${live ? `<span class="rec-dot" role="img" aria-label="${t("speakRecording")}"></span>` : ""}<span class="rec-wave" aria-hidden="true">${"<i></i>".repeat(WAVE)}</span><span class="rec-time"><b>${mmss(speakUI.took)}</b>${live ? ` / ${mmss(timerSeconds())}` : ""}</span></div>`;
+  const strip = live => `<div class="rec-live${live ? "" : " is-still"}"><span class="rec-dot" ${live ? `role="img" aria-label="${t("speakRecording")}"` : 'aria-hidden="true"'}></span><span class="rec-time"><b>${mmss(speakUI.took)}</b>${live ? ` / ${mmss(timerSeconds())}` : ""}</span><span class="rec-wave" aria-hidden="true">${"<i></i>".repeat(WAVE)}</span></div>`;
   const draft = speakDraft(i), count = text => t("wordCount", (text.trim().match(/\S+/g) || []).length, range ? `${range[0]}–${range[1]}` : "");
   const field = mode === "typing" || (mode === "checking" && !voice) ? `<div class="sp-field${writing ? " is-long" : ""}">
       <textarea class="sp-text" id="sp-text" placeholder="${t("speakTextPh")}" aria-label="${t("speakTextPh")}"${q.starter ? ` data-start="${escT(plain(q.starter))}"` : ""} autocapitalize="sentences"${mode === "checking" ? " readonly" : ""}>${escT(draft)}</textarea>
@@ -10798,7 +11010,7 @@ function speakResultHTML(a) {
   /* порядок (29 ноября 2026, Виктория: «не вижу сразу, что я сказала»): сначала ваш ответ с пометками, потом вывод о нем.
      Вывод над ответом читался оценкой непонятно чего, а сам ответ уезжал за первый экран */
   return `<div class="sp-result">
-    <div class="sp-label sp-label-first">${t(a.mode === "voice" ? "speakSaid" : "speakWrote")}</div>
+    <div class="sp-label sp-label-first">${t(a.mode === "voice" ? "speakSaid" : "speakWrote")}${a.attempt > 1 ? ` <span class="sp-try">${t("speakTry", a.attempt)}</span>` : ""}</div>
     <p class="sp-said">${marked.html || "—"}</p>
     ${verdict}
     ${progress}
@@ -10817,7 +11029,7 @@ function speakResultHTML(a) {
 const sayBtn = text => `<button type="button" class="tr-say sp-say say" data-say="${escT(plain(text))}" aria-label="${t("trSay")}" title="${t("trSay")}">${phraseAudioIcon("play")}</button>`;
 function progressHTML(a, fixes) {
   const prev = a.prev?.fixes || [];
-  if (!a.prev || !prev.length) return a.attempt > 1 ? `<p class="sp-progress"><span class="sp-try">${t("speakTry", a.attempt)}</span></p>` : "";
+  if (!a.prev || !prev.length) return "";
   const now = String(a.check?.transcript || "").toLowerCase();
   const again = new Set(fixes.map(m => String(m.said).toLowerCase().trim()));
   const rows = prev.map(m => {
@@ -10826,7 +11038,7 @@ function progressHTML(a, fixes) {
   });
   const done = rows.filter(r => r.fixed).length;
   return `<div class="sp-progress">
-    <p><span class="sp-try">${t("speakTry", a.attempt)}</span> ${done === rows.length ? t("speakAllFixed") : t("speakFixedOf", done, rows.length)}</p>
+    <p>${done === rows.length ? t("speakAllFixed") : t("speakFixedOf", done, rows.length)}</p>
     ${done ? `<ul>${rows.filter(r => r.fixed).map(r => `<li class="is-fixed">✓ <span>${escT(r.better)}</span></li>`).join("")}</ul>` : ""}
   </div>`;
 }
@@ -11069,11 +11281,12 @@ async function openReport(from) {
   show("report");
 }
 /* название урока крупным: строка не начинается с тире, а «&» не отрывается от соседних слов */
-function titleLines(s) { return String(s).replace(/ ([—–]) /g, "\u00a0$1 ").replace(/ (&|&amp;) /g, "\u00a0$1\u00a0"); }
+function titleLines(s) { return String(s).replace(/^([^—–]{1,18}) ([—–]) /, (m, a, d) => `${a.replace(/ /g, "\u00a0")} ${d} `).replace(/ ([—–]) /g, "\u00a0$1 ").replace(/ (&|&amp;) /g, "\u00a0$1 "); }
 /* мини-диалог в отчете: сам текст с ответами ученика на местах, чтобы было видно, какой из пропусков неверный.
    Раньше все ответы стояли одной зачеркнутой строкой, хотя ошибка бывала одна из трех */
-const clozeReportHTML = (q, picks) => clozeWith(q, (g, k) => picks[k] === g.a ? `<span class="rep-ans ok">${escH(g.a)}</span>`
-  : `${picks[k] ? `<span class="rep-ans no">${escH(picks[k])}</span> ` : ""}<ins class="rep-fix">${escH(g.a)}</ins>`);
+const talkLines = html => html.includes("<br>") ? html.split("<br>").map(x => `<span class="talk-line">${x}</span>`).join(" ") : html;   // реплика на строку
+const clozeReportHTML = (q, picks) => talkLines(clozeWith(q, (g, k) => picks[k] === g.a ? `<span class="rep-ans ok">${escH(g.a)}</span>`
+  : `${picks[k] ? `<span class="rep-ans no">${escH(picks[k])}</span> ` : ""}<ins class="rep-fix">${escH(g.a)}</ins>`));
 function reportRows() {
   const l = lesson(), p = prog(), rows = { drill: [], match: [], speak: [] }, hide = reportHidden();
   if (!hide.drill) (l.drill?.items || []).forEach((q, i) => {
@@ -11246,17 +11459,17 @@ function buildReportHTML() {
 <tbody>${list.map(row).join("\n")}${skipped.length ? `<tr><td class="m" colspan="4">${t("skippedRows", skipped.length, rangesOf(skipped))}</td></tr>` : ""}</tbody></table>`; };
   return `<!DOCTYPE html><html lang="${S.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escH(t("reportFor"))} — ${escH(l.title)}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Geist:wght@500&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap"><style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,85,800;12..96,100,500&family=Caveat:wght@600&family=TikTok+Sans:opsz,wdth,wght@12..36,85,800;12..36,100,500&display=swap"><style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#1a171c;font:500 16px/1.5 Geist,system-ui,-apple-system,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:#1a171c;font:500 16px/1.375 "Bricolage Grotesque","TikTok Sans",system-ui,-apple-system,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
 .wrap{max-width:808px;margin:0 auto;padding:48px 24px 96px}
-h1,h2,.v{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;color:#000;text-box:trim-both cap alphabetic}
-h1{margin:0;font-size:72px;line-height:.85;letter-spacing:-.01em;text-wrap:balance}
-h2{margin:48px 0 16px;font-size:40px;line-height:.9}
-.who{margin:16px 0 0;font-size:18px;color:#5b5660}
-.tiles{display:grid;grid:auto/auto-flow minmax(min-content,1fr);gap:8px;margin:32px 0 0;line-height:1.4}
+h1,h2,.v{font-weight:800;font-stretch:85%;letter-spacing:-.02em;color:#000;text-box:trim-both cap alphabetic}
+h1{margin:0;font-size:60px;line-height:1;text-wrap:balance}
+h2{margin:48px 0 16px;font-size:40px;line-height:1.05}
+.who{margin:16px 0 0;font-size:18px;line-height:1.3334;color:#5b5660}
+.tiles{display:grid;grid:auto/auto-flow minmax(min-content,1fr);gap:8px;margin:32px 0 0}
 .tiles>div{padding:24px;border-radius:20px;background:#efedf1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.v{margin-bottom:16px;font-size:48px;line-height:1;white-space:nowrap}.v small{display:inline;font-size:.5em;color:#5b5660}.none .v{color:#77717c}
+.v{margin-bottom:16px;font-size:40px;line-height:1;white-space:nowrap}.v small{display:inline;font-size:18px;font-weight:500;font-stretch:100%;letter-spacing:0;color:#5b5660}.none .v{color:#77717c}
 .m{color:#5b5660}
 table{width:100%;border-collapse:collapse}
 tr{border-bottom:1px solid rgba(60,45,30,.15)}
@@ -11265,13 +11478,13 @@ td{padding:12px 16px 12px 0;vertical-align:baseline}
 .num{width:1%;font-size:14px;color:#77717c;white-space:nowrap}
 .hand{font:600 22px/1 Caveat,"Bradley Hand",cursive;color:#4a1fbe;white-space:nowrap}
 .hand.no{color:#77717c;text-decoration:line-through 1.5px #e0442e}
-.hand.pen{color:#e0442e}
+.hand.pen{margin-right:.16em;color:#e0442e}
 .tick{width:15px;height:12px;margin-left:4px;fill:none;stroke:#2e9a70;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
-.talk{line-height:1.9}
-small{display:block;font-size:14px;color:#77717c}
+.talk{line-height:1.625}.talk-line{display:block}.talk-line+.talk-line{margin-top:8px}
+small{display:block;font-size:14px;line-height:1.4286;color:#77717c}
 .sp{padding:12px 0;border-bottom:1px solid rgba(60,45,30,.15)}.sp p{margin:0}.sp p+p{margin-top:8px}
-@media (max-width:630px){.wrap{padding:24px 24px 48px}h1{font-size:48px}h2{margin-top:32px;font-size:36px}.tiles{margin-top:24px;font-size:14px}.tiles>div{padding:16px;border-radius:14px}thead{display:none}tr{display:grid;grid-template-columns:24px 1fr;gap:4px 0;padding:12px 0}td{padding:0}td:not(.num){grid-column:2}td.m{grid-column:1/-1}.num{grid-row:span 3}td:empty{display:none}}
-@media (max-width:359px){.tiles{font-size:12px}.tiles>div{padding-inline:8px}.v{font-size:40px}}
+@media (max-width:630px){.wrap{padding:24px 24px 48px}h1{font-size:clamp(32px,10.2vw,44px)}h2{margin-top:32px;font-size:32px;line-height:1.0625}.v{font-size:32px}.tiles{margin-top:24px;font-size:14px}.tiles>div{padding:16px;border-radius:14px}thead{display:none}tr{display:grid;grid-template-columns:24px 1fr;gap:4px 0;padding:12px 0}td{padding:0}td:not(.num){grid-column:2}td.m{grid-column:1/-1}.num{grid-row:span 3}td:empty{display:none}}
+@media (max-width:359px){.tiles{font-size:12px}.tiles>div{padding-inline:8px}.v{font-size:28px}}
 @media print{.wrap{max-width:none;padding:0}tr,.sp{break-inside:avoid}h2{break-after:avoid}}
 </style></head><body><div class="wrap">
 <h1>${titleLines(escH(l.title))}</h1>
@@ -12514,16 +12727,15 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
     nbTabWords: { ru: "Словарь", en: "Vocabulary" },
     nbTabSettings: { ru: "Настройки", en: "Settings" },
     nbSetLang: { ru: "Язык", en: "Language" },
-    nbSetTr: { ru: "Перевод в\u00a0теории", en: "Translation in theory" },
-    nbSetTrNote: { ru: "Перевод фразы\u00a0— по\u00a0нажатию на\u00a0нее или\u00a0сразу под\u00a0ней", en: "A phrase's translation: when you tap it, or always under it" },
+    nbSetTr: { ru: "Перевод сразу", en: "Always show translation" },
+    nbSetTrNote: { ru: "Под\u00a0каждой фразой в\u00a0теории, без\u00a0нажатия", en: "Under every phrase in Theory, no tap needed" },
     nbSetAi: { ru: "ИИ для\u00a0своих уроков", en: "AI for your own lessons" },
-    nbSetAiBtn: { ru: "Настроить", en: "Set up" },
     nbSetSpace: { ru: "Где хранится кабинет", en: "Where your space is kept" },
     nbSetTitle: { ru: "Настройки", en: "Settings" },
     nbSetSound: { ru: "Звук ответов", en: "Answer sounds" },
-    nbSetSoundNote: { ru: "Короткий сигнал, когда вы\u00a0отвечаете верно или\u00a0ошибаетесь", en: "A short chime when you answer right or wrong" },
-    nbSoundOn: { ru: "Включен", en: "On" },
-    nbSoundOff: { ru: "Выключен", en: "Off" },
+    nbSetSoundNote: { ru: "Короткий сигнал: верно или\u00a0ошибка", en: "A short chime for right or wrong" },
+    spaceLocal: { ru: "Только в\u00a0этом браузере", en: "In this browser only" },
+    spaceLocalSign: { ru: "Только в\u00a0этом браузере", en: "In this browser only" },
     // окно «Свой урок» — тексты пробы A: ничего не повторяет заголовок и соседнюю строку
     calmOwnTitle: { ru: "Урок из\u00a0вашего текста", en: "A lesson from your text" },
     calmOwnLede: { ru: "Вставьте домашку или\u00a0назовите тему", en: "Paste your homework or name a topic" },
@@ -13244,27 +13456,30 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
   phoneHead.addEventListener("change", placeCabTabs);
   placeCabTabs();
 
-  // Настройки: то, что относится ко всему кабинету и раньше пряталось в «···». Кнопки здесь — те же, что в меню:
-  // язык меняется так же, как из шапки, перевод и ИИ нажимают пункты меню, хранение — та же строка, что была внизу кабинета
+  /* Настройки: то, что относится ко всему кабинету и раньше пряталось в «···». Одна карточка со строками (24 декабря 2026, рефы Queue
+     «Preferences» и Revolut): слева название и что оно меняет, справа тумблер у того, что включают, и стрелка у того, что открывают.
+     Раньше у каждой настройки была своя карточка с переключателем из двух слов, и четыре строки занимали два экрана телефона */
   const settings = document.createElement("section");
   settings.className = "nb-settings";
+  const setText = (name, note) => `<span class="nb-set-text"><b data-ui="${name}"></b><small ${note}></small></span>`;
+  const setToggle = (key, name, note) => `<button type="button" class="nb-set" role="switch" aria-checked="false" data-set="${key}">${setText(name, `data-ui="${note}"`)}<i class="nb-tog" aria-hidden="true"></i></button>`;
   settings.innerHTML = `
     <h2 class="nb-settings-title" data-ui="nbSetTitle"></h2>
-    <div class="nb-set"><h3 data-ui="nbSetTr"></h3><p data-ui="nbSetTrNote"></p><div class="seg nb-set-seg" role="group"><button type="button" data-tr="click" data-ui="calmTrTap"></button><button type="button" data-tr="show" data-ui="calmTrShow"></button></div></div>
-    <div class="nb-set"><h3 data-ui="nbSetSound"></h3><p data-ui="nbSetSoundNote"></p><div class="seg nb-set-seg" role="group"><button type="button" data-sound="on" data-ui="nbSoundOn"></button><button type="button" data-sound="off" data-ui="nbSoundOff"></button></div></div>
-    <div class="nb-set nb-set-ai"><h3 data-ui="nbSetAi"></h3><p class="nb-set-ai-now"></p><button type="button" class="ghost-btn nb-set-ai-b" data-ui="nbSetAiBtn"></button></div>
-    <div class="nb-set nb-set-space"><h3 data-ui="nbSetSpace"></h3></div>`;
+    <div class="nb-set-list">
+      ${setToggle("tr", "nbSetTr", "nbSetTrNote")}
+      ${setToggle("sound", "nbSetSound", "nbSetSoundNote")}
+      <button type="button" class="nb-set nb-set-ai" aria-haspopup="dialog">${setText("nbSetAi", 'class="nb-set-ai-now"')}<i class="nb-set-go" aria-hidden="true">${GO_SVG}</i></button>
+      <div class="nb-set nb-set-space"><span class="nb-set-text"><b data-ui="nbSetSpace"></b></span></div>
+    </div>`;
+  settings.querySelectorAll("[data-ui]").forEach(el => { el.textContent = t(el.dataset.ui); });
   settings.querySelectorAll("[data-ui]").forEach(el => { el.textContent = t(el.dataset.ui); });
   homeView.append(settings);
   const storageLine = one(".desk-storage");
-  if (storageLine) settings.querySelector(".nb-set-space").append(storageLine);
+  if (storageLine) settings.querySelector(".nb-set-space .nb-set-text").append(storageLine);
   function syncSettings() {
     settings.querySelector(".nb-settings-title").textContent = t("nbSetTitle");
-    settings.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang)));
-    const tr = lsGet("et-tr") === "show" ? "show" : "click";
-    settings.querySelectorAll("[data-tr]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tr === tr)));
-    const sound = lsGet("hw-sound") === "off" ? "off" : "on";
-    settings.querySelectorAll("[data-sound]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sound === sound)));
+    const on = { tr: lsGet("et-tr") === "show", sound: lsGet("hw-sound") !== "off" };
+    settings.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-checked", String(on[b.dataset.set])));
     syncAi();
   }
   // какой ИИ сейчас разбирает уроки — так же, как пишет пункт меню, но с заглавной: здесь это отдельная строка
@@ -13278,12 +13493,11 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
     } catch { row.hidden = true; }
   }
   settings.addEventListener("click", event => {
-    const lang = event.target.closest("[data-lang]"), tr = event.target.closest("[data-tr]");
-    if (lang) setLanguage(lang.dataset.lang, lang);
-    if (tr) one(`#menu [data-tr-mode="${tr.dataset.tr}"]`)?.click();
-    if (event.target.closest(".nb-set-ai-b")) one("#ai-btn")?.click();
-    const sound = event.target.closest("[data-sound]");
-    if (sound) { lsSet("hw-sound", sound.dataset.sound); if (sound.dataset.sound === "on") answerSound(true); }
+    const row = event.target.closest(".nb-set"), next = row?.getAttribute("aria-checked") !== "true";
+    if (row?.dataset.set === "tr") one(`#menu [data-tr-mode="${next ? "show" : "click"}"]`)?.click();
+    if (row?.dataset.set === "sound") { lsSet("hw-sound", next ? "on" : "off"); if (next) answerSound(true); }
+    if (row?.classList.contains("nb-set-ai")) one("#ai-btn")?.click();
+    syncSettings();
     requestAnimationFrame(syncSettings);
   });
   new MutationObserver(syncSettings).observe(root, { attributes: true, attributeFilter: ["lang"] });
@@ -14237,7 +14451,7 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
   centerStep();
   document.fonts?.ready.then(centerStep);
   // в заданиях крупного шрифта нет, и на итоге шага заголовок сначала рисовался запасным, а потом перескакивал: грузим заранее
-  document.fonts?.load('900 72px "Sofia Sans Extra Condensed"', "Итог Aa1");
+  for (const name of ["Bricolage Grotesque", "TikTok Sans"]) document.fonts?.load(`800 semi-condensed 60px "${name}"`, "Итог Aa1");
 })();
 
 
