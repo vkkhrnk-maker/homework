@@ -978,6 +978,12 @@
     nbSeriesOpen: { ru: "Открыть первый урок", en: "Open the first lesson" },
     nbSeriesCards: { ru: "Слова в\u00a0словарь карточками", en: "Save the words as flashcards" },
     nbSeriesSaved: { ru: "Серия сохранена: каждый урок соберется, когда вы\u00a0его откроете", en: "The series is saved: each lesson builds when you open it" },
+    /* урок по главе из читалки: сборка начинается сама, а карточка ждет, если она не удалась, остановлена или страницу перезагрузили */
+    nbChapter: { ru: "Урок по\u00a0главе", en: "Lesson on a chapter" },
+    nbChapterGo: { ru: "Собрать урок", en: "Build the lesson" },
+    nbChapterDrop: { ru: "Не\u00a0нужен", en: "Not needed" },
+    nbChapterMeta: { ru: n => n ? `${countRu(n, "ваше слово", "ваших слова", "ваших слов")} и\u00a0предложения из\u00a0книги` : "Слова и\u00a0предложения из\u00a0книги", en: n => n ? `${n} of your words and sentences from the book` : "Words and sentences from the book" },
+    nbChapterBad: { ru: "Глава не\u00a0дошла из\u00a0читалки. Вернитесь в\u00a0нее и\u00a0нажмите «Урок по\u00a0главе» еще раз", en: "The chapter did not arrive. Go back to the reader and tap the lesson button again" },
     nbSeriesBuilt: { ru: title => `Урок «${title}» готов`, en: title => `“${title}” is ready` }
   });
   /* состав готового урока одной строкой: шаги по порядку, у заданий — сколько их */
@@ -1204,6 +1210,7 @@
       return showReady(id, mode === "series");
     }
     const hint = one("#parse-hint"), stopped = hint?.dataset.message === "parseStopped";
+    if (mode === "chapter") return showChapter(chapterDraft(), stopped ? "" : hint?.textContent || t("parseFailed"));
     if (mode) {   // сборка серии или урока серии не удалась: причина строкой под полем, окно «Свой урок» тут ни при чем
       if (mode === "series" && !seriesIds.length) { newText.value = draftText; growNew(); syncNewGo(); syncListOffer(); }
       else { newText.value = ""; growNew(); syncNewGo(); syncListOffer(); if (mode === "series") toast(t("nbSeriesSaved"), 4000); }
@@ -1259,6 +1266,34 @@
     if (one("#parse-status").hidden) { setBuilding(false); plannedMode = ""; return; }
     newBox.scrollIntoView({ block: "start", behavior: "smooth" });
   });
+  /* глава из читалки: ход сборки на том же месте, где собираются остальные уроки */
+  function startChapter(ch) {
+    if (!ch) return;
+    if (S.view !== "home") show("home");
+    if (!one("#parse-status").hidden) return showChapter(ch);   // идет другая сборка: глава подождет
+    resetNew();
+    showNewErr("");
+    plannedMode = "chapter";
+    setBuilding(true);
+    buildChapterLesson(ch);
+    if (one("#parse-status").hidden) { setBuilding(false); plannedMode = ""; return; }
+    newBox.scrollIntoView({ block: "center" });
+  }
+  function showChapter(ch, problem = "") {
+    if (!ch) return;
+    ready.innerHTML = `<p class="nb-new-ready-label">${t("nbChapter")}</p>
+      <p class="nb-new-ready-title">${escH(chapterName(ch))}</p>
+      <p class="nb-new-ready-meta" role="status">${escH(problem || t("nbChapterMeta", ch.words.length))}</p>
+      <div class="nb-new-ready-row"><button type="button" class="nb-new-go nb-new-open"><span>${t("nbChapterGo")}</span><span aria-hidden="true">→</span></button>
+      <button type="button" class="nb-new-more">${t("nbChapterDrop")}</button></div>`;
+    newBox.classList.add("is-ready");
+    ready.hidden = false;
+    ready.querySelector(".nb-new-open").addEventListener("click", () => startChapter(ch));
+    ready.querySelector(".nb-new-more").addEventListener("click", () => { chapterDrop(); resetNew(); });
+  }
+  const takeChapter = () => openChapterLink().then(ch => ch ? startChapter(ch) : showNewErr("nbChapterBad"));
+  document.addEventListener("chapterlink", takeChapter);
+  if (chapterLink) takeChapter(); else showChapter(chapterDraft());
   newBox.addEventListener("submit", event => { event.preventDefault(); startNew(); });
   newText.addEventListener("keydown", event => { if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) { event.preventDefault(); startNew(); } });
   newBox.querySelector(".nb-new-attach").addEventListener("click", () => newFile.click());

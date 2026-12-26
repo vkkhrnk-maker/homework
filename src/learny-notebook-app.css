@@ -1019,6 +1019,8 @@
   & body[data-calm-page="cabinet"] #lesson-list .nb-row-tab { left: 24px; min-width: 0; max-width: calc(100% - 48px); }
   & body[data-calm-page="cabinet"] #lesson-list :is(.learny-lesson-copy, .learny-lesson-meta, .nb-row-word, .learny-row-arrow) { opacity: 1; transition-delay: 0s; }
   & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-meta { left: 28px; right: 28px; top: 28px; opacity: .82; }
+  /* урок по главе: длинное название книги обрезается, а не переносится на название урока; справа место для «⋯» */
+  & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-meta.is-book { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 28px; }
   & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-copy { left: 28px; right: 28px; top: 58px; }
   & body[data-calm-page="cabinet"] #lesson-list .learny-lesson-name { font: var(--t-h2); }
   /* три тетради в ряд на планшете: 40 рвал длинное слово посередине */
