@@ -257,7 +257,7 @@
   const queueCover = () => { if (!coverFrame) coverFrame = requestAnimationFrame(() => { coverFrame = 0; syncCover(); }); };
   const syncAction = () => { document.body.classList.toggle("has-action", !!$one(pinned)); queueCover(); };
   for (const id of ["#drill-card", "#match-card", "#speak-card"]) new MutationObserver(syncAction).observe($one(id), { childList: true, subtree: true });
-  // Теория на телефоне: «Fix» виден у того блока, по которому нажали, а не у всех семнадцати сразу
+  // Теория: «Исправить» в меню ⋯ относится к тому блоку, по которому нажали последним
   document.addEventListener("pointerdown", event => {
     const use = event.target.closest?.("#theory-body .use");
     if (!use) return;

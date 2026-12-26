@@ -302,22 +302,9 @@
 :root:is(#_#_,[data-calm]) .rule .examples li:not(.wrong)::before { background: var(--fg-3); }
 :root:is(#_#_,[data-calm]) .rule .examples li::before { top: calc(.725em - 3px); }
 :root:is(#_#_,[data-calm]) .rule .callout { margin-top: 12px; }
-:root:is(#_#_,[data-calm]) .rule .fix-btn { color: var(--fg-3); }
 /* «Rule» в подсказке — вторичная кнопка, как «New lesson»: белая плашка с тонким краем, а не слово в тесной рамке */
 :root:is(#_#_,[data-calm]) #view-drill #rule-btn { min-height: var(--calm-chip); padding: 0 16px; border: 0; border-radius: var(--r-s); background: var(--fromt-solid); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
 :root:is(#_#_,[data-calm]) #view-drill #rule-btn:hover { background: var(--surface); }
-/* под «Fix» сразу идет пояснение, где нажатие переводит предложение: поле нажатия растет вверх, в пустой отступ над разделом */
-:root:is(#_#_,[data-calm]) .rule .fix-btn::after { top: auto; bottom: -4px; transform: translateX(-50%); }
-/* в темной теме третий серый на карточке не дотягивает до контраста 4.5, «Fix» берет второй */
-:root:is(#_#_,[data-calm])[data-theme="dark"] .rule .fix-btn { color: var(--fg-2); }
-@media (prefers-color-scheme: dark) {
-  :root:is(#_#_,[data-calm]):not([data-theme="light"]) .rule .fix-btn { color: var(--fg-2); }
-}
-@media (hover: hover) {
-  :root:is(#_#_,[data-calm]) .rule .fix-btn { opacity: 0; transition: opacity var(--learny-motion) var(--learny-ease); }
-  :root:is(#_#_,[data-calm]) .rule .use:is(:hover, :focus-within) .fix-btn,
-  :root:is(#_#_,[data-calm]) .rule .fix-btn:focus-visible { opacity: 1; }
-}
 :root:is(#_#_,[data-calm]) .learny-rail .toc a { padding: 8px 12px; border-radius: var(--r-s); color: var(--fg-2); background: transparent; }
 :root:is(#_#_,[data-calm]) .learny-rail .toc a.active { background: var(--surface); color: var(--fg); }
 :root:is(#_#_,[data-calm]) .learny-rail .toc-label { color: var(--fg-2); }
@@ -424,7 +411,7 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
   :root:is(#_#_,[data-calm]) #drill-card .answer-row .primary-btn { justify-self: stretch; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .learny-demo, P .rule .fix-btn { transition: none; }
+  .learny-demo { transition: none; }
 }
 
 /* вариант C: на бумажном фоне второстепенной кнопке нужна линия */
@@ -667,11 +654,6 @@ html:has(#lesson-composer[open]) { overflow: hidden; }
 :root:is(#_#_,[data-calm]) #menu .opts .learny-menu-last { margin-top: 8px; }
 
 /* ---------- теория, говорение, отчет, линии ---------- */
-/* теория на телефоне: «Fix» появляется у блока, по которому нажали (или где фокус) */
-@media (hover: none) {
-  :root:is(#_#_,[data-calm]) .rule .use .fix-btn { visibility: hidden; }
-  :root:is(#_#_,[data-calm]) .rule .use:is(.is-active, :focus-within) .fix-btn { visibility: visible; }
-}
 /* говорение: таймер виден только во время записи; «Fix» не съезжает на отдельную строку */
 :root:is(#_#_,[data-calm]) #view-speak:not(:has(.rec-live)) #timer { display: none !important; }
 :root:is(#_#_,[data-calm]) #speak-card .q-counter { flex-wrap: nowrap; }

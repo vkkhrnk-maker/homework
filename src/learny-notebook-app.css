@@ -497,8 +497,17 @@
   & .rule .modal-name { font: var(--t-h1); letter-spacing: var(--track-h); color: #000; text-wrap: balance; text-box: trim-both cap alphabetic; }
   & .rule .gloss { margin-top: var(--sp-block); font: var(--t-l); color: var(--nb-ink-2); }
   & .rule .use { margin-top: calc(2 * var(--sp-text)); padding-top: 0; border-top: 0; }
-  /* «Исправить» видна только у выбранного значения: ее зона 40 не должна раздвигать подпись и текст */
-  & .rule .use-head .fix-btn { margin-block: calc(-1 * var(--hit)); }
+  /* урок по главе: «В словарь» у каждого слова. Зона 40 не должна раздвигать подпись и текст; сохраненное слово тише и без черты */
+  & .rule .use-head .bk-add { flex: none; margin-block: calc(-1 * var(--hit)); }
+  & .bk-add[aria-pressed="true"] { color: var(--nb-ink-3); text-decoration-color: transparent; }
+  & :is(.use-name, .examples li):has(> .bk-say) { padding-right: 28px; }
+  & .bk-say + .tr-say-status { margin-left: 36px; }
+  & #bk-all { margin: var(--sp-section) 0; }
+  & #drill-card .rv-listen { margin: var(--sp-block) 0 0; text-align: center; }
+  & #drill-card .rv-listen .tr-say-status { display: block; min-height: 0; margin: 0; }
+  & #drill-card .rv-listen .tr-say-status:not(:empty) { margin-top: var(--sp-pair); }
+  & .ear-note { max-width: 32ch; margin: 0 auto; text-wrap: balance; }
+  & .ear-note[hidden] { display: none; }
   & .rule .use-note { margin: var(--sp-text) 0 0; font: var(--t-l); color: var(--nb-ink); }
   & .rule .formula, & .rule:nth-child(n) .formula { margin: var(--sp-text) 0 0; padding: var(--sp-tile); border: 0; border-radius: var(--r-s); background: var(--nb-bg); box-shadow: none; font: var(--t-l); color: var(--nb-ink); }
   & .rule .formula-label { margin-bottom: var(--sp-pair); font: var(--t-m); color: var(--nb-ink-2); }

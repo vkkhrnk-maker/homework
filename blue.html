@@ -1165,6 +1165,12 @@ const UI = {
   sugLoading:   { ru: "Подбираю, что стоит выучить…", en: "Picking what is worth learning…" },
   sugRemove:    { ru: "Убрать из\u00a0списка", en: "Remove from the list" },
   sugAdd:       { ru: n => `Добавить все (${n})`, en: n => `Add all (${n})` },
+  bkAdd:        { ru: "В\u00a0словарь", en: "Save word" },
+  bkAdded:      { ru: "В\u00a0словаре", en: "Saved" },
+  bkAllDone:    { ru: "Все слова урока в\u00a0словаре", en: "All the words of the lesson are saved" },
+  bkAllLead:    { ru: "Они вернутся в\u00a0карточках, пока не\u00a0запомнятся.", en: "They will come back in your cards until you know them." },
+  earAsk:       { ru: "Послушайте и\u00a0впишите пропущенное", en: "Listen and fill the gap" },
+  earPhone:     { ru: "Запись книги отсюда не\u00a0открылась, читает голос телефона", en: "The book's recording did not open here, so your phone reads this" },
   sugDone:      { ru: n => `Добавлено в\u00a0словарь: ${n}`, en: n => `Added to vocabulary: ${n}` },
   czAsk:        { ru: "Выберите форму, которая подходит по\u00a0смыслу", en: "Pick the form that fits the meaning" },
   czCheck:      { ru: "Проверить", en: "Check" },
@@ -1475,6 +1481,7 @@ const UI = {
   askFixFail:   { ru: "Не\u00a0получилось переписать", en: "Couldn't rewrite it" },
   askWhyBetter: { ru: w => `Почему точнее «${w}»?`, en: w => `Why is "${w}" better?` },
   fixItemBtn:   { ru: "Исправить задание", en: "Fix this task" },
+  fixUseBtn:    { ru: w => `Исправить «${w}»`, en: w => `Fix “${w}”` },
   wrongWhy:     { ru: w => `Почему не\u00a0«${w}»:`, en: w => `Why not "${w}":` },
   wrongWhyLoading: { ru: "Разбираю ваш ответ…", en: "Looking at your answer…" },
   verdictTypo:  { ru: "Опечатка\u00a0— засчитано", en: "Typo — counted" },
@@ -2590,12 +2597,28 @@ function gapEcho([before, after], answer) {
 }
 
 /* ответ Claude → урок в формате встроенных; бросает, если собрать нечего */
+/* «Послушайте и впишите»: предложение из книги, где слово урока надо услышать. listen присылает ИИ; без него берутся примеры теории */
+function earItems(x) {
+  const uses = arr(x.theory).flatMap(r => arr(r?.uses)), own = arr(x.listen).filter(v => typeof v?.s === "string");
+  const lines = own.length ? own : uses.map(u => ({ s: arr(u?.ex)[0] })).filter(v => typeof v.s === "string");
+  const low = v => stripTags(String(v)).toLowerCase();
+  return lines.map(({ s: line, ru: said }) => {
+    const m = /^([^]*?)<b>([^]+?)<\/b>([^]*)$/i.exec(line);
+    if (!m) return null;
+    const a = stripTags(m[2]).trim(), n = low(line).split(/\s+/).length;
+    if (!a || a.split(/\s+/).length > 4 || n < 4 || n > 26) return null;
+    const use = uses.find(u => arr(u?.ex).some(e => low(e).includes(low(line)) || new RegExp(`<b>${a.replace(/[^\w\s'’-]/g, ".")}</b>`, "i").test(String(e))));
+    // в подсказке перевод без самого слова: слово выдало бы ответ
+    const name = said ? bi({ ru: `${a} — ${said}`, en: `${a} — ${said}` }) : use && bi(use.name || ""), ru = name && String(biParts(name)?.ru || "").split(/\s+[—–-]\s+/).slice(1).join(" — ");
+    return { ear: true, choices: null, s: gapSpaces([safe(m[1]), safe(m[3])]), a: [safe(a)], why: name || { ru: "Так это сказано в\u00a0книге.", en: "This is how the book puts it." }, hint: ru ? { ru, en: ru } : undefined };
+  }).filter(Boolean).slice(0, 5);
+}
 function buildLesson({ id, createdAt, lesson: x }) {
   if (!x || typeof x !== "object") throw new Error("not an object");
   /* место урока в серии из списка слов живет внутри самого урока, чтобы пережить любую синхронизацию */
   const series = x.__series?.id ? { id: String(x.__series.id), n: +x.__series.n || 1, total: +x.__series.total || 1 } : undefined;
   /* урок по главе книги из читалки: откуда он, видно на карточке урока */
-  const book = x.__book?.title ? { title: safe(x.__book.title), part: safe(x.__book.part || "") } : undefined;
+  const book = x.__book?.title ? { title: safe(x.__book.title), part: safe(x.__book.part || ""), key: String(x.__book.key || "") } : undefined;
   if (x.__built) return { ...JSON.parse(JSON.stringify(x.__built)), id, own: true, ...(series ? { series } : {}), ...(book ? { book } : {}) };   // урок, дополненный через «Дополнить урок»
   const when = new Date(createdAt), level = safe(x.level || "");
   const day = { ru: when.toLocaleDateString("ru-RU", { day: "numeric", month: "long" }), en: when.toLocaleDateString("en-GB", { day: "numeric", month: "long" }) };
@@ -2674,6 +2697,17 @@ function buildLesson({ id, createdAt, lesson: x }) {
       eyebrow: { ru: countRu(n, "предложение", "предложения", "предложений") + (parts > 1 ? ` в\u00a0${parts} частях` : ""),
                  en: `${n} sentences` + (parts > 1 ? ` in ${parts} parts` : "") }
     };
+  }
+
+  /* урок по главе: задания на слух. Стоят первыми; в уроке, собранном до них, последними, чтобы не сдвинуть уже решенные */
+  if (book) {
+    const ear = earItems(x);
+    if (ear.length) {
+      l.drill ??= { mode: "form", items: [] };
+      l.drill.items = arr(x.listen).length ? [...ear, ...l.drill.items] : [...l.drill.items, ...ear];
+      const n = l.drill.items.length;
+      l.drill.eyebrow = { ru: countRu(n, "предложение", "предложения", "предложений"), en: `${n} sentences` };
+    }
   }
 
   const M = x.match;
@@ -3492,13 +3526,13 @@ function toast(msg, ms = 2600, action) {
   el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), ms);
 }
 /* удаление карточки без вопроса, с возвратом из тоста (21 декабря 2026, Preply): отмена короче, чем окно «точно?» */
-function removeWordUndoable(v) {
+function removeWordUndoable(v, back) {
   removeWord(v.id);
   renderVocabBox();
   toast(t("vbRemoved", v.word), 6000, { label: t("vbUndo"), run: () => {
     const del = readJSON(VOCAB_DEL_KEY, {}); delete del[v.id]; lsSet(VOCAB_DEL_KEY, JSON.stringify(del));
     setVocab([{ ...v, updatedAt: Date.now() }, ...getVocab().filter(x => x.id !== v.id)]);
-    renderVocabBox();
+    renderVocabBox(); back?.();
   } });
 }
 /* слово подсвечено прямо во фразе, как у Headway: видно, как оно живет в речи */
@@ -3557,8 +3591,9 @@ $("#menu-btn").setAttribute("aria-expanded", "false");
 $("#menu-btn").addEventListener("click", async e => {
   if (closeMenu()) return;
   // «Исправить задание» — правка текущего вопроса через ИИ: редкое действие, поэтому в меню, а не на экране задания
-  $("#fixq-btn").textContent = t("fixItemBtn");
-  $("#fixq-btn").hidden = !fixTarget();
+  const fix = fixTarget(), named = fix?.[0] === "theory" && stripTags(plainEn(getAtPath(lesson(), fix[1]).name)).split(/\s+[—–-]\s+/)[0];
+  $("#fixq-btn").textContent = named ? t("fixUseBtn", named) : t("fixItemBtn");
+  $("#fixq-btn").hidden = !fix;
   placeMenu();
   $("#menu").hidden = false;
   $("#menu-btn").setAttribute("aria-expanded", "true");
@@ -3590,11 +3625,18 @@ document.addEventListener("keydown", e => {
 });
 $("#ai-btn").addEventListener("click", () => keySheet());
 $("#fixq-btn").addEventListener("click", () => { const f = fixTarget(); if (f) fixSheet(...f); });
-/* что правит «Исправить задание»: текущий вопрос тренажера, слов или говорения; у мини-историй и теории своей правки здесь нет */
+/* что правит «Исправить» в меню ⋯: текущий вопрос тренажера, слов или говорения либо значение в теории; у мини-историй своей правки нет */
 function fixTarget() {
-  if (!["drill", "match", "speak"].includes(S.view) || !S.lessonId) return null;
+  if (!["theory", "drill", "match", "speak"].includes(S.view) || !S.lessonId) return null;
   const l = lesson();
   if (!l || l.review) return null;   // повтор ошибок собран на один раз: правка в нем не дошла бы до урока
+  /* в теории «Исправить» стояло у каждого значения и выскакивало под пальцем (26 декабря 2026, Виктория: «в одном месте сделать»).
+     Правится то, которого коснулись последним, если оно на экране, иначе первое видимое */
+  if (S.view === "theory") {
+    const seen = $$("#theory-body .use").filter(u => { const b = u.getBoundingClientRect(); return b.bottom > 120 && b.top < innerHeight - 40; });
+    const use = seen.find(u => u.classList.contains("is-active")) || seen[0];
+    return use ? ["theory", use.dataset.path, renderTheory] : null;
+  }
   if (S.view === "drill") {
     const i = prog().drill.i;
     return l.drill && i < l.drill.items.length ? ["drill", `drill.items.${i}`, renderDrill] : null;
@@ -4452,6 +4494,7 @@ function show(view, keepScroll) {
     if (go) { go.dataset.goto = next || "home"; go.textContent = next ? `${stepName(next, l)} →` : ""; go.hidden = !next; }
   }
   if (view === "reading") renderReading();
+  loadBookVoice();
   if (view === "drill") renderDrill();
   if (view === "match") renderMatch();
   if (view === "speak") renderSpeak();
@@ -4959,6 +5002,7 @@ $("#tr-btn").addEventListener("click", () => { lsSet("et-tr", trMode() === "show
 const VOCAB_KEY = "et-vocab-v1", VOCAB_DEL_KEY = "et-vocab-del-v1", WORD_CACHE_KEY = "et-word-cache-v1";
 const VINT = [8 * 60e3, 864e5, 3 * 864e5, 7 * 864e5, 16 * 864e5, 35 * 864e5];
 const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "") ?? d; } catch(e) { return d; } };
+const TO_READER = "et-lesson-words";   // слова из урока по главе, которые ждут читалку
 const getVocab = () => readJSON(VOCAB_KEY, []);
 const setVocab = v => { lsSet(VOCAB_KEY, JSON.stringify(v)); try { queueHttpSync(); } catch(e) {} };
 const wordKey = w => String(w).toLowerCase().replace(/’/g, "'").trim();
@@ -5080,6 +5124,22 @@ async function togglePhraseAudio(button, text, status) {
     status.textContent = "";
     paintPhraseAudio(button, "stop");
   };
+  const line = bookLine(text);   // голос чтеца из книги, если ее запись есть в этом браузере
+  if (line) {
+    const { audio } = bookVoice, over = () => { audio.pause(); audio.ontimeupdate = audio.onended = audio.onerror = null; };
+    current.stop = over;
+    audio.ontimeupdate = () => { if (audio.currentTime >= line.e + .12) finish(); };
+    audio.onended = () => finish();
+    try {
+      audio.currentTime = Math.max(0, line.s - .06);
+      playing();
+      await audio.play();
+      return;
+    } catch(e) {
+      over();
+      if (phraseAudio !== current) return;
+    }
+  }
   const key = lsGet(KEY_GEMINI), AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (key && AudioCtx && text.length <= 2000) {
     const ctl = new AbortController();
@@ -5179,6 +5239,8 @@ async function wordSheet(word, sentence) {
 }
 function removeWord(id) {
   setVocab(getVocab().filter(v => v.id !== id));
+  const go = readJSON(TO_READER, []);
+  if (go.some(v => v.id === id)) lsSet(TO_READER, JSON.stringify(go.filter(v => v.id !== id)));
   const del = readJSON(VOCAB_DEL_KEY, {}); del[id] = Date.now(); lsSet(VOCAB_DEL_KEY, JSON.stringify(del));
 }
 /* ============ список слов → карточки ============
@@ -5499,10 +5561,12 @@ Rules:
 - title: a short English title for what happens in this piece, 2–5 words, not the title of the book. coverWord: one word from the text.
 - theoryTitle: {"ru": «Слова из\u00a0главы», "en": "Words from the chapter"}.
 - theory: 3–4 rules. Each rule groups 1–3 of the lesson's words that belong together in the scene. "name": the words as used in English. "gloss": the Russian meaning in a few words. In "uses", one entry per word: "name" is the word with its Russian translation as it is meant HERE, "note" says in one or two sentences what it means in this scene and how it is used today (say so if it is old-fashioned or literary), "ex" holds the sentence from the text where it occurs, word for word, with the word in <b>bold</b>, then one everyday example. "wrong" only for a real typical mistake of a Russian speaker.
-- match: "kind": "vocab", one item per word: "a" is the word, "s" is a definition in Russian and English that does not use the word itself. "title": {"ru": «Слова», "en": "Words"}.
+- match: "kind": "vocab", one item per word, in the order of the list: "a" is the word, "s" is a definition in Russian and English that does not use the word itself. "title": {"ru": «Слова», "en": "Words"}.
 - drill: 6–8 items built on sentences FROM THE TEXT, copied word for word; a long sentence may be cut at a comma or a full stop, up to 25 words. Prefer sentences you have not quoted in theory. The gap is a word of the lesson in the form it has in the text, or a verb, preposition or phrase whose choice is clear from the sentence. "chips": every answer of the drill and nothing else. No "verb". "why" explains in Russian why this word fits here.
 - speak: two groups. The first, {"ru": «О\u00a0чем была глава», "en": "What happened"}: 3 questions about what happens in the text, in its order: who did what, why, how somebody felt. A question must not give away the answer and is in plain English. The second, {"ru": «Пересказ», "en": "Retell it"}: one task to retell the piece in 5–6 sentences with at least three of the lesson's words; its "starter" is an opening line, its "right" lists the main events in order in 3–4 sentences.
 - "howTo": in Russian and English, one sentence: answer from memory, in your own words. "seconds": 90.
+- "listen": one more key of the lesson, an array of 5 items {"s": "sentence", "ru": "translation"} for a listening task: the student hears the reader and types the words in the gap. "s" is a sentence from the text copied word for word, 6–20 words, with the 1–3 words to be heard in <b></b>: a word of the lesson in the form it has there, or a phrasal verb or a verb form that is easy to mishear. "ru" is the Russian translation of the words in <b></b> as they are meant there. Take sentences you have not used in theory or drill.
+- Punctuation: the text may come from speech recognition with commas, quotation marks and capitals lost or wrong. In every sentence you quote, repair them and set direct speech properly: “Good luck, Harry,” he murmured. Never change, add or drop a word: the student will hear the sentence in the recording.
 - Quote only the sentences the tasks need. Never copy longer passages of the text into the lesson. reading: null.
 ${LESSON_RULES}
 
@@ -5530,7 +5594,7 @@ async function buildChapterLesson(ch) {
     materialAbort(ctl.signal);
     if (!raw || typeof raw !== "object") throw new Error("not an object");
     raw.reading = null;   // текст книги в уроке не храним, даже если ИИ его вернул
-    raw.__book = { title: ch.book, part: ch.part };
+    raw.__book = { title: ch.book, part: ch.part, key: ch.key };
     const now = Date.now(), rec = { id: "u-" + now.toString(36), createdAt: now, lesson: raw };
     buildLesson(rec);
     const stored = await storeLesson(rec);
@@ -5540,6 +5604,100 @@ async function buildChapterLesson(ch) {
     return true;
   } catch (e) { parseHint(PARSE_ERRORS[e?.code] || (e instanceof Error ? "parseBad" : "parseFailed"), e?.code !== "cancelled"); return false; }
   finally { parseCtl = null; setParsing(false); }
+}
+/* ---- голос книги. Читалка лежит на том же сайте, и открытый из нее Homewords видит ее книги: предложение звучит голосом чтеца.
+   Если книги в этом браузере нет, читает голос телефона. Запись никуда не отправляется и не копируется */
+let bookVoice = null;   // { id урока, ready, audio, words, part, bookId, find }
+const bookOf = () => { const l = lesson(); return l?.review ? LESSONS.find(x => x.id === l.drill.items[prog().drill.i]?.src?.split("|")[0]) : l; };
+function readerFiles() {
+  return new Promise(done => {
+    let q; try { q = indexedDB.open("entutor"); } catch(e) { return done(null); }
+    q.onupgradeneeded = () => q.transaction.abort();   // читалки здесь нет: пустую базу не заводим
+    q.onerror = q.onblocked = () => done(null);
+    q.onsuccess = () => {
+      const base = q.result, ask = (store, run) => new Promise(ok => { try { const r = run(base.transaction(store).objectStore(store)); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch(e) { ok(null); } });
+      done({ books: () => ask("books", s => s.getAll()), file: key => ask("files", s => s.get(key)), close: () => base.close() });
+    };
+  });
+}
+function loadBookVoice() {
+  const l = bookOf();
+  if (!l?.book) return null;
+  if (bookVoice?.id === l.id) return bookVoice.ready;
+  if (bookVoice?.audio) { stopPhraseAudio(); URL.revokeObjectURL(bookVoice.audio.src); }
+  const me = bookVoice = { id: l.id };
+  return me.ready = (async () => {
+    const files = await readerFiles();
+    if (!files) return;
+    try {
+      const { spoken, findLine } = await chapterMod(), title = plain(l.book.title), books = arr(await files.books());
+      const parts = books.flatMap(b => arr(b.parts).map(p => ({ b, p }))).filter(({ p }) => p.tr && p.key);
+      const own = parts.filter(({ p }) => p.key === l.book.key), all = own.length ? own : parts.filter(({ b }) => b.title === title);
+      const lines = l.theory.flatMap(r => r.uses.map(u => u.ex?.[0])).filter(Boolean).map(plainEn).map(stripTags);
+      let best = null;   // урок, собранный до этой правки, часть не помнит: ее выдают предложения
+      for (const { b, p } of all) {
+        const words = spoken(await files.file(p.tr)), n = lines.filter(x => findLine(words, x)).length;
+        if (n && n > (best?.n || 0)) best = { n, b, p, words };
+      }
+      const sound = best && await files.file(best.p.key);
+      if (!(sound instanceof Blob) || bookVoice !== me) return;
+      const audio = new Audio(URL.createObjectURL(sound));
+      audio.preload = "auto";
+      Object.assign(me, { audio, words: best.words, part: best.p.key, bookId: best.b.id, find: findLine });
+    } catch(e) {} finally { files.close(); }
+  })();
+}
+/* где предложение звучит в книге; отдельное слово чтец не произносит, его скажет телефон */
+function bookLine(text) {
+  const v = bookVoice, plainText = stripTags(text);
+  return v?.audio && v.id === bookOf()?.id && plainText.trim().split(/\s+/).length > 3 ? v.find(v.words, plainText) : null;
+}
+const sayText = text => `<button type="button" class="say bk-say" data-say="${escH(stripTags(text))}" aria-label="${t("trSay")}" title="${t("trSay")}">${phraseAudioIcon("play")}</button>`;
+document.addEventListener("click", e => {
+  const b = e.target.closest?.(".bk-say");
+  if (!b) return;
+  let st = b.nextElementSibling;
+  if (!st?.matches(".tr-say-status")) { st = document.createElement("span"); st.className = "tr-hint tr-say-status"; st.setAttribute("role", "status"); b.after(st); }
+  togglePhraseAudio(b, b.dataset.say, st);
+});
+/* слово урока по главе: «murmured — пробормотал» и предложение из книги под ним */
+function bookWord(u) {
+  const name = biParts(u.name) || { en: u.name, ru: "" }, ex = biParts(u.ex?.[0])?.en ?? u.ex?.[0] ?? "", cut = v => stripTags(String(v || "")).split(/\s+[—–-]\s+/);
+  const [ru0, ...ru1] = cut(name.ru), word = cut(name.en)[0].trim(), line = stripTags(ex).trim();
+  if (!word || CYR.test(word) || word.length > 45) return null;
+  const form = stripTags(/<b>([^]+?)<\/b>/i.exec(ex)?.[1] || word).trim();
+  return { word, form, translation_ru: ru1.join(" — ").trim() || (CYR.test(ru0) ? ru0 : ""), sentence: line, example: plainEn(u.ex?.[1] || "").trim() };
+}
+const savedWord = x => getVocab().find(v => v.key === wordKey(x.word) || v.key === wordKey(x.form));
+const bookWordBtn = (i, j) => `<button type="button" class="link-btn bk-add" data-bk="${i}.${j}"></button>`;
+function saveBookWords(list) {
+  const now = Date.now(), lessonId = S.lessonId, added = list.filter(x => !savedWord(x)).map((x, n) => {
+    const v = bookVoice, at = v?.audio && v.find(v.words, x.sentence), w = at && v.find(v.words, x.form, at.i, at.i + at.n);
+    return { id: "w-" + (now + n).toString(36), key: wordKey(x.word), ...x, pos: "", meaning_en: "", ...(x.word.includes(" ") ? { kind: "phrase" } : {}), lessonId, createdAt: now, updatedAt: now, box: 0, reps: 0, due: now,
+      ...(at ? { bookId: v.bookId, partKey: v.part, sentStart: at.s, sentEnd: at.e, wordStart: (w || at).s, wordEnd: (w || at).e } : {}) };
+  });
+  if (!added.length) return;
+  setVocab([...added, ...getVocab()]);
+  // читалка на том же телефоне заберет их в свой словарь, когда ее откроют: вход по почте для этого не нужен
+  lsSet(TO_READER, JSON.stringify([...added, ...readJSON(TO_READER, [])].slice(0, 200)));
+  renderVocabBox();
+}
+function bindBookWords(words) {
+  const box = $("#bk-all"), all = words.flat().filter(Boolean);
+  if (!box || !all.length) return box?.remove();
+  const btns = $$("#theory-body .bk-add"), of = b => { const [i, j] = b.dataset.bk.split("."); return words[i][j]; };
+  const paint = () => {
+    btns.forEach(b => { const on = !!savedWord(of(b)); b.textContent = t(on ? "bkAdded" : "bkAdd"); b.setAttribute("aria-pressed", String(on)); });
+    const left = all.filter(x => !savedWord(x));
+    box.innerHTML = `<h3>${t(left.length ? "sugTitle" : "bkAllDone")}</h3><p class="sug-lead">${t("bkAllLead")}</p>${left.length ? `<div class="acts"><button type="button" class="ghost-btn">${t("sugAdd", left.length)}</button></div>` : ""}`;
+    box.querySelector("button")?.addEventListener("click", () => { saveBookWords(left); paint(); toast(t("sugDone", left.length), 2000); });
+  };
+  btns.forEach(b => b.addEventListener("click", () => {
+    const x = of(b), v = savedWord(x);
+    if (v) removeWordUndoable(v, paint); else saveBookWords([x]);
+    paint();
+  }));
+  paint();
 }
 /* CHAPTER_END */
 /* серия из списка: темы → записи-планы (первый урок самый свежий, чтобы стоять первым в картотеке) → сборка первого урока */
@@ -6233,7 +6391,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setTimeout(() => { if (syncCfg().code) runSync().catch(() => {}); }, 1500);
 
 function renderTheory() {
-  const T = lesson().theory;
+  const l = lesson(), T = l.theory, words = l.book ? T.map(r => r.uses.map(bookWord)) : [];
   TRS = []; closeTr();
   $("#theory-toc").innerHTML = `<div class="toc-label">${t("tocLabel")}</div>` +
     T.map((r, i) => `<a href="#rule-${i}" data-rule="${i}">${EN(r.modal)}</a>`).join("");
@@ -6242,28 +6400,25 @@ function renderTheory() {
     <section class="rule" id="rule-${i}">
       <div class="rule-head"><span class="modal-name" role="heading" aria-level="2">${TR(r.modal)}</span><span class="gloss">${TR(r.gloss)}</span></div>
       ${r.uses.map((u, j) => `
-        <div class="use">
-          <div class="use-head"><div class="use-name">${TR(u.name)}</div><button class="fix-btn" data-fix-path="theory.${i}.uses.${j}" aria-label="${escH(t("fixBtn") + ": " + plainEn(u.name))}">${t("fixBtn")}</button></div>
+        <div class="use" data-path="theory.${i}.uses.${j}">
+          <div class="use-head"><div class="use-name">${TR(u.name)}${words[i]?.[j] ? sayText(words[i][j].word) : ""}</div>${words[i]?.[j] ? bookWordBtn(i, j) : ""}</div>
           ${u.note ? `<p class="use-note">${TR(u.note)}</p>` : ""}
           ${u.forms ? u.forms.map(f => `<div class="formula">${EN(f[0]) ? `<span class="formula-label">${EN(f[0])}</span>` : ""}${f[1]}</div>`).join("") : ""}
           ${u.table ? `<div class="table-scroll"><table class="prob-table">${u.table.map(row =>
             `<tr><td>${row[0]}</td><td>${TR(row[1])}<div style="color:var(--muted);font-family:var(--serif);font-size:13.5px;margin-top:2px">${TR(row[2])}</div></td></tr>`).join("")}</table></div>` : ""}
           ${u.summary ? `<div class="table-scroll"><table class="sum-table">${u.summary.map(row =>
             `<tr><td>${row[0]}</td><td>${TR(row[1])}</td><td>${TR(row[2])}</td></tr>`).join("")}</table></div>` : ""}
-          ${u.ex ? `<ul class="examples">${u.ex.map(e => `<li>${TR(e)}</li>`).join("")}
+          ${u.ex ? `<ul class="examples">${u.ex.map(e => `<li>${TR(e)}${words[i]?.[j] ? sayText(plainEn(e)) : ""}</li>`).join("")}
             ${(u.wrong||[]).map(e => `<li class="wrong">${TR(e)}</li>`).join("")}</ul>` : ""}
           ${u.callout ? `<div class="callout">${TR(u.callout)}</div>` : ""}
         </div>`).join("")}
-    </section>`).join("");
+    </section>`).join("") + (l.book ? `<div class="sug-box" id="bk-all"></div>` : "");
+  bindBookWords(words);
 
   $$("#theory-toc a").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
     $("#rule-" + a.dataset.rule).scrollIntoView({ behavior: "smooth", block: "start" });
     setActiveToc(+a.dataset.rule);
-  }));
-  $$("#theory-body .fix-btn").forEach(b => b.addEventListener("click", () => {
-    const path = b.dataset.fixPath;
-    fixSheet("theory", path, renderTheory);
   }));
   observeRules();
   setActiveToc(0);
@@ -6407,18 +6562,20 @@ function renderDrill() {
   const shown = state ? gapWord(q, state, p.lastInput?.[i]) : "";
   const retryNote = tried ? `<div class="retry-note" id="drill-retry" role="status" tabindex="-1"><b>${t("retryTitle")}</b>${choices?.some(used) ? "" : `<p class="feedback-attempt"><span>${t("answerLabel")}</span><s>${escH(tried[0])}</s></p>`}${q.hint ? `<p>${TR(q.hint)}</p>` : ""}</div>` : "";
   const cue = q.verb ? `<div class="drill-cue">${t("verbLabel")} <span class="verb-cue">${q.verb}</span></div>` : "";
+  const heard = plain(q.s[0] + gapWord(q, "good") + q.s[1]), voiced = !!bookOf()?.book;
   $("#drill-card").innerHTML = `
     <div class="q-counter">
       <span>${t("qCounter", i+1, items.length)}</span>
     </div>
-    <p class="q-sentence tr" tabindex="0" role="button" aria-expanded="false" data-tr="${trIdx(q.s[0] + (state ? shown : "___") + q.s[1])}">${q.s[0]}${state ? `<span class="blank filled">${shown}</span>` : `<span class="blank empty">&nbsp;&nbsp;&nbsp;&nbsp;</span>`}${q.s[1]}</p>
+    ${q.ear ? `<div class="rv-listen">${sayText(heard)}<span class="tr-hint tr-say-status" role="status"></span><p class="hint ear-note" hidden>${t("earPhone")}</p></div>` : ""}
+    <p class="q-sentence tr" tabindex="0" role="button" aria-expanded="false" data-tr="${trIdx(q.s[0] + (state ? shown : "___") + q.s[1])}">${q.s[0]}${state ? `<span class="blank filled">${shown}</span>` : `<span class="blank empty">&nbsp;&nbsp;&nbsp;&nbsp;</span>`}${q.s[1]}${state && !q.ear && voiced ? sayText(heard) : ""}</p>
     ${cue}
     ${retryNote}
     ${state ? "" : `
       ${choices ? `<div class="chips">${choices.map((c, n) => `<button class="chip${used(c) ? " tried" : ""}" data-chip="${escH(c)}" aria-pressed="false" aria-keyshortcuts="${n + 1}"${used(c) ? " disabled" : ""}>${escH(c)}</button>`).join("")}</div>` : ""}
       <div class="answer-row">
         ${document.documentElement.dataset.style === "learny" ? `<label class="learny-answer-label" for="drill-input">${t("answerLabel")}</label>` : ""}
-        <input id="drill-input" aria-label="${t("answerLabel")}" aria-describedby="drill-feedback" placeholder="${(q.choices ?? D.chips)?.length ? t("inputPh") : q.verb ? t("inputPhForm") : t("inputPhWord")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+        <input id="drill-input" aria-label="${t("answerLabel")}" aria-describedby="drill-feedback" placeholder="${choices?.length ? t("inputPh") : q.verb ? t("inputPhForm") : t("inputPhWord")}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
         <button class="primary-btn" id="check-btn">${t("checkBtn")}</button>
       </div>`}
     <div id="drill-feedback" role="status" aria-live="polite" tabindex="-1"></div>
@@ -6430,6 +6587,15 @@ function renderDrill() {
 
   if (state) showFeedback(i, p.lastInput?.[i] || "");
   wireDrill(i);
+  if (q.ear) playEar(i, !state && !tried);
+}
+/* задание на слух начинается само, если перед ним было нажатие: без него телефон звук не разрешает */
+async function playEar(i, start) {
+  const card = $("#drill-card"), say = card.querySelector(".rv-listen .say");
+  await loadBookVoice();
+  if (!document.contains(say)) return;
+  if (!bookLine(say.dataset.say)) card.querySelector(".ear-note").hidden = false;
+  if (start && navigator.userActivation?.isActive !== false && !phraseAudio) say.click();
 }
 function wireDrill(i) {
   const items = lesson().drill.items, p = prog().drill;
@@ -6510,7 +6676,7 @@ function check(i) {
   if (!raw) {
     if (!input.hasAttribute("aria-invalid")) {
       input.setAttribute("aria-invalid", "true");
-      $("#drill-feedback").textContent = t((lesson().drill.items[i].choices ?? lesson().drill.chips)?.length ? "answerRequiredChoice" : "answerRequired");
+      $("#drill-feedback").textContent = t(drillChoices(lesson(), i)?.length ? "answerRequiredChoice" : "answerRequired");
     }
     input.focus();
     return;

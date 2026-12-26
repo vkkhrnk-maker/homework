@@ -367,7 +367,7 @@
     if (tools && row) row.prepend(tools);
     drillFoot(card, row);
     markDone(card);
-    kicker(card, t("drillInstruction"));
+    kicker(card, t(card.querySelector(".rv-listen") ? "earAsk" : "drillInstruction"));
     const blank = card.querySelector(".q-sentence .blank");
     if (!blank || blank.dataset.nb) return;
     blank.dataset.nb = "1";
